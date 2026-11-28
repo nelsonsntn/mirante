@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="pt-BR" data-momento="dia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4efe6">
+<meta name="description" content="Práticas contemplativas de várias tradições, para fazer com ou sem fé.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Exercícios">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Exercícios espirituais</title>
+<style>
+:root{
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --raio: 14px;
+  --bg:#f4efe6; --surface:#fbf8f2; --ink:#2b2621; --muted:#6f665c; --line:#e3dacb; --accent:#8a5a2b; --accent-ink:#fff; --soft:#efe6d6;
+  --atencao:#4b5aa8; --liberdade:#b0603e; --coracao:#c46a6a; --finitude:#5d6b78; --beleza:#a8842c; --leitura:#6b7a3c; --porta:#b8a888;
+}
+html[data-momento="alvorada"]{ --bg:#f6ece6; --surface:#fcf6f2; --soft:#f3e2d9; --accent:#a0563f; }
+html[data-momento="dia"]{ --bg:#f4efe6; --surface:#fbf8f2; --soft:#efe6d6; --accent:#8a5a2b; }
+html[data-momento="poente"]{ --bg:#f3e7d6; --surface:#fbf3e7; --soft:#efdcc0; --accent:#9a5a1e; }
+html[data-tema="escuro"]{
+  --bg:#171a22; --surface:#1f2330; --ink:#e7e2d8; --muted:#a39d92; --line:#2f3444; --accent:#d6a86a; --accent-ink:#1b1b1b; --soft:#262b3a;
+  --atencao:#8e9be0; --liberdade:#e09272; --coracao:#e79a9a; --finitude:#9fb0c0; --beleza:#d8b860; --leitura:#a7b874; --porta:#cbbd9c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
+body{min-height:100vh;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+header.topo{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;max-width:640px;margin:0 auto}
+header.topo .nome{font-family:var(--serif);font-size:1rem;color:var(--muted);letter-spacing:.02em}
+.icone-btn{background:none;border:0;padding:8px;border-radius:10px;cursor:pointer;color:var(--muted)}
+.icone-btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
+h1{font-size:1.6rem}
+.saudacao{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 18px}
+.data{color:var(--muted);font-size:.9rem}
+.frase{font-family:var(--serif);font-size:1.15rem;line-height:1.5;margin:0 0 24px;padding:0 4px}
+.frase cite{display:block;font-style:normal;font-size:.85rem;color:var(--muted);margin-top:6px;text-align:right;font-family:var(--sans)}
+.secao{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.secao::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:16px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card .tit{font-family:var(--serif);font-size:1.2rem}
+.card .sub{font-size:.85rem;color:var(--muted);margin-top:3px}
+.card .min{margin-left:auto;font-size:.85rem;color:var(--muted);white-space:nowrap}
+.card .play{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.lista{display:grid;gap:8px}
+.gesto{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+.gesto:last-child{border-bottom:0}
+.check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;cursor:pointer;flex:none;display:grid;place-items:center}
+.check.feito{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.gesto .txt{flex:1;min-width:0}
+.gesto .txt small{display:block;color:var(--muted)}
+.linha-input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
+.comvoce p{margin:6px 0;font-family:var(--serif);font-size:1.05rem}
+.comvoce small{color:var(--muted);font-family:var(--sans)}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;max-width:340px}
+.semana span{font-size:.75rem;color:var(--muted)}
+.ponto{width:12px;height:12px;border-radius:50%;margin:6px auto 0;border:1.5px solid var(--muted)}
+.ponto.cheio{background:var(--accent);border-color:var(--accent)}
+.ponto.hoje{box-shadow:0 0 0 3px var(--soft)}
+.ponto.futuro{border-style:dotted;opacity:.5}
+.gentil{font-family:var(--serif);color:var(--muted);margin:10px 0 0}
+.btn{border:1px solid var(--line);background:var(--surface);padding:12px 18px;border-radius:999px;cursor:pointer;font-size:1rem}
+.btn.primario{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.discreto{background:none;border-color:transparent;color:var(--muted)}
+.btn:disabled{opacity:.45;cursor:default}
+.centro{text-align:center}
+.progresso{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0}
+.progresso i{display:block;height:100%;background:var(--accent);border-radius:999px}
+nav.abas{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav.abas button{background:none;border:0;padding:10px 4px 12px;font-size:.78rem;color:var(--muted);cursor:pointer;display:grid;gap:3px;justify-items:center}
+nav.abas button[aria-current="page"]{color:var(--accent)}
+nav.abas svg{width:22px;height:22px}
+.vazio{color:var(--muted);font-family:var(--serif);text-align:center;padding:40px 10px}
+.tela{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}
+.tela.aberta{display:block}
+.tela .wrap{padding-bottom:40px}
+.barra{display:flex;align-items:center;justify-content:space-between;padding:12px 8px;max-width:640px;margin:0 auto}
+.ficha h2{font-size:1.7rem;margin:6px 0 4px}
+.ficha .meta{color:var(--muted);font-size:.85rem}
+.ficha .umafrase{font-family:var(--serif);font-size:1.15rem;margin:16px 0}
+.ficha h3{font-size:.75rem;font-family:var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.ficha p,.ficha li{line-height:1.55}
+.ficha blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);font-family:var(--serif);font-size:1.05rem;line-height:1.55;border-radius:0 10px 10px 0}
+.ficha blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:.85rem;font-family:var(--sans);margin-top:6px}
+.selo{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:4px}
+.cuidado{background:var(--soft);padding:12px 14px;border-radius:12px}
+.acoes{display:flex;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
+.palco{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;max-width:640px;margin:0 auto;text-align:center}
+.relogio{font-family:var(--serif);font-size:3.4rem;font-variant-numeric:tabular-nums;margin:10px 0}
+.instr{font-family:var(--serif);font-size:1.2rem;line-height:1.5;max-width:30ch;color:var(--ink)}
+.instr.pequena{font-size:1rem;color:var(--muted)}
+.circulo{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--surface),var(--soft));border:2px solid var(--accent);transform:scale(.55);transition:transform 5s ease-in-out;margin:24px auto}
+.toque{width:150px;height:150px;border-radius:50%;border:2px dashed var(--accent);background:var(--surface);font-family:var(--serif);font-size:2.4rem;cursor:pointer;margin:16px auto;display:grid;place-items:center;align-content:center;color:var(--ink)}
+.toque small{display:block;font-size:.8rem;color:var(--muted);font-family:var(--sans)}
+.campo{width:100%;text-align:left;margin:12px 0}
+.campo label{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
+.campo textarea,.campo input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font-family:var(--serif);font-size:1.05rem;color:var(--ink);resize:vertical}
+.campo textarea{min-height:76px}
+.form{width:100%;max-width:520px;text-align:left}
+.alternar{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.alternar button{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:.85rem;cursor:pointer}
+.alternar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.rodape-sessao{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
+.fim-frase{font-family:var(--serif);font-size:1.3rem;line-height:1.5;max-width:30ch;margin:0 auto 24px}
+.reg{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:14px 16px}
+.reg .cab{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted)}
+.reg .nomep{font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
+.reg dl{margin:8px 0 0}
+.reg dt{font-size:.8rem;color:var(--muted);margin-top:8px}
+.reg dd{margin:2px 0 0;font-family:var(--serif);font-size:1.02rem;white-space:pre-wrap}
+.filtro{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.filtro button{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:.85rem;white-space:nowrap;cursor:pointer}
+.filtro button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.mapa{display:block;margin:10px auto;max-width:340px;width:100%}
+.opcao{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:12px}
+.opcao small{display:block;color:var(--muted)}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
+.seg button{border:0;background:none;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.ver{opacity:1}
+@media (prefers-reduced-motion: reduce){ .circulo{transition:none} }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <span class="nome">Exercícios espirituais</span>
+  <span style="display:flex;gap:4px;align-items:center">
+  <button class="btn" id="instalar" hidden style="padding:6px 12px;font-size:.85rem">Instalar</button>
+  <button class="icone-btn" id="abrir-ajustes" aria-label="Ajustes">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+  </button>
+  </span>
+</header>
+
+<main class="wrap">
+  <section id="aba-hoje"></section>
+  <section id="aba-caminho" hidden></section>
+  <section id="aba-caderno" hidden></section>
+  <section id="aba-estante" hidden></section>
+</main>
+
+<nav class="abas" aria-label="Seções">
+  <button data-aba="hoje" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Hoje</button>
+  <button data-aba="caminho"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M4.2 7.5l6 3.5M13.8 13l6 3.5M4.2 16.5l6-3.5M13.8 11l6-3.5"/></svg>Caminho</button>
+  <button data-aba="caderno"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 3h11a3 3 0 0 1 3 3v15H8a3 3 0 0 1-3-3z"/><path d="M5 18a3 3 0 0 1 3-3h11M9 7h6M9 10h4"/></svg>Caderno</button>
+  <button data-aba="estante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.5 1-3.8 14.5-3.5-1z"/></svg>Estante</button>
+</nav>
+
+<div class="tela" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo"></div>
+<div class="tela" id="sessao" role="dialog" aria-modal="true" aria-label="Sessão"></div>
+<div class="tela" id="ajustes" role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo"></div>
+<div class="tela" id="boasvindas" role="dialog" aria-modal="true" aria-labelledby="bv-titulo"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+/* ================= CONTEÚDO ================= */
+const PRATICAS = {
+  "porta-tres-respiracoes": {
+    nome:"Três respirações", lugar:"Porta", movimento:"permanecer", momento:"ao acordar; antes de comer; ao chegar em casa", minutos:1, mecanica:"respiracao",
+    frase:"Um sino, e você para; três respirações, e você volta.",
+    origem:"Na comunidade de Plum Village, fundada pelo monge vietnamita Thich Nhat Hanh, quem ouve um sino — do mosteiro, do relógio, do telefone — para o que está fazendo e respira com atenção.",
+    fonte:[["atestado","o gesto de parar ao sino e respirar (Plum Village)"],["adaptação","fixamos três respirações e ligamos a prática a momentos do dia"]],
+    passos:["Ao ouvir o sino, pare. Se estiver falando, termine a frase; se estiver andando, fique parado.","Inspire e expire devagar, três vezes, sentindo o ar entrar e sair.","Volte ao que estava fazendo."],
+    cuidado:"Se prestar atenção na respiração deixar você ansioso, respire normalmente e só repare nos sons ao redor."
+  },
+  "porta-contar": {
+    nome:"Contar respirações", lugar:"Porta", movimento:"permanecer", momento:"manhã", minutos:5, mecanica:"contar",
+    frase:"Contar as respirações de um a dez, e recomeçar.",
+    origem:"A contagem da respiração é ensinada nos grandes manuais budistas, como o Caminho da purificação (Visuddhimagga) de Buddhaghosa, no século V. É uma técnica dos comentários, posterior aos discursos antigos do Buda.",
+    fonte:[["atestado","Visuddhimagga VIII, 190–191"]],
+    trecho:["Não pare antes de cinco nem passe de dez. Abaixo de cinco, a mente se agita como gado num curral apertado; acima de dez, ela passa a cuidar do número e esquece a respiração. No começo, conte devagar, como quem mede grãos.","Visuddhimagga VIII, 190–191 (paráfrase nossa)"],
+    passos:["Sente-se com as costas retas, sem rigidez. Feche os olhos ou deixe-os pousados no chão.","Respire normalmente. A cada expiração, conte em silêncio: um… dois… até dez.","No dez, volte ao um.","Se perder a conta, ou passar do dez sem perceber, volte ao um. Sem bronca: perceber que se perdeu já é a prática."],
+    cuidado:"Perder a conta muitas vezes é normal, sobretudo nos primeiros dias."
+  },
+  "porta-descricao-fisica": {
+    nome:"Descrição física", lugar:"Porta", movimento:"retornar", momento:"tarde", minutos:5, mecanica:"caderno",
+    frase:"Descrever uma coisa como ela é, sem o valor que damos a ela.",
+    origem:"Marco Aurélio, imperador romano e filósofo estoico, escrevia para si mesmo descrições “despidas” das coisas. Pierre Hadot mostrou que esse era um dos exercícios centrais das Meditações.",
+    fonte:[["atestado","Marco Aurélio, Meditações III, 11 e VI, 13"],["adaptação","começamos por objetos neutros"]],
+    trecho:["Fazer sempre uma definição ou descrição daquilo que se apresenta, para vê-lo tal como é em sua essência — nu, inteiro e parte por parte — e dizer a si mesmo o seu nome próprio e os nomes das coisas de que foi composto e nas quais se desfará.","Marco Aurélio, Meditações III, 11"],
+    passos:["Escolha um objeto ao alcance da mão: uma xícara, uma pedra, uma folha, uma caneta.","Escreva de 3 a 5 linhas: de que é feito, como chegou a existir, em que vai se desfazer.","Evite palavras de valor (“bonito”, “caro”, “feio”, “importante”).","No fim, uma linha: o que mudou no seu olhar?"],
+    cuidado:"Use coisas e situações, não pessoas nem o próprio corpo. Descrever pessoas desse modo pode virar desprezo, o contrário do que se busca."
+  },
+  "porta-caminhada-lenta": {
+    nome:"Caminhada lenta", lugar:"Porta", movimento:"permanecer", momento:"qualquer", minutos:5, mecanica:"cronometro",
+    frase:"Andar muito devagar, num trajeto curto, prestando atenção nos pés.",
+    origem:"A meditação andando já aparece nos discursos do Buda, que lhe atribui cinco benefícios — o último é que a concentração alcançada andando dura. No zen sōtō, a caminhada lenta entre as sessões sentadas (kinhin) segue o ritmo da respiração.",
+    fonte:[["atestado","Aṅguttara Nikāya 5.29; tradição zen sōtō"],["adaptação","trajeto doméstico de ida e volta"]],
+    passos:["Escolha um trajeto de 5 a 10 passos — um corredor, um canto da sala.","Fique de pé por uma respiração. Sinta o peso nos pés.","Ande muito devagar, cerca de um passo por respiração. Repare no calcanhar que sai, no pé que se move, no pé que pousa.","No fim do trajeto, pare por uma respiração, vire-se devagar e volte."],
+    instrucao:"Ande muito devagar, um passo por respiração. O celular pode ficar no bolso: um sino avisa o fim.",
+    cuidado:"Para quem não anda ou não pode ficar de pé: a mesma prática sentada, movendo as mãos muito devagar sobre as coxas, ou num deslocamento lento de cadeira de rodas."
+  },
+  "porta-exame-noite": {
+    nome:"Exame da noite", lugar:"Porta", movimento:"retornar", momento:"noite, antes de dormir", minutos:5, mecanica:"exame",
+    frase:"Repassar o dia antes de dormir, com três perguntas e uma frase de perdão.",
+    origem:"Um costume antigo e muito difundido. Os Versos de ouro, atribuídos aos pitagóricos, já eram citados por Epicteto por volta do ano 100; Sêneca conta que aprendeu o exame com o filósofo Sêxtio; o neoplatônico Hiérocles comentou os versos no século V.",
+    fonte:[["atestado","Sêneca, Sobre a ira III, 36; Versos de ouro 40–44; Epicteto, Diatribes III, 10 e IV, 6"],["adaptação","o tom de Sêneca, que termina com perdão"]],
+    trecho:["Não deixes o sono pousar em teus olhos macios / antes de repassar três vezes cada ato do dia: / Em que me desviei? O que fiz? O que eu devia e não cumpri?","Versos de ouro, 40–42"],
+    trecho2:["Por que temeria algum dos meus erros, se posso dizer: “Cuida de não fazer mais isso; desta vez, eu te perdoo.”","Sêneca, Sobre a ira III, 36"],
+    passos:["Deitado ou sentado, repasse o dia do começo ao fim, como um filme rápido.","Pergunte-se: Em que me desviei? O que fiz de bom? O que deixei de fazer?","Para o que deu errado, diga a si mesmo: “Cuida de não fazer mais isso; desta vez, eu te perdoo.”","Para o que deu certo, permita-se um momento de alegria.","Escolha um ato para amanhã."],
+    nota:"O exame olha para o que você fez, e a quem — não para “que tipo de pessoa eu sou”. Epicteto recomendava guardar estes versos para usá-los, não para declamá-los.",
+    variantes:{
+      porta:[["desviei","Em que me desviei?"],["bom","O que fiz de bom?"],["deixei","O que deixei de fazer?"]],
+      relacoes:[["desviei","Em que me desviei do bom curso da vida?"],["inamistoso","O que fiz de inamistoso, de insociável, de insensato?"],["devia","O que eu devia ter feito por alguém e não fiz?"]]
+    },
+    cuidado:"O exame não é tribunal. Num dia muito difícil, fique só com a pergunta do que foi bom e com a frase do perdão — ou pule."
+  },
+  "porta-uma-linha": {
+    nome:"Uma linha", lugar:"Porta", movimento:"retornar", momento:"noite", minutos:1, mecanica:"linha",
+    frase:"Escrever uma linha por dia, sobre qualquer coisa.",
+    origem:"Plínio, o Velho, conta que o pintor grego Apeles nunca deixava passar um dia sem traçar ao menos uma linha. Daí o provérbio, que só ganhou a forma latina conhecida (nulla dies sine linea) no século XVI.",
+    fonte:[["atestado","Plínio, História natural XXXV, 84"],["adaptação","a linha de Apeles era um traço de desenho; a nossa é escrita"]],
+    trecho:["Apeles tinha o costume constante de nunca passar um dia tão ocupado que não exercitasse a sua arte traçando uma linha; daí isso virou provérbio.","Plínio, História natural XXXV, 84"],
+    passos:["Escreva uma linha sobre o seu dia. Pode ser um fato, uma imagem, uma frase ouvida.","Não precisa ser bonita nem profunda. Precisa só existir."]
+  }
+};
+const ORDEM_PORTA = ["porta-tres-respiracoes","porta-contar","porta-descricao-fisica","porta-caminhada-lenta","porta-exame-noite","porta-uma-linha"];
+const RITMO = [
+  {p:"porta-contar",min:5},{p:"porta-descricao-fisica"},{p:"porta-caminhada-lenta",min:5},{p:"porta-exame-noite"},
+  {p:"porta-contar",min:5},{p:"porta-descricao-fisica"},{p:"livre"},
+  {p:"porta-contar",min:7},{p:"porta-descricao-fisica"},{p:"porta-caminhada-lenta",min:7},{p:"porta-exame-noite"},
+  {p:"favorita"},{p:"estranha"},{p:"porta-exame-noite",final:true}
+];
+const OBJETOS = ["uma xícara","uma pedra","uma folha","uma caneta","uma chave","um copo d’água","uma colher","uma moeda","um pedaço de pão","uma laranja","um lápis","uma vela"];
+const FRASES = [
+ ["Volta-te para ti mesmo e olha.","Plotino"],
+ ["Nunca um olho veria o sol sem ter se tornado semelhante ao sol.","Plotino"],
+ ["Cava por dentro. Dentro está a fonte do bem.","Marco Aurélio"],
+ ["O tempo é um rio do que acontece.","Marco Aurélio"],
+ ["Nascemos para cooperar, como os pés, como as mãos, como as pálpebras.","Marco Aurélio"],
+ ["Levanto-me para a obra de um ser humano.","Marco Aurélio"],
+ ["O que perturba as pessoas não são as coisas, mas as opiniões sobre as coisas.","Epicteto"],
+ ["Queira que as coisas aconteçam como acontecem, e tua vida correrá bem.","Epicteto"],
+ ["Tudo é alheio; só o tempo é nosso.","Sêneca"],
+ ["Enquanto se adia, a vida passa.","Sêneca"],
+ ["Quem está em toda parte não está em parte alguma.","Sêneca"],
+ ["Escolhe uma coisa que digiras hoje.","Sêneca"],
+ ["Quando nós somos, a morte não está; quando a morte está, nós já não somos.","Epicuro"],
+ ["Busquei a mim mesmo.","Heráclito"],
+ ["Os limites da alma, tu não os encontrarias, ainda que percorresses todos os caminhos.","Heráclito"],
+ ["Se ninguém me pergunta, eu sei; se quero explicar, não sei.","Agostinho"],
+ ["Quando danço, danço; quando durmo, durmo.","Montaigne"],
+ ["Toda a infelicidade dos homens vem de não saber ficar em repouso num quarto.","Pascal"],
+ ["A sabedoria do homem livre é meditação não da morte, mas da vida.","Espinosa"],
+ ["A rosa é sem porquê; floresce porque floresce.","Angelus Silesius"],
+ ["O que não existe dá o uso.","Lao-Tsé"],
+ ["O ódio nunca se apaga pelo ódio.","Dhammapada"],
+ ["Sê todo em cada coisa.","Ricardo Reis"],
+ ["Sinto-me nascido a cada momento para a eterna novidade do Mundo.","Alberto Caeiro"],
+ ["Todo o mundo é composto de mudança.","Camões"],
+ ["Faz como o escultor: tira o que sobra.","Plotino"],
+ ["Desta vez, eu te perdoo.","Sêneca"],
+ ["Os versos são para usar, não para recitar.","Epicteto"],
+ ["O que buscas não está em parte alguma.","Ovídio"],
+ ["A abundância me fez pobre.","Ovídio"],
+ ["Tornamo-nos justos praticando atos justos.","Aristóteles"],
+ ["Não digas como se deve comer; come como se deve.","Epicteto"],
+ ["Por que, ó mortais, procurais fora a felicidade que está dentro de vós?","Boécio"]
+];
+const AVISO = "Este app é um caderno de exercícios, não terapia nem orientação religiosa. Qualquer prática pode ser pulada. O luto não tem atalho, e o app não tenta tirar a sua tristeza. Se você estiver passando por um sofrimento intenso, procure acompanhamento profissional. Os seus dados ficam só neste aparelho.";
+
+/* ================= UTILITÁRIOS ================= */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store = {
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}},
+  del(k){try{localStorage.removeItem(k)}catch{}}
+};
+function hash(str){let h=2166136261;for(const ch of str){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
+const iso = d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const hoje = ()=>iso(new Date());
+const diasEntre = (a,b)=>Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5);
+const somarDias = (d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return iso(x)};
+const fmt = s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("ver"),2200)}
+
+/* ================= ESTADO ================= */
+let prefs = store.get("ee-prefs",{som:true,vibra:true,tema:"auto",bemvindo:false});
+let registros = store.get("ee-registros",[]);
+let progresso = store.get("ee-progresso",{portaInicio:null,jaPratico:false});
+function salvar(){store.set("ee-prefs",prefs);store.set("ee-registros",registros);store.set("ee-progresso",progresso)}
+
+const praticouEm = d=>registros.some(r=>r.data===d);
+const diasPraticados = ()=>[...new Set(registros.map(r=>r.data))];
+function diasPorta(){ if(!progresso.portaInicio) return []; return diasPraticados().filter(d=>d>=progresso.portaInicio) }
+function portaConcluida(){ return progresso.jaPratico || diasPorta().length>=10 }
+function diaDaPorta(){ if(!progresso.portaInicio) return 1; return diasEntre(progresso.portaInicio,hoje())+1 }
+function feitoHoje(id){ return registros.some(r=>r.data===hoje()&&r.pratica===id) }
+
+/* ================= MOMENTO DO DIA E TEMA ================= */
+function momento(){ const h=new Date().getHours(); if(h>=5&&h<9) return "alvorada"; if(h>=9&&h<17) return "dia"; if(h>=17&&h<20) return "poente"; return "noite" }
+function aplicarTema(){
+  const m=momento(); document.documentElement.dataset.momento=m;
+  const escuro = prefs.tema==="escuro" || (prefs.tema==="auto" && m==="noite");
+  document.documentElement.dataset.tema = escuro?"escuro":"claro";
+  const meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content=getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+}
+const SAUDACAO = {alvorada:"Bom dia.",dia:"Bom dia.",poente:"Boa tarde.",noite:"Boa noite."};
+
+/* ================= SOM ================= */
+let ac=null;
+function sino(forte){
+  if(prefs.som){
+    try{
+      ac = ac || new (window.AudioContext||window.webkitAudioContext)();
+      if(ac.state==="suspended") ac.resume();
+      const t=ac.currentTime, base=forte?392:523.25;
+      [[1,.22],[2.76,.08],[5.4,.04],[8.93,.015]].forEach(([m,v])=>{
+        const o=ac.createOscillator(),g=ac.createGain(); o.type="sine"; o.frequency.value=base*m;
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+(m===1?4.5:2.2));
+        o.connect(g); g.connect(ac.destination); o.start(t); o.stop(t+4.6);
+      });
+    }catch{}
+  }
+  if(prefs.vibra){ try{navigator.vibrate&&navigator.vibrate(forte?[180,120,180]:120)}catch{} }
+}
+let wake=null;
+async function manterAcesa(){try{if("wakeLock" in navigator&&$("#sessao").classList.contains("aberta")) wake=await navigator.wakeLock.request("screen")}catch{}}
+function soltarTela(){try{wake&&wake.release();wake=null}catch{}}
+
+/* ================= ABAS ================= */
+let abaAtual="hoje";
+function irPara(aba){
+  abaAtual=aba;
+  document.querySelectorAll("nav.abas button").forEach(b=>b.setAttribute("aria-current",b.dataset.aba===aba?"page":"false"));
+  ["hoje","caminho","caderno","estante"].forEach(a=>$("#aba-"+a).hidden=a!==aba);
+  render(); scrollTo(0,0);
+}
+document.querySelectorAll("nav.abas button").forEach(b=>b.onclick=()=>irPara(b.dataset.aba));
+function render(){ aplicarTema(); ({hoje:renderHoje,caminho:renderCaminho,caderno:renderCaderno,estante:renderEstante})[abaAtual]() }
+
+/* ================= HOJE ================= */
+function praticaDoDia(){
+  if(portaConcluida()){
+    const sug={alvorada:"porta-contar",dia:"porta-descricao-fisica",poente:"porta-caminhada-lenta",noite:"porta-exame-noite"}[momento()];
+    return {id:sug,sub:"Sugestão para agora · a Porta está aberta"};
+  }
+  const d=diaDaPorta(), r=RITMO[(d-1)%14];
+  const rotulo = d<=14 ? `Porta · dia ${d} de 14` : `Porta · ${diasPorta().length} de 10 dias praticados`;
+  if(r.p==="livre") return {id:null,livre:"Descanse, ou repita a prática de que mais gostou.",sub:rotulo};
+  if(r.p==="favorita"||r.p==="estranha"){
+    const cont={}; ORDEM_PORTA.slice(1,5).forEach(id=>cont[id]=registros.filter(x=>x.pratica===id).length);
+    const ord=Object.entries(cont).sort((a,b)=>r.p==="favorita"?b[1]-a[1]:a[1]-b[1]);
+    return {id:ord[0][0],sub:rotulo+(r.p==="favorita"?" · a que você mais praticou":" · a que você menos praticou")};
+  }
+  return {id:r.p,min:r.min,final:r.final,sub:rotulo+(r.final?" · olhando as duas semanas":"")};
+}
+function atos(dia){ return [...new Set(registros.filter(x=>x.data===dia&&x.amanha&&x.amanha.trim()).map(x=>x.amanha.trim()))] }
+function renderHoje(){
+  const m=momento(), agora=new Date();
+  const dataTxt=agora.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
+  const f=FRASES[hash(hoje())%FRASES.length];
+  const pd=praticaDoDia();
+  let agoraHTML;
+  if(pd.id){
+    const P=PRATICAS[pd.id], min=pd.min||P.minutos, feito=feitoHoje(pd.id);
+    agoraHTML=`<button class="card" data-abrir="${pd.id}" data-min="${min}" ${pd.final?'data-final="1"':""}>
+      <div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(pd.sub)}${feito?" · feita hoje":""}</div></div>
+      <span class="min">${min} min</span><span class="play" aria-hidden="true">▶</span></button>`;
+  } else {
+    agoraHTML=`<div class="card" style="cursor:default"><div><div class="tit">Dia livre</div><div class="sub">${esc(pd.sub)} · ${esc(pd.livre)}</div></div></div>`;
+  }
+  const tr=feitoHoje("porta-tres-respiracoes"), ul=registros.find(r=>r.data===hoje()&&r.pratica==="porta-uma-linha");
+  const paraHoje=atos(somarDias(hoje(),-1)), paraAmanha=atos(hoje());
+  const dow=(new Date().getDay()+6)%7; const seg=somarDias(hoje(),-dow);
+  const letras=["S","T","Q","Q","S","S","D"];
+  let sem=""; for(let i=0;i<7;i++){const d=somarDias(seg,i); const c=praticouEm(d); sem+=`<div><span>${letras[i]}</span><div class="ponto ${c?"cheio":""} ${d===hoje()?"hoje":""} ${d>hoje()?"futuro":""}" title="${d}"></div></div>`}
+  const ontem=somarDias(hoje(),-1);
+  const gentil = (!praticouEm(ontem) && !praticouEm(hoje()) && registros.some(r=>r.data<ontem)) ? `<p class="gentil">Ontem não deu. Hoje é um bom dia para voltar.</p>` : "";
+  let portaInfo="";
+  if(!portaConcluida()){
+    const n=diasPorta().length;
+    portaInfo=`<div class="secao">A Porta</div><p style="margin:0;color:var(--muted)">${n} de 10 dias praticados. Não precisam ser seguidos.</p><div class="progresso" aria-hidden="true"><i style="width:${n*10}%"></i></div>`;
+  }
+  $("#aba-hoje").innerHTML=`
+    <div class="saudacao"><h1>${SAUDACAO[m]}</h1><span class="data">${esc(dataTxt)}</span></div>
+    <blockquote class="frase">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>
+    <div class="secao">Agora</div>${agoraHTML}
+    <div class="secao">Pequenos gestos</div>
+    <div class="gesto"><button class="check ${tr?"feito":""}" data-gesto="resp" aria-label="Marcar três respirações">${tr?"✓":""}</button>
+      <div class="txt">Três respirações <small>ao acordar · marque, ou peça o guia</small></div>
+      <button class="btn discreto" data-abrir="porta-tres-respiracoes">guiar</button></div>
+    <div class="gesto"><span class="check ${ul?"feito":""}" aria-hidden="true">${ul?"✓":""}</span>
+      <div class="txt">${ul?`Uma linha <small>${esc(ul.campos.linha)}</small>`:`<label for="linha">Uma linha <small>sobre o seu dia, à noite</small></label><input id="linha" class="linha-input" maxlength="200" placeholder="Escreva e toque Enter" enterkeyhint="done">`}</div></div>
+    ${paraHoje.length||paraAmanha.length?`<div class="secao">Com você hoje</div><div class="comvoce">
+      ${paraHoje.map(t=>`<p>${esc(t)}</p>`).join("")}${paraHoje.length?`<small>o que você se propôs ontem</small>`:""}
+      ${paraAmanha.length?`<p style="margin-top:${paraHoje.length?14:6}px;font-size:.95rem;color:var(--muted)">Para amanhã: ${paraAmanha.map(esc).join(" · ")}</p>`:""}
+    </div>`:""}
+    <div class="secao">Esta semana</div><div class="semana">${sem}</div>${gentil}
+    ${portaInfo}
+    <div class="secao">Práticas da Porta</div>
+    <div class="lista">${ORDEM_PORTA.map(id=>{const P=PRATICAS[id];return `<button class="card" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>
+  `;
+  const li=$("#linha"); if(li) li.addEventListener("keydown",e=>{ if(e.key==="Enter"&&li.value.trim()){ registrar("porta-uma-linha",{linha:li.value.trim()},0,""); toast("Linha guardada no seu fio."); renderHoje(); } });
+  $("#aba-hoje").querySelector('[data-gesto="resp"]').onclick=()=>{ if(!feitoHoje("porta-tres-respiracoes")){ registrar("porta-tres-respiracoes",{},30,""); toast("Três respirações marcadas."); } renderHoje(); };
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-abrir]"); if(a){ e.preventDefault(); iniciarSessao(a.dataset.abrir,{min:+a.dataset.min||null,final:!!a.dataset.final}); return; }
+  const f=e.target.closest("[data-ficha]"); if(f){ abrirFicha(f.dataset.ficha); }
+});
+
+/* ================= FICHA ================= */
+function abrirFicha(id){
+  const P=PRATICAS[id];
+  const q=t=>t?`<blockquote>${esc(t[0])}<cite>— ${esc(t[1])}</cite></blockquote>`:"";
+  $("#ficha").innerHTML=`
+    <div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+    <div class="wrap ficha">
+      <div class="meta">${esc(P.lugar)} · ${esc(P.movimento)} · ${esc(P.momento)} · ${P.minutos} min</div>
+      <h2 id="ficha-titulo">${esc(P.nome)}</h2>
+      <p class="umafrase">${esc(P.frase)}</p>
+      <h3>Origem</h3><p>${esc(P.origem)}</p>
+      <h3>Fonte</h3><p>${P.fonte.map(([t,x])=>`<span class="selo">${t}</span>${esc(x)}`).join("<br>")}</p>
+      ${P.trecho?`<h3>Trecho</h3>${q(P.trecho)}${q(P.trecho2)}`:""}
+      <h3>Como fazer</h3><ol>${P.passos.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
+      ${P.nota?`<p>${esc(P.nota)}</p>`:""}
+      ${P.cuidado?`<h3>Cuidado</h3><p class="cuidado">${esc(P.cuidado)}</p>`:""}
+      <div class="acoes"><button class="btn primario" data-comecar="${id}">Começar</button></div>
+    </div>`;
+  abrirTela("#ficha");
+  $("#ficha [data-comecar]").onclick=()=>{ fecharTela("#ficha"); iniciarSessao(id,{}); };
+}
+function abrirTela(s){ $(s).classList.add("aberta"); document.body.style.overflow="hidden"; $(s).scrollTop=0; const b=$(s).querySelector("button"); if(b) b.focus({preventScroll:true}); }
+function fecharTela(s){ $(s).classList.remove("aberta"); if(!document.querySelector(".tela.aberta")) document.body.style.overflow=""; }
+document.addEventListener("click",e=>{ const f=e.target.closest("[data-fechar]"); if(f){ fecharTela("#"+f.closest(".tela").id); } });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const t=[...document.querySelectorAll(".tela.aberta")].pop(); if(t&&t.id!=="sessao"&&t.id!=="boasvindas") fecharTela("#"+t.id); } });
+
+/* ================= SESSÃO ================= */
+let S=null, tick=null;
+function iniciarSessao(id,op){
+  const P=PRATICAS[id];
+  if(!progresso.portaInicio){ progresso.portaInicio=hoje(); salvar(); }
+  S={id, inicio:Date.now(), alvo:(op.min||P.minutos)*60, acum:0, rodando:false, t0:0, fase:"inicio", campos:{}, contagem:0, final:!!op.final, variante:"porta"};
+  if(id==="porta-descricao-fisica") S.campos.objeto=OBJETOS[Math.floor(Math.random()*OBJETOS.length)];
+  abrirTela("#sessao"); manterAcesa(); desenharSessao();
+}
+const decorrido=()=>S.acum+(S.rodando?(Date.now()-S.t0)/1000:0);
+function play(){ if(!S.rodando){S.rodando=true;S.t0=Date.now();} clearInterval(tick); tick=setInterval(passo,250); }
+function pausar(){ if(S&&S.rodando){S.acum=decorrido();S.rodando=false;} clearInterval(tick); }
+function passo(){
+  if(!S) return;
+  const el=$("#relogio"), resta=S.alvo-decorrido();
+  if(el) el.textContent=fmt(resta);
+  const mec=PRATICAS[S.id].mecanica;
+  if(resta<=0 && S.fase==="rodando" && (mec==="contar"||mec==="cronometro")){ pausar(); sino(true); S.fase="fim"; desenharSessao(); }
+  guardarSessao();
+}
+function guardarSessao(){ if(S) store.set("ee-sessao",{...S,acum:Math.round(decorrido()),rodando:false,salvoEm:Date.now(),dia:hoje()}); }
+function encerrar(){ pausar(); S.fase="fim"; desenharSessao(); }
+function sair(){ pausar(); soltarTela(); store.del("ee-sessao"); S=null; fecharTela("#sessao"); render(); }
+
+function desenharSessao(){
+  const P=PRATICAS[S.id], el=$("#sessao");
+  if(S.fase==="fim"){ desenharFim(); return; }
+  const barra=`<div class="barra"><button class="btn discreto" id="s-sair">✕ Sair</button><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span style="width:70px"></span></div>`;
+  const mec=P.mecanica;
+  let corpo="";
+  if(mec==="respiracao"){
+    corpo=`<div class="palco"><p class="instr" id="r-txt">Quando estiver pronto, comece.</p><div class="circulo" id="r-circ"></div>
+      <p class="instr pequena" id="r-cont">três respirações</p>
+      <div class="rodape-sessao"><button class="btn primario" id="r-ir">Começar</button></div></div>`;
+  } else if(mec==="contar"||mec==="cronometro"){
+    const instr = mec==="contar" ? "Conte cada expiração, de um a dez. No dez, volte ao um. Perdeu a conta? Volte ao um." : P.instrucao;
+    corpo=`<div class="palco">
+      <p class="instr">${esc(instr)}</p>
+      <div class="relogio" id="relogio">${fmt(S.alvo-decorrido())}</div>
+      ${mec==="contar"?`<button class="toque" id="c-toque" aria-label="Completei dez respirações"><span id="c-num">${S.contagem}</span><small>toque a cada dez</small></button>`:""}
+      <div class="rodape-sessao">
+        <button class="btn primario" id="t-play">${S.fase==="inicio"?"Começar":(S.rodando?"Pausar":"Continuar")}</button>
+        ${S.fase!=="inicio"?`<button class="btn" id="t-fim">Encerrar</button>`:""}
+      </div>
+      <p class="instr pequena" style="margin-top:18px">${Math.round(S.alvo/60)} minutos · um sino marca o início e o fim</p>
+    </div>`;
+  } else if(mec==="caderno"){
+    corpo=`<div class="palco"><div class="form">
+      <p class="instr" style="margin:0 auto 6px;text-align:center">Descreva a coisa como ela é, sem palavras de valor.</p>
+      <div class="campo"><label for="f-objeto">Objeto</label><input id="f-objeto" value="${esc(S.campos.objeto||"")}"><small style="color:var(--muted)">sugestão sorteada — troque se quiser</small></div>
+      <div class="campo"><label for="f-descricao">De que é feito, como chegou a existir, em que vai se desfazer</label><textarea id="f-descricao" rows="5">${esc(S.campos.descricao||"")}</textarea></div>
+      <div class="campo"><label for="f-olhar">O que mudou no seu olhar?</label><input id="f-olhar" value="${esc(S.campos.olhar||"")}"></div>
+      <div class="rodape-sessao"><button class="btn primario" id="cad-ok">Concluir</button></div>
+      <p class="instr pequena centro" style="margin:16px auto 0">sem pressa · cerca de ${Math.round(S.alvo/60)} minutos</p>
+    </div></div>`;
+  } else if(mec==="exame"){
+    const qs=P.variantes[S.variante];
+    corpo=`<div class="palco"><div class="form">
+      <p class="instr centro" style="margin:0 auto 8px">${S.final?"Repasse as duas semanas da Porta, do primeiro dia até hoje.":"Repasse o dia do começo ao fim, como um filme rápido."}</p>
+      <div class="alternar" role="group" aria-label="Versão do exame">
+        <button data-var="porta" aria-pressed="${S.variante==="porta"}">Três perguntas</button>
+        <button data-var="relacoes" aria-pressed="${S.variante==="relacoes"}">Das relações (Epicteto)</button>
+      </div>
+      ${qs.map(([k,l])=>`<div class="campo"><label for="e-${k}">${esc(l)}</label><textarea id="e-${k}" rows="2" data-k="${k}">${esc(S.campos[k]||"")}</textarea></div>`).join("")}
+      <blockquote class="frase centro" style="margin:18px 0 6px">“Cuida de não fazer mais isso; desta vez, eu te perdoo.”<cite style="text-align:center">— Sêneca</cite></blockquote>
+      <div class="rodape-sessao"><button class="btn primario" id="ex-ok">Concluir</button><button class="btn discreto" id="ex-pensar">Só pensar, sem escrever</button></div>
+    </div></div>`;
+  } else if(mec==="linha"){
+    corpo=`<div class="palco"><div class="form"><div class="campo"><label for="f-linha">Uma linha sobre o seu dia</label><input id="f-linha" maxlength="200" value="${esc(S.campos.linha||"")}"></div>
+      <div class="rodape-sessao"><button class="btn primario" id="li-ok">Guardar</button></div></div></div>`;
+  }
+  el.innerHTML=barra+corpo;
+  $("#s-sair").onclick=()=>{
+    const escreveu=Object.entries(S.campos).some(([k,v])=>k!=="objeto"&&v&&String(v).trim());
+    if((S.fase!=="inicio"&&decorrido()>20)||escreveu){ if(!confirm("Sair sem registrar esta sessão?")) return; }
+    sair();
+  };
+  if(mec==="respiracao"){
+    $("#r-ir").onclick=()=>{ $("#r-ir").hidden=true; S.fase="rodando"; respirar(); };
+  }
+  if(mec==="contar"||mec==="cronometro"){
+    $("#t-play").onclick=()=>{
+      if(S.fase==="inicio"){ S.fase="rodando"; sino(false); play(); desenharSessao(); return; }
+      if(S.rodando) pausar(); else play();
+      desenharSessao();
+    };
+    const tf=$("#t-fim"); if(tf) tf.onclick=encerrar;
+    const ct=$("#c-toque"); if(ct) ct.onclick=()=>{ S.contagem++; $("#c-num").textContent=S.contagem; try{prefs.vibra&&navigator.vibrate&&navigator.vibrate(30)}catch{} };
+    if(S.rodando){ clearInterval(tick); tick=setInterval(passo,250); }
+  }
+  if(mec==="caderno"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    ["objeto","descricao","olhar"].forEach(k=>{ const i=$("#f-"+k); i.oninput=()=>{S.campos[k]=i.value;guardarSessao()} });
+    $("#cad-ok").onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="exame"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    el.querySelectorAll("[data-var]").forEach(b=>b.onclick=()=>{ S.variante=b.dataset.var; desenharSessao(); });
+    el.querySelectorAll("textarea[data-k]").forEach(t=>t.oninput=()=>{S.campos[t.dataset.k]=t.value;guardarSessao()});
+    $("#ex-ok").onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
+    $("#ex-pensar").onclick=()=>{ pausar(); S.soPensar=true; S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="linha"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    const i=$("#f-linha"); i.focus(); i.oninput=()=>{S.campos.linha=i.value};
+    $("#li-ok").onclick=()=>{ if(!i.value.trim()){i.focus();return} pausar(); S.fase="fim"; desenharSessao(); };
+  }
+}
+function respirar(){
+  const c=$("#r-circ"), t=$("#r-txt"), n=$("#r-cont"); let ciclo=0;
+  sino(false);
+  const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const vivo=()=>S&&S.fase==="rodando"&&$("#r-circ")===c;
+  function inspira(){ if(!vivo()) return; ciclo++; n.textContent=`respiração ${ciclo} de 3`; t.textContent="Inspire…"; c.style.transform=reduz?"scale(.8)":"scale(1)"; setTimeout(expira,5000); }
+  function expira(){ if(!vivo()) return; t.textContent="Expire…"; c.style.transform="scale(.55)"; setTimeout(()=>{ if(!vivo()) return; if(ciclo<3) inspira(); else { S.acum=30; S.fase="fim"; sino(true); desenharSessao(); } },5000); }
+  setTimeout(inspira,600);
+}
+const FRASES_FIM = {
+  "porta-tres-respiracoes":"Volta-te para ti mesmo e olha.",
+  "porta-contar":"Perceber que se perdeu já é a prática.",
+  "porta-descricao-fisica":"Ver a coisa como ela é: o começo da liberdade.",
+  "porta-caminhada-lenta":"Quando danço, danço; quando durmo, durmo.",
+  "porta-exame-noite":"Desta vez, eu te perdoo.",
+  "porta-uma-linha":"Nenhum dia sem uma linha."
+};
+function desenharFim(){
+  const P=PRATICAS[S.id];
+  const pedeAto = ["caderno","exame"].includes(P.mecanica);
+  $("#sessao").innerHTML=`<div class="barra"><span></span><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span></span></div>
+  <div class="palco"><div class="form centro">
+    <p class="fim-frase">${esc(FRASES_FIM[S.id]||"")}</p>
+    <div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>
+    <div class="rodape-sessao"><button class="btn primario" id="fim-ok">Registrar</button><button class="btn discreto" id="fim-nao">Não registrar</button></div>
+  </div></div>`;
+  $("#f-amanha").oninput=e=>{S.amanha=e.target.value;guardarSessao()};
+  $("#fim-ok").onclick=()=>{
+    const campos={...S.campos};
+    if(S.id==="porta-exame-noite"){ campos._variante=S.variante; if(S.soPensar) campos._soPensar=true; if(S.final) campos._final=true; }
+    if(S.id==="porta-contar"&&S.contagem) campos._dezenas=S.contagem;
+    registrar(S.id,campos,Math.round(decorrido()),($("#f-amanha").value||"").trim());
+    toast("Registrado."); sair();
+  };
+  $("#fim-nao").onclick=()=>{ if(confirm("Descartar esta sessão?")) sair(); };
+}
+function registrar(pratica,campos,segundos,amanha){
+  const agora=new Date();
+  registros.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:hoje(), hora:agora.toTimeString().slice(0,5), pratica, segundos, campos, amanha});
+  if(!progresso.portaInicio) progresso.portaInicio=hoje();
+  salvar();
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") guardarSessao(); else { manterAcesa(); aplicarTema(); } });
+
+/* ================= RETOMAR ================= */
+function oferecerRetomar(){
+  const s=store.get("ee-sessao",null);
+  if(!s||s.dia!==hoje()||Date.now()-s.salvoEm>3*3600e3||!PRATICAS[s.id]||s.fase==="inicio") { store.del("ee-sessao"); return; }
+  const P=PRATICAS[s.id];
+  const bloco=document.createElement("div");
+  bloco.className="card"; bloco.style.marginBottom="12px"; bloco.style.cursor="default";
+  bloco.innerHTML=`<div><div class="tit">Retomar ${esc(P.nome)}?</div><div class="sub">Você parou em ${fmt(s.acum)}.</div></div><span class="min"></span>
+    <button class="btn primario" id="ret-sim">Retomar</button><button class="btn discreto" id="ret-nao" aria-label="Descartar">✕</button>`;
+  $("#aba-hoje").prepend(bloco);
+  $("#ret-sim").onclick=()=>{ S={...s,rodando:false}; if(PRATICAS[S.id].mecanica==="respiracao") S.fase="inicio"; abrirTela("#sessao"); manterAcesa(); desenharSessao(); bloco.remove(); };
+  $("#ret-nao").onclick=()=>{ store.del("ee-sessao"); bloco.remove(); };
+}
+
+/* ================= CADERNO ================= */
+let filtroCad="tudo";
+const ROTULOS={objeto:"Objeto",descricao:"Descrição",olhar:"O que mudou no olhar",desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",linha:"Linha"};
+function renderCaderno(){
+  const filtros=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["porta-descricao-fisica","Descrições"],["amanha","Atos de amanhã"]];
+  let lista=[...registros].reverse();
+  if(filtroCad==="amanha") lista=lista.filter(r=>r.amanha);
+  else if(filtroCad!=="tudo") lista=lista.filter(r=>r.pratica===filtroCad);
+  lista=lista.filter(r=>r.amanha||Object.entries(r.campos||{}).some(([k,v])=>!k.startsWith("_")&&String(v).trim()));
+  const item=r=>{
+    const P=PRATICAS[r.pratica]; const dt=new Date(r.data+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"});
+    const campos=Object.entries(r.campos||{}).filter(([k,v])=>!k.startsWith("_")&&String(v).trim());
+    return `<article class="reg"><div class="cab"><span class="nomep">${esc(P?P.nome:r.pratica)}</span><span>${dt} · ${esc(r.hora||"")}</span></div>
+      <dl>${filtroCad==="amanha"?"":campos.map(([k,v])=>`<dt>${esc(ROTULOS[k]||k)}</dt><dd>${esc(v)}</dd>`).join("")}${r.amanha?`<dt>Amanhã, vou…</dt><dd>${esc(r.amanha)}</dd>`:""}</dl>
+      <div style="text-align:right"><button class="btn discreto" data-apagar="${r.id}" style="font-size:.85rem;padding:6px 8px">apagar</button></div></article>`;
+  };
+  $("#aba-caderno").innerHTML=`<h1 style="margin:8px 0 14px">Caderno</h1>
+    <div class="filtro" role="group" aria-label="Filtrar">${filtros.map(([k,l])=>`<button data-fc="${k}" aria-pressed="${filtroCad===k}">${l}</button>`).join("")}</div>
+    ${lista.length?`<div class="lista">${lista.map(item).join("")}</div>`:`<p class="vazio">Nada escrito aqui ainda.<br>O caderno é para usar, não para mostrar.</p>`}`;
+  $("#aba-caderno").querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{filtroCad=b.dataset.fc;renderCaderno()});
+  $("#aba-caderno").querySelectorAll("[data-apagar]").forEach(b=>b.onclick=()=>{ if(confirm("Apagar este registro?")){ registros=registros.filter(r=>r.id!==b.dataset.apagar); salvar(); renderCaderno(); } });
+}
+
+/* ================= CAMINHO ================= */
+function renderCaminho(){
+  const ramos=[["Atenção","--atencao"],["Liberdade","--liberdade"],["Coração","--coracao"],["Finitude","--finitude"],["Beleza","--beleza"],["Leitura","--leitura"]];
+  const aberta=portaConcluida(), n=diasPorta().length;
+  const cx=170,cy=170;
+  let raios="";
+  ramos.forEach(([nome,cor],i)=>{
+    const ang=(-90+i*60)*Math.PI/180, x1=cx+Math.cos(ang)*38, y1=cy+Math.sin(ang)*38, x2=cx+Math.cos(ang)*128, y2=cy+Math.sin(ang)*128;
+    const lx=cx+Math.cos(ang)*150, ly=cy+Math.sin(ang)*150;
+    raios+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(${cor})" stroke-width="3" stroke-linecap="round" opacity="${aberta?1:.35}"/>
+      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" font-family="system-ui,sans-serif">${nome}</text>`;
+  });
+  const aneis=[64,96,128].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${i===0&&aberta?2.5:1}" ${i>0||!aberta?'stroke-dasharray="3 5"':""}/>`).join("");
+  $("#aba-caminho").innerHTML=`<h1 style="margin:8px 0 6px">Caminho</h1>
+    <p style="color:var(--muted);margin:0 0 6px;line-height:1.5">No centro, a Porta. Os seis raios são os ramos; os três anéis, os degraus: Purificação, Iluminação, Simplificação.</p>
+    <svg class="mapa" viewBox="0 0 340 340" role="img" aria-label="Mapa do caminho: a Porta no centro e seis ramos ${aberta?"abertos no primeiro degrau":"ainda fechados"}">
+      ${aneis}${raios}
+      <circle cx="${cx}" cy="${cy}" r="30" fill="${aberta?"var(--porta)":"var(--surface)"}" fill-opacity="${aberta?.45:1}" stroke="var(--line)" stroke-width="3"/>
+      ${aberta?"":`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="var(--porta)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="${n*10} 100" transform="rotate(-90 ${cx} ${cy})"/>`}
+      <text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--ink)" font-family="Georgia,serif">Porta</text>
+    </svg>
+    <div class="card" style="cursor:default;display:block">
+      ${aberta?`<div class="tit">A Porta está aberta</div><div class="sub">Os seis ramos chegam na próxima etapa do protótipo.</div>`
+        :`<div class="tit">Voltar-se</div><div class="sub">${n} de 10 dias praticados. Ao completar, abrem-se os seis ramos no degrau de Purificação.</div><div class="progresso"><i style="width:${n*10}%"></i></div>`}
+    </div>`;
+}
+
+/* ================= ESTANTE ================= */
+function renderEstante(){
+  $("#aba-estante").innerHTML=`<h1 style="margin:8px 0 6px">Estante</h1>
+    <p class="vazio" style="padding:20px 10px">A biblioteca — 34 textos de várias tradições, com o original ao lado — chega numa próxima etapa.</p>
+    <div class="secao">Enquanto isso, frases</div>
+    <div>${FRASES.map(f=>`<blockquote class="frase" style="margin:0 0 14px">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>`).join("")}</div>`;
+}
+
+/* ================= AJUSTES ================= */
+function abrirAjustes(){
+  const seg=(chave,ops)=>`<div class="seg" role="group">${ops.map(([v,l])=>`<button data-pref="${chave}" data-v="${v}" aria-pressed="${String(prefs[chave])===String(v)}">${l}</button>`).join("")}</div>`;
+  $("#ajustes").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+  <div class="wrap"><h1 id="ajustes-titulo" style="margin-bottom:10px">Ajustes</h1>
+    <div class="opcao"><div>Sino<small>início e fim das sessões</small></div>${seg("som",[[true,"Ligado"],[false,"Desligado"]])}</div>
+    <div class="opcao"><div>Vibração</div>${seg("vibra",[[true,"Ligada"],[false,"Desligada"]])}</div>
+    <div class="opcao"><div>Tema<small>automático: escurece à noite</small></div>${seg("tema",[["auto","Auto"],["claro","Claro"],["escuro","Escuro"]])}</div>
+    <div class="opcao"><div>Já pratico<small>abrir a Porta sem os 10 dias</small></div><button class="btn" id="aj-ja">${progresso.jaPratico?"Desfazer":"Abrir a Porta"}</button></div>
+    <div class="opcao"><div>Exportar<small>um arquivo com tudo o que você registrou</small></div><button class="btn" id="aj-exp">Exportar</button></div>
+    <div class="opcao"><div>Importar<small>substitui os dados atuais</small></div><label class="btn" for="aj-imp" style="cursor:pointer">Importar</label><input type="file" id="aj-imp" accept="application/json,.json" hidden></div>
+    <div class="opcao"><div>Testar o sino</div><button class="btn" id="aj-sino">Tocar</button></div>
+    <div class="opcao"><div>Instalar no aparelho<small>${instalado()?"já está instalado: funciona sem internet":(pedidoInstalar?"cria um ícone na tela inicial e funciona sem internet":(ehIOS()?"no Safari: Compartilhar → “Adicionar à Tela de Início”":"no navegador: menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”"))}</small></div>${pedidoInstalar&&!instalado()?`<button class="btn" id="aj-instalar">Instalar</button>`:""}</div>
+    <div class="opcao"><div>Sem internet<small id="aj-offline">${"serviceWorker" in navigator?(navigator.serviceWorker.controller?"pronto: o app está guardado neste aparelho":"preparando… abra o app mais uma vez com internet"):"este navegador não guarda o app para uso offline"}</small></div></div>
+    <div class="secao">Cuidado</div><p class="cuidado">${esc(AVISO)}</p>
+    <div class="acoes"><button class="btn discreto" id="aj-apagar" style="color:var(--coracao)">Apagar todos os dados</button></div>
+    <p style="color:var(--muted);font-size:.8rem;text-align:center">Protótipo · etapa 1 (a Porta)</p>
+  </div>`;
+  abrirTela("#ajustes");
+  $("#ajustes").querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>{ const k=b.dataset.pref; let v=b.dataset.v; if(v==="true")v=true; else if(v==="false")v=false; prefs[k]=v; salvar(); aplicarTema(); abrirAjustes(); });
+  $("#aj-ja").onclick=()=>{ progresso.jaPratico=!progresso.jaPratico; salvar(); abrirAjustes(); };
+  $("#aj-sino").onclick=()=>sino(true);
+  const ai=$("#aj-instalar"); if(ai) ai.onclick=instalar;
+  $("#aj-exp").onclick=()=>{
+    const blob=new Blob([JSON.stringify({app:"exercicios-espirituais",versao:1,exportadoEm:new Date().toISOString(),prefs,registros,progresso},null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`exercicios-${hoje()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  };
+  $("#aj-imp").onchange=e=>{
+    const f=e.target.files[0]; if(!f) return;
+    f.text().then(t=>{ const d=JSON.parse(t); if(!Array.isArray(d.registros)) throw 0;
+      if(!confirm(`Importar ${d.registros.length} registros? Os dados atuais serão substituídos.`)) return;
+      registros=d.registros.filter(r=>r&&r.data&&r.pratica); progresso=d.progresso||progresso; prefs={...prefs,...(d.prefs||{})}; salvar(); toast("Dados importados."); abrirAjustes(); })
+    .catch(()=>toast("Não consegui ler esse arquivo."));
+  };
+  $("#aj-apagar").onclick=()=>{ if(confirm("Apagar todos os registros e ajustes deste aparelho? Isso não pode ser desfeito.")){ ["ee-prefs","ee-registros","ee-progresso","ee-sessao"].forEach(k=>store.del(k)); location.reload(); } };
+}
+$("#abrir-ajustes").onclick=abrirAjustes;
+
+/* ================= BOAS-VINDAS ================= */
+function boasVindas(){
+  $("#boasvindas").innerHTML=`<div class="palco" style="max-width:520px">
+    <h1 id="bv-titulo" style="font-size:1.9rem;margin-bottom:14px">Exercícios espirituais</h1>
+    <p class="instr" style="max-width:34ch">Práticas de várias tradições, filosóficas e religiosas, para fazer com ou sem fé.</p>
+    <blockquote class="frase" style="margin:22px 0">“Volta-te para ti mesmo e olha.”<cite style="text-align:center">— Plotino</cite></blockquote>
+    <p style="line-height:1.55;color:var(--muted);font-size:.95rem">${esc(AVISO)}</p>
+    <div class="rodape-sessao" style="flex-direction:column;align-items:center">
+      <button class="btn primario" id="bv-porta">Atravessar a Porta (14 dias)</button>
+      <button class="btn discreto" id="bv-ja">Já pratico — entrar direto</button>
+    </div></div>`;
+  abrirTela("#boasvindas");
+  const fim=ja=>{ prefs.bemvindo=true; if(ja) progresso.jaPratico=true; if(!progresso.portaInicio) progresso.portaInicio=hoje(); salvar(); fecharTela("#boasvindas"); render(); };
+  $("#bv-porta").onclick=()=>fim(false); $("#bv-ja").onclick=()=>fim(true);
+}
+
+/* ================= INSTALAÇÃO E MODO OFFLINE ================= */
+let pedidoInstalar=null, persistPedido=false;
+const ehIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const instalado=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+function pedirPersistencia(){
+  if(persistPedido||!navigator.storage||!navigator.storage.persist) return;
+  persistPedido=true;
+  navigator.storage.persisted().then(p=>{ if(!p) return navigator.storage.persist() }).catch(()=>{});
+}
+async function instalar(){
+  if(!pedidoInstalar) return;
+  pedidoInstalar.prompt();
+  try{ await pedidoInstalar.userChoice }catch{}
+  pedidoInstalar=null; $("#instalar").hidden=true;
+  if($("#ajustes").classList.contains("aberta")) abrirAjustes();
+}
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); pedidoInstalar=e; if(!instalado()) $("#instalar").hidden=false; });
+window.addEventListener("appinstalled",()=>{ pedidoInstalar=null; $("#instalar").hidden=true; pedirPersistencia(); toast("Instalado. Funciona sem internet."); });
+$("#instalar").onclick=instalar;
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost"||location.hostname==="127.0.0.1")){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+if(instalado()) pedirPersistencia();
+const registrarOriginal=registrar;
+registrar=function(...a){ registrarOriginal(...a); pedirPersistencia(); };
+
+/* ================= INÍCIO ================= */
+aplicarTema();
+render();
+oferecerRetomar();
+if(!prefs.bemvindo) boasVindas();
+setInterval(()=>{ if(!S) aplicarTema(); },60000);
+</script>
+</body>
+</html>
