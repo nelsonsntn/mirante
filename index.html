@@ -411,6 +411,160 @@ const PRATICAS = {
     passos:["De manhã, leia o texto do dia e escolha uma palavra.","Leve-a com você. Volte a ela quando lembrar.","À noite, escreva: o que essa palavra fez hoje?"], fim:"Quem está em toda parte não está em parte alguma."
   }
 };
+
+/* ---------- Iluminação (degrau 2) ---------- */
+const CVV = "Se você tem pensamentos de morte, procure ajuda agora: CVV — Centro de Valorização da Vida, ligue 188 (gratuito, 24 horas) ou converse pelo chat em cvv.org.br.";
+Object.assign(PRATICAS,{
+  "atencao-so-sentar": {
+    nome:"Só sentar", lugar:"Atenção · Iluminação", ramo:"atencao", degrau:2, movimento:"permanecer", momento:"manhã", mom:["alvorada"], minutos:35, mecanica:"etapas",
+    frase:"Sentar sem objeto — só a postura e o que vier. Entre dois blocos, caminhar devagar.",
+    origem:"No zen sōtō, shikantaza: “apenas sentar”. Dōgen, no século XIII, resumiu a instrução numa fórmula célebre: “pensa o não-pensar”. Entre os períodos sentados, a caminhada lenta (kinhin).",
+    fonte:[["atestado","Dōgen, Fukanzazengi; tradição sōtō"],["adaptação","dois blocos de 15 minutos com 5 de caminhada lenta"]],
+    trecho:["Pensa o não-pensar. Como se pensa o não-pensar? Para além do pensar.","Dōgen, Fukanzazengi (tradução nossa da fórmula)"],
+    passos:["Sente-se com as costas retas, sem rigidez.","Não conte, não nomeie, não use palavra: só a postura, a respiração e o que vier.","No sino, levante-se e caminhe muito devagar por 5 minutos.","No sino, sente-se de novo."],
+    fases:[["Sente-se. Só a postura, a respiração e o que vier. Nada a alcançar.",900],["Levante-se devagar. Caminhada lenta: um passo por respiração.",300],["Sente-se de novo. Só sentar.",900]],
+    nota:"A fórmula “pensa o não-pensar” falta num manuscrito antigo do Fukanzazengi e pode ser acréscimo posterior; ela é tradicional na escola.",
+    cuidado:"Sem objeto, a mente pode ficar agitada ou sonolenta. Voltar a contar respirações é sempre permitido.", fim:"Pensa o não-pensar."
+  },
+  "atencao-palavra-ancora": {
+    nome:"Palavra-âncora", lugar:"Atenção · Iluminação", ramo:"atencao", degrau:2, movimento:"permanecer", momento:"manhã e fim da tarde", mom:["alvorada","poente"], minutos:20, mecanica:"cronometro",
+    frase:"Uma palavra curta que diga a sua intenção — usada só para voltar.",
+    origem:"A Nuvem do Não-Saber, obra inglesa anônima do século XIV, ensina a envolver uma “intenção nua” numa palavra de uma sílaba — e deixa a escolha da palavra a quem pratica. A “oração centrante” moderna nasceu deste capítulo.",
+    fonte:[["atestado","A Nuvem do Não-Saber, cap. 7 (versão de E. Underhill, 1922)"],["adaptação","a palavra é escolhida pela pessoa e diz a sua intenção"]],
+    trecho:["Toma só uma palavrinha de uma sílaba: quanto mais curta, mais concorda com a obra do espírito. Uma palavra assim é esta palavra DEUS, ou esta palavra AMOR. Escolhe a que quiseres, ou outra, a que mais te agradar. […] Se algum pensamento te pressionar perguntando o que queres, não lhe respondas senão com esta única palavra.","A Nuvem do Não-Saber, cap. 7 (tradução nossa, indireta)"],
+    passos:["Escolha uma palavra curta que diga a sua intenção: “sim”, “paz”, “aqui”, “luz”.","Sente-se e fique em silêncio.","Quando perceber que a mente se foi, volte com a palavra — uma vez, com suavidade.","A palavra não é repetida o tempo todo: ela só marca a volta."],
+    campoInicial:["palavra","A sua palavra"], instr:"Quando a mente se distrair, volte com a sua palavra — uma vez, com suavidade. Não a repita o tempo todo.",
+    cuidado:"Não é mantra nem concentração forçada. Se cansar, abra os olhos e fique só em silêncio.", fim:"Uma intenção nua, envolta numa palavra."
+  },
+  "atencao-repeticao": {
+    nome:"Repetição contada", lugar:"Atenção · Iluminação", ramo:"atencao", degrau:2, movimento:"permanecer", momento:"qualquer", mom:["dia","noite"], minutos:10, mecanica:"repeticao",
+    frase:"Repetir uma frase escolhida, em ciclos contados.",
+    origem:"Muitas tradições contam repetições: a Oração de Jesus no cordão de nós ortodoxo (33, 50 ou 100 nós); o dhikr islâmico, com a “glorificação de Fátima” (33, 33 e 34 vezes, antes de dormir); o rosário católico, em dezenas; o colar de 108 contas do hinduísmo e do budismo. Nelas, a repetição é oração. Aqui, a frase é sua.",
+    fonte:[["atestado","Relato de um peregrino russo (séc. XIX); Ṣaḥīḥ al-Bukhārī 6318; Sutra das sementes de saboneteira (Taishō 786)"],["adaptação","a frase e o tamanho do ciclo são escolhidos pela pessoa"]],
+    passos:["Escolha uma frase curta — sua, ou da biblioteca.","Escolha o tamanho do ciclo: 33, 50, 100 ou 108.","A cada repetição, um toque na tela. O aparelho vibra ao completar o ciclo."],
+    nota:"Nenhuma fórmula sagrada é oferecida pronta: nas tradições de origem, elas são oração, e merecem respeito.",
+    cuidado:"Se a repetição virar automatismo tenso, pare, respire, e recomece mais devagar.", fim:"Os versos são para usar, não para recitar."
+  },
+  "liberdade-ensaio-do-dia": {
+    nome:"Ensaio do dia", lugar:"Liberdade · Iluminação", ramo:"liberdade", degrau:2, movimento:"permanecer", momento:"ao acordar", mom:["alvorada"], minutos:5, mecanica:"caderno",
+    frase:"Percorrer de manhã o dia que vem, e escolher como agir.",
+    origem:"Porfírio conta que Pitágoras mandava cuidar de dois momentos: o de dormir e o de acordar. Para a manhã, os Versos de ouro. Marco Aurélio começava o dia lembrando que encontraria gente difícil — e que nascemos para cooperar.",
+    fonte:[["atestado","Porfírio, Vida de Pitágoras 40; Marco Aurélio, Meditações II, 1"],["adaptação","mais gentil que a antecipação estoica dos males"]],
+    trecho:["Primeiro, ao te ergueres do sono doce como mel, observa bem as obras que vais cumprir no dia.","Versos de ouro, citados por Porfírio"],
+    passos:["Antes de começar o dia, percorra-o: compromissos, encontros.","Escolha uma dificuldade provável.","Decida como quer agir nela."],
+    instr:"O dia que vem, e como você quer agir nele.",
+    campos:[["fazer","O que vou fazer hoje","textarea"],["quem","Quem vou encontrar","input"],["dificuldade","Uma dificuldade provável","input"],["agir","Como quero agir nela","input"]],
+    semAto:true, fim:"Levanto-me para a obra de um ser humano."
+  },
+  "liberdade-renuncias": {
+    nome:"Pequenas renúncias", lugar:"Liberdade · Iluminação", ramo:"liberdade", degrau:2, movimento:"permanecer", momento:"escolha de manhã, marca à noite", mom:["alvorada","noite"], minutos:2, mecanica:"manhanoite",
+    frase:"Uma renúncia pequena por dia — sem contar a ninguém.",
+    origem:"Epicteto zombava de quem treinava com proezas para ser admirado. O treino bom é pequeno, ordinário e secreto. Ele cita o conselho de Apolônio: num dia de calor, encher a boca de água fria, cuspir — e não contar a ninguém.",
+    fonte:[["atestado","Epicteto, Diatribes III, 12 (“Sobre o treino”)"],["adaptação","uma renúncia por dia, escolhida contra a inclinação do momento"]],
+    trecho:["Se treinas para te mostrares, estás voltado para fora, procurando espectadores que digam: “que grande homem!”. Por isso Apolônio dizia bem: “Quando quiseres treinar para ti mesmo, num dia de calor, com sede, enche a boca de água fria, cospe — e não contes a ninguém.”","Epicteto, Diatribes III, 12"],
+    passos:["De manhã, escolha uma renúncia pequena, contra a inclinação do momento.","Não conte a ninguém.","À noite, marque como foi."],
+    manha:{instr:"Uma renúncia pequena para hoje. Ninguém precisa saber.",campos:[["renuncia","Hoje, renuncio a…","input"]],ideias:["o segundo café","a sobremesa","a resposta rápida numa discussão","rolar o celular antes de dormir","reclamar do tempo","a última palavra","comprar o que não preciso","a série de hoje à noite"]},
+    noite:{instr:"Como foi a renúncia de hoje?",marcas:[["feita","Feita"],["parte","Em parte"],["nao","Não"]],campos:[["linha","Uma linha, se quiser","input"]]},
+    cuidado:"Nunca com comida, se você tem ou teve transtorno alimentar: prefira renúncias de atenção e de fala.", fim:"E não contes a ninguém."
+  },
+  "coracao-desejos-de-bem": {
+    nome:"Desejos de bem", lugar:"Coração · Iluminação", ramo:"coracao", degrau:2, movimento:"sair", momento:"qualquer", mom:["alvorada","dia","noite"], minutos:9, mecanica:"etapas",
+    frase:"Desejar bem a si mesmo, a alguém querido e a alguém neutro.",
+    origem:"O Discurso sobre a benevolência (Karaṇīya Metta Sutta) pede um coração sem medida, como o de uma mãe pelo único filho. O manual de Buddhaghosa ensina a ordem: começar por si mesmo, como exemplo; depois alguém querido; depois alguém neutro. Os difíceis ficam para depois.",
+    fonte:[["atestado","Sutta Nipāta 1.8; Visuddhimagga IX"],["adaptação","frases em português; o hostil e “todos” ficam para o degrau seguinte"]],
+    trecho:["Os que se veem e os que não se veem, os que vivem longe e os que vivem perto, os que já nasceram e os que ainda vão nascer — que todos os seres tenham o coração em paz.","Sutta Nipāta 1.8"],
+    trecho2:["Como uma mãe protegeria com a vida o seu único filho, assim também, para com todos os seres, cultive um coração sem medida.","Sutta Nipāta 1.8"],
+    passos:["Para você mesmo: “Que eu esteja em paz. Que eu esteja em segurança. Que eu viva com leveza.”","Para alguém querido, com as mesmas frases.","Para alguém neutro — o porteiro, a moça da padaria."],
+    fases:[["Para você mesmo, como exemplo: que eu esteja em paz. Que eu esteja em segurança. Que eu viva com leveza.",180],["Para alguém querido: que você esteja em paz. Que você esteja em segurança. Que você viva com leveza.",180],["Para alguém neutro, que você mal conhece: que você esteja em paz. Que você esteja em segurança. Que você viva com leveza.",180]],
+    nota:"Simpatia, não empatia: desejar bem não é sentir a dor do outro nem tomar o lugar dele.",
+    cuidado:"Se começar por você mesmo for difícil, comece por alguém querido. Não comece por pessoas difíceis.", fim:"Que todos os seres tenham o coração em paz."
+  },
+  "coracao-um-so-ser-vivo": {
+    nome:"Um só ser vivo", lugar:"Coração · Iluminação", ramo:"coracao", degrau:2, movimento:"sair", momento:"qualquer", mom:["dia","poente"], minutos:7, mecanica:"etapas",
+    frase:"Sentir o mundo como um único ser vivo — e o distante como próximo.",
+    origem:"Marco Aurélio pedia para pensar sem cessar no mundo como um só ser vivo. Plotino chama isso de simpatia: tudo sente em conjunto, e o distante é próximo. É o fundamento do ramo Coração.",
+    fonte:[["atestado","Marco Aurélio, Meditações IV, 40; Plotino, Enéadas IV, 4, 32"],["adaptação","visualização guiada que termina num gesto"]],
+    trecho:["Tudo isto, uno, sente em conjunto, como um só ser vivo; e o distante é próximo. […] Nada está tão longe que não esteja perto, pela natureza do ser vivo único.","Plotino, Enéadas IV, 4, 32"],
+    passos:["Sinta o seu corpo como um ser vivo.","Depois, a casa, o bairro, a cidade, a Terra — um único ser vivo que respira.","Pergunte: em quem, longe daqui, o meu gesto de hoje toca?"],
+    fases:[["Sinta o seu corpo como um único ser vivo: o coração, a respiração, o calor.",60],["As pessoas da sua casa: o mesmo ar, o mesmo teto.",60],["O bairro, a cidade: milhares de corpos respirando ao mesmo tempo.",60],["A Terra inteira como um só ser vivo: mares, florestas, cidades.",70],["O distante é próximo: quem, longe daqui, depende do que você faz?",70],["Volte ao seu corpo. Um gesto, hoje, que toque alguém longe.",60]],
+    campoFinal:["gesto","Um gesto que toca alguém longe"], fim:"O distante é próximo."
+  },
+  "coracao-fazer-o-papel": {
+    nome:"Fazer o papel", lugar:"Coração · Iluminação", ramo:"coracao", degrau:2, movimento:"sair", momento:"escolha de manhã, registro à noite", mom:["alvorada","noite"], minutos:3, mecanica:"manhanoite",
+    frase:"Cumprir por um dia um papel cujo fim é o bem de outra pessoa.",
+    origem:"Aristóteles: ninguém se torna justo sendo chamado de justo, mas praticando atos justos — como o citarista se faz tocando cítara. A virtude vem antes da vontade de tê-la.",
+    fonte:[["atestado","Aristóteles, Ética a Nicômaco II, 1"],["adaptação","um papel por dia, cumprido mesmo sem vontade"]],
+    trecho:["Aquilo que precisamos aprender para fazer, aprendemos fazendo: tornamo-nos construtores construindo e citaristas tocando cítara; assim também nos tornamos justos praticando atos justos.","Aristóteles, Ética a Nicômaco II, 1"],
+    passos:["De manhã, escolha um papel: o pai presente, a colega que escuta, o vizinho prestativo.","Cumpra-o mesmo sem vontade.","À noite, registre o que fez — não como se sentiu."],
+    manha:{instr:"Um papel por um dia, para o bem de alguém.",campos:[["papel","Hoje, o papel de…","input"],["quem","Para quem?","input"]]},
+    noite:{instr:"O que você fez no papel de hoje? Fatos, não sentimentos.",campos:[["fiz","O que fiz","textarea"]]},
+    fim:"Tornamo-nos justos praticando atos justos."
+  },
+  "finitude-lembrar": {
+    nome:"Lembrar a finitude", lugar:"Finitude · Iluminação", ramo:"finitude", degrau:2, movimento:"retornar", momento:"manhã", mom:["alvorada"], minutos:3, mecanica:"caderno",
+    frase:"Uma frase sobre a morte de manhã — e um ato bom durante o dia.",
+    origem:"Epicteto pedia que a morte estivesse diante dos olhos todos os dias: assim nada mesquinho se pensa, nada em excesso se deseja. Marco Aurélio: não vivas como quem tivesse dez mil anos — enquanto podes, torna-te bom.",
+    fonte:[["atestado","Epicteto, Manual 21; Marco Aurélio, Meditações IV, 17 e II, 11"],["adaptação","a lembrança termina num ato concreto"]],
+    frasesDia:[["A morte, o exílio e tudo o que parece terrível estejam diante dos teus olhos todos os dias — sobretudo a morte; e nunca pensarás nada de mesquinho, nem desejarás nada em excesso.","Epicteto, Manual 21"],["Não como quem fosse viver dez mil anos. O inevitável pende sobre ti: enquanto vives, enquanto podes, torna-te bom.","Marco Aurélio, Meditações IV, 17"],["Faze, dize e pensa cada coisa como quem pode deixar a vida agora.","Marco Aurélio, Meditações II, 11"]],
+    passos:["Leia a frase do dia.","Escolha um ato pequeno que você faria se este fosse o último dia: uma ligação, um agradecimento, terminar algo.","Faça-o hoje."],
+    instr:"Leia devagar. Depois, um ato pequeno para hoje.",
+    campos:[["ato","O ato de hoje","input"]],
+    cuidado:"Prática de finitude: pule sempre que quiser, e não a faça em luto recente. "+CVV, semAto:true, fim:"Enquanto vives, enquanto podes, torna-te bom."
+  },
+  "finitude-so-o-instante": {
+    nome:"Só o instante", lugar:"Finitude · Iluminação", ramo:"finitude", degrau:2, movimento:"retornar", momento:"qualquer", mom:["dia","poente"], minutos:5, mecanica:"cronometro",
+    frase:"Voltar ao único tempo que se tem.",
+    origem:"Marco Aurélio: ainda que vivesses três mil anos, ninguém perde outra vida senão esta que vive; o passado e o futuro não se podem perder, porque não os temos. Só o presente pode nos ser tirado.",
+    fonte:[["atestado","Marco Aurélio, Meditações II, 14"],["adaptação","exercício sentado com rótulos"]],
+    trecho:["Ninguém poderia perder nem o passado nem o futuro: como alguém lhe tiraria o que não tem? Pois só o presente é aquilo de que podemos ser privados.","Marco Aurélio, Meditações II, 14"],
+    passos:["Sente-se por 5 minutos.","Quando vier uma lembrança, nomeie: “lembrando”. Quando vier um plano: “planejando”.","Volte ao único tempo que se tem: “agora”."],
+    instr:"Lembrança? “lembrando”. Plano? “planejando”. E volte: “agora”.", fim:"Só o presente é aquilo de que podemos ser privados."
+  },
+  "beleza-escada": {
+    nome:"A escada da beleza", lugar:"Beleza · Iluminação", ramo:"beleza", degrau:2, movimento:"retornar", momento:"qualquer", mom:["dia","poente"], minutos:7, mecanica:"cronometro",
+    frase:"Sete dias, sete degraus: de uma coisa bela até o belo sem objeto.",
+    origem:"No Banquete de Platão, Diotima descreve a subida: de um corpo belo a todos, deles às belas ocupações, aos belos saberes, até o belo em si. Plotino retoma: habituar a alma a ver primeiro as belas ocupações, depois as belas obras, depois a alma de quem as faz.",
+    fonte:[["atestado","Platão, Banquete 211c; Plotino, Enéadas I, 6, 9"],["adaptação","um degrau por dia, em sete dias"]],
+    trecho:["Começando pelas coisas belas daqui, subir sempre, por causa daquele belo, como quem usa degraus.","Platão, Banquete 211c"],
+    passos:["Faça um degrau por dia, na ordem.","Cada sessão: 7 minutos de olhar, e uma linha.","No sétimo dia, silêncio diante do belo, sem objeto. Depois, a escada recomeça."],
+    degraus:["Degrau 1 · Uma coisa bela. Olhe uma só, sem pressa.","Degrau 2 · Muitas coisas belas. O que elas têm em comum?","Degrau 3 · Uma bela ocupação: um ofício bem feito, observado de perto.","Degrau 4 · Uma bela ação de alguém, hoje ou na memória.","Degrau 5 · A pessoa que fez a bela ação: o que nela é belo?","Degrau 6 · Um belo saber: uma ideia, uma demonstração, um verso.","Degrau 7 · Silêncio diante do belo, sem objeto."],
+    campoFinal:["linha","Uma linha"], fim:"Por causa daquele belo, como quem usa degraus."
+  },
+  "beleza-astros": {
+    nome:"Os astros", lugar:"Beleza · Iluminação", ramo:"beleza", degrau:2, movimento:"retornar", momento:"noite", mom:["noite"], minutos:10, mecanica:"cronometro", escuro:true,
+    frase:"Olhar o céu da noite como quem corre junto com os astros.",
+    origem:"Marco Aurélio recomendava contemplar o curso dos astros como quem corre junto com eles — e dizia que essas imagens purificam a vida rente ao chão.",
+    fonte:[["atestado","Marco Aurélio, Meditações VII, 47"],["adaptação","10 minutos de céu noturno, com a tela escurecida"]],
+    trecho:["Contemplar o curso dos astros como quem corre junto com eles, e pensar sem cessar nas transformações dos elementos uns nos outros: pois essas imagens limpam a sujeira da vida rente ao chão.","Marco Aurélio, Meditações VII, 47"],
+    passos:["À noite, vá a um lugar seguro de onde se veja o céu — ou a Lua, na cidade.","Olhe por 10 minutos.","Imagine o movimento: a Terra girando, a Lua andando, a luz de estrelas que talvez já não existam."],
+    instr:"Olhe o céu. Imagine o movimento: a Terra girando, a Lua andando.",
+    cuidado:"Escolha um lugar seguro. A tela fica escura para não ofuscar a visão.", semAto:true, fim:"Essas imagens limpam a vida rente ao chão."
+  },
+  "leitura-ter-a-mao": {
+    nome:"Ter à mão", lugar:"Leitura · Iluminação", ramo:"leitura", degrau:2, movimento:"retornar", momento:"a semana inteira", mom:[], minutos:2, mecanica:"teramao",
+    frase:"Uma frase por semana, lembrada três vezes ao dia.",
+    origem:"Epicteto: cada princípio, quando chega a hora de usá-lo, é preciso tê-lo à mão. Marco Aurélio: que sejam breves e elementares os princípios que bastem para lavar toda tristeza.",
+    fonte:[["atestado","Epicteto, Diatribes III, 10; Marco Aurélio, Meditações IV, 3"],["adaptação","uma frase por semana, com marcas diárias"]],
+    trecho:["Cada princípio, quando chega a hora de usá-lo, é preciso tê-lo à mão.","Epicteto, Diatribes III, 10"],
+    passos:["Escolha uma frase para a semana.","Lembre-se dela três vezes por dia: marque na tela Hoje.","No fim da semana, anote uma vez em que ela serviu."],
+    fim:"Os versos são para usar, não para recitar."
+  },
+  "leitura-copiar": {
+    nome:"Copiar à mão", lugar:"Leitura · Iluminação", ramo:"leitura", degrau:2, movimento:"retornar", momento:"qualquer", mom:["dia","noite"], minutos:10, mecanica:"copiar",
+    frase:"Copiar à mão, em papel, um trecho — e depois fundi-lo numa frase sua.",
+    origem:"Sêneca: devemos imitar as abelhas — colher de leituras diversas e fundir os sabores num só, para que o lido deixe de ser alheio. E escolher, a cada dia, uma coisa para digerir.",
+    fonte:[["atestado","Sêneca, Cartas a Lucílio 84 e 2"],["adaptação","a cópia é no papel, fora da tela, de propósito"]],
+    trecho:["Não deixemos inteiro o que absorvemos, para que não continue alheio. Digiramos.","Sêneca, Cartas 84"],
+    passos:["Pegue papel e caneta.","Copie à mão, devagar, o trecho do dia.","Depois, como as abelhas, escreva uma frase sua que funda o que leu."],
+    fim:"Escolhe uma coisa que digiras hoje."
+  }
+});
+RAMOS.atencao.ilum=["atencao-so-sentar","atencao-palavra-ancora","atencao-repeticao"];
+RAMOS.liberdade.ilum=["liberdade-ensaio-do-dia","liberdade-renuncias"];
+RAMOS.coracao.ilum=["coracao-desejos-de-bem","coracao-um-so-ser-vivo","coracao-fazer-o-papel"];
+RAMOS.finitude.ilum=["finitude-lembrar","finitude-so-o-instante"];
+RAMOS.beleza.ilum=["beleza-escada","beleza-astros"];
+RAMOS.leitura.ilum=["leitura-ter-a-mao","leitura-copiar"];
 const ORDEM_PORTA = ["porta-tres-respiracoes","porta-contar","porta-descricao-fisica","porta-caminhada-lenta","porta-exame-noite","porta-uma-linha"];
 const GESTOS = ["porta-tres-respiracoes","porta-uma-linha","beleza-tres-luzes"];
 const RITMO = [
@@ -461,9 +615,21 @@ function diasPorta(){ if(!progresso.portaInicio) return []; return diasPraticado
 function portaConcluida(){ return progresso.jaPratico || diasPorta().length>=10 }
 function diaDaPorta(){ if(!progresso.portaInicio) return 1; return diasEntre(progresso.portaInicio,hoje())+1 }
 function feitoHoje(id){ return registros.some(r=>r.data===hoje()&&r.pratica===id) }
-function aberta(id){ const P=PRATICAS[id]; return !P.ramo || portaConcluida() }
-function praticasAbertas(){ return Object.keys(PRATICAS).filter(aberta) }
 function sessoesRamo(r){ return registros.filter(x=>PRATICAS[x.pratica]&&PRATICAS[x.pratica].ramo===r).length }
+function sessoesPurif(r){ return registros.filter(x=>PRATICAS[x.pratica]&&PRATICAS[x.pratica].ramo===r&&!PRATICAS[x.pratica].degrau).length }
+function ilumAberta(r){ return portaConcluida() && (sessoesPurif(r)>=5 || !!(progresso.ilumManual||{})[r]) }
+function algumaIlum(){ return ORDEM_RAMOS.some(ilumAberta) }
+function aberta(id){
+  const P=PRATICAS[id];
+  if(!P.ramo) return true;
+  if(!portaConcluida()) return false;
+  if(P.degrau!==2) return true;
+  if(id==="coracao-desejos-de-bem") return algumaIlum();
+  return ilumAberta(P.ramo);
+}
+function motivoFechada(id){ const P=PRATICAS[id]; if(!portaConcluida()) return "Abre ao concluir a Porta."; if(id==="coracao-desejos-de-bem") return "Abre quando a primeira Iluminação de qualquer ramo se abrir."; return `Abre depois de 5 sessões de Purificação de ${RAMOS[P.ramo].nome} (você tem ${Math.min(sessoesPurif(P.ramo),5)}).`; }
+function praticasAbertas(){ return Object.keys(PRATICAS).filter(aberta) }
+function estadoIlum(){ return ORDEM_RAMOS.filter(ilumAberta).join(",")+"|"+aberta("coracao-desejos-de-bem") }
 function textoDoDia(){ return porId[CICLO[((diasEntre(progresso.cicloInicio,hoje()))%CICLO.length+CICLO.length)%CICLO.length]] }
 function registrosDe(id,dia){ return registros.filter(r=>r.pratica===id&&(!dia||r.data===dia)) }
 
@@ -519,7 +685,7 @@ function abrirTela(s){ $(s).classList.add("aberta"); document.body.style.overflo
 function fecharTela(s){ $(s).classList.remove("aberta"); if(!document.querySelector(".tela.aberta")) document.body.style.overflow=""; }
 document.addEventListener("click",e=>{
   const f=e.target.closest("[data-fechar]"); if(f){ fecharTela("#"+f.closest(".tela").id); render(); return; }
-  const a=e.target.closest("[data-abrir]"); if(a){ e.preventDefault(); const id=a.dataset.abrir; if(!aberta(id)){toast("Abre ao concluir a Porta.");return} document.querySelectorAll(".tela.aberta").forEach(t=>{ if(t.id!=="sessao") fecharTela("#"+t.id) }); iniciarSessao(id,{min:+a.dataset.min||null,final:!!a.dataset.final,texto:a.dataset.texto||null}); return; }
+  const a=e.target.closest("[data-abrir]"); if(a){ e.preventDefault(); const id=a.dataset.abrir; if(!aberta(id)){toast(motivoFechada(id));return} document.querySelectorAll(".tela.aberta").forEach(t=>{ if(t.id!=="sessao") fecharTela("#"+t.id) }); iniciarSessao(id,{min:+a.dataset.min||null,final:!!a.dataset.final,texto:a.dataset.texto||null}); return; }
   const fi=e.target.closest("[data-ficha]"); if(fi){ abrirFicha(fi.dataset.ficha); return; }
   const r=e.target.closest("[data-ramo]"); if(r){ abrirRamo(r.dataset.ramo); return; }
   const l=e.target.closest("[data-ler]"); if(l){ abrirTexto(l.dataset.ler); return; }
@@ -554,6 +720,8 @@ function praticaDoDia(){
 function atos(dia){ return [...new Set(registros.filter(x=>x.data===dia&&x.amanha&&x.amanha.trim()).map(x=>x.amanha.trim()))] }
 function palavraHoje(){ const r=registrosDe("leitura-uma-palavra",hoje()).find(x=>x.campos.palavra); return r?r.campos.palavra:null }
 function esculpirAtivo(){ const e=progresso.esculpir; return e&&diasEntre(e.inicio,hoje())<7 ? e : null }
+function terAMaoAtiva(){ const e=progresso.teramao; return e&&diasEntre(e.inicio,hoje())<7 ? e : null }
+function manhaDe(id){ const r=registrosDe(id,hoje()).find(x=>x.campos._fase==="manha"); return r?r.campos:null }
 function renderHoje(){
   const m=momento(), agora=new Date();
   const dataTxt=agora.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
@@ -584,6 +752,14 @@ function renderHoje(){
   acao.forEach(t=>comVoce.push(`<p>${esc(t)}</p><span class="rot">ação de hoje · o que depende de mim</span>`));
   if(pal) comVoce.push(`<p>“${esc(pal)}”</p><span class="rot">palavra do dia · à noite, <button class="btn discreto peq" data-abrir="leitura-uma-palavra" style="padding:0">o que ela fez?</button></span>`);
   if(escA) comVoce.push(`<p>Esta semana, tiro: ${esc(escA.frase)}</p><span class="rot">esculpir · dia ${diasEntre(escA.inicio,hoje())+1} de 7</span>`);
+  registrosDe("liberdade-ensaio-do-dia",hoje()).forEach(r=>{ if(r.campos.agir) comVoce.push(`<p>${esc(r.campos.agir)}</p><span class="rot">ensaio do dia${r.campos.dificuldade?" · diante de: "+esc(r.campos.dificuldade):""}</span>`); });
+  registrosDe("finitude-lembrar",hoje()).forEach(r=>{ if(r.campos.ato) comVoce.push(`<p>${esc(r.campos.ato)}</p><span class="rot">o ato de hoje · lembrar a finitude</span>`); });
+  [["liberdade-renuncias","renuncia","renúncia de hoje — sem contar a ninguém"],["coracao-fazer-o-papel","papel","o papel de hoje"]].forEach(([id,k,rot])=>{
+    const m=manhaDe(id); if(!m) return; const feito=registrosDe(id,hoje()).some(r=>r.campos._fase==="noite");
+    comVoce.push(`<p>${esc(m[k])}${m.quem?" · para "+esc(m.quem):""}</p><span class="rot">${rot}${feito?" · registrado":` · <button class="btn discreto peq" data-abrir="${id}" style="padding:0">à noite, marcar</button>`}</span>`);
+  });
+  const tmA=terAMaoAtiva();
+  if(tmA){ const n=(tmA.marcas||{})[hoje()]||0; comVoce.push(`<p>${esc(tmA.frase)}</p><span class="rot">ter à mão · ${n} de 3 hoje · <button class="btn discreto peq" id="lembrei" style="padding:0">lembrei agora</button>${diasEntre(tmA.inicio,hoje())>=6?` · <button class="btn discreto peq" data-abrir="leitura-ter-a-mao" style="padding:0">fechar a semana</button>`:""}</span>`); }
   if(paraAmanha.length) comVoce.push(`<p style="font-size:.95rem;color:var(--muted)">Para amanhã: ${paraAmanha.map(esc).join(" · ")}</p>`);
   let portaInfo="", lista="";
   if(!portaConcluida()){
@@ -615,6 +791,7 @@ function renderHoje(){
   $("#aba-hoje").querySelector('[data-gesto="resp"]').onclick=()=>{ if(!feitoHoje("porta-tres-respiracoes")){ registrar("porta-tres-respiracoes",{},30,""); toast("Três respirações marcadas."); } renderHoje(); };
   $("#aba-hoje").querySelectorAll("[data-luz]").forEach(b=>b.onclick=()=>{ const k=b.dataset.luz; if(luzesFeitas.includes(k)){ iniciarSessao("beleza-tres-luzes",{luz:k}); return; } iniciarSessao("beleza-tres-luzes",{luz:k}); });
   const tc=$("#trocar"); if(tc) tc.onclick=()=>{ trocas++; renderHoje(); };
+  const lb=$("#lembrei"); if(lb) lb.onclick=()=>{ lembrarFrase(); renderHoje(); };
   $("#abrir-tiragem").onclick=abrirTiragem;
 }
 
@@ -640,12 +817,12 @@ function abrirFicha(id){
       <h3>Como fazer</h3><ol>${P.passos.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
       ${P.nota?`<p>${esc(P.nota)}</p>`:""}
       ${P.cuidado?`<h3>Cuidado</h3><p class="cuidado">${esc(P.cuidado)}</p>`:""}
-      <div class="acoes">${aberta(id)?`<button class="btn primario" data-abrir="${id}">Começar</button>`:`<p class="cuidado">Abre ao concluir a Porta.</p>`}</div>
+      <div class="acoes">${aberta(id)?`<button class="btn primario" data-abrir="${id}">Começar</button>`:`<p class="cuidado">${esc(motivoFechada(id))}</p>`}</div>
     </div>`;
   abrirTela("#ficha");
 }
 function abrirRamo(r){
-  const R=RAMOS[r], ab=portaConcluida(), n=sessoesRamo(r);
+  const R=RAMOS[r], ab=portaConcluida(), n=sessoesPurif(r), il=ilumAberta(r);
   $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
   <div class="wrap ficha">
     <div class="meta">Ramo · movimento: ${R.mov}</div>
@@ -656,11 +833,15 @@ function abrirRamo(r){
     <div class="lista">${R.prat.map(id=>{const P=PRATICAS[id];const k=registrosDe(id).length;return `<button class="card ${ab?"":"fechada"}" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}${k?` · feita ${k} vez(es)`:""}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>
     ${ab?"":`<p class="cuidado" style="margin-top:10px">Abre ao concluir a Porta (${diasPorta().length} de 10 dias).</p>`}
     <h3>Iluminação</h3>
-    <div class="card fechada"><div><div class="tit">Em preparação</div><div class="sub">Abrirá depois de 5 sessões deste ramo — você tem ${Math.min(n,5)} de 5. ${r!=="coracao"?"Ao abrir, abre também uma prática do Coração: nenhuma subida sem descida.":""}</div><div class="progresso"><i style="width:${Math.min(n,5)*20}%"></i></div></div></div>
+    ${il?"":`<p class="cuidado">${ab?`Abre depois de 5 sessões de Purificação deste ramo — você tem ${Math.min(n,5)} de 5.`:"Abre depois da Porta e de 5 sessões de Purificação deste ramo."} ${r!=="coracao"?"Quando a primeira Iluminação se abrir, abre também, no Coração, Desejos de bem: nenhuma subida sem descida.":""}</p><div class="progresso"><i style="width:${Math.min(n,5)*20}%"></i></div>`}
+    <div class="lista">${R.ilum.map(id=>{const P=PRATICAS[id];const k=registrosDe(id).length;const a=aberta(id);return `<button class="card ${a?"":"fechada"}" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}${k?` · feita ${k} vez(es)`:""}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>
+    ${ab&&!il?`<div style="text-align:right;margin-top:6px"><button class="btn discreto peq" id="ja-ilum">Já pratico — abrir a Iluminação</button></div>`:""}
     <h3>Simplificação</h3>
     <div class="card fechada"><div><div class="tit">Em preparação</div><div class="sub">O degrau de compromisso, com pacto.</div></div></div>
   </div>`;
-  abrirTela("#ficha");
+  if(!$("#ficha").classList.contains("aberta")) abrirTela("#ficha"); else $("#ficha").scrollTop=0;
+  const ji=$("#ja-ilum"); if(ji) ji.onclick=()=>{ if(confirm(`Abrir a Iluminação de ${R.nome} sem as 5 sessões de Purificação? O degrau anterior prepara este; abra só se já tiver prática.`)){ progresso.ilumManual={...(progresso.ilumManual||{}),[r]:true}; salvar(); abrirRamo(r); } };
+  return;
 }
 function abrirTexto(id,original){
   const t=porId[id]; if(!t) return;
@@ -689,6 +870,13 @@ function iniciarSessao(id,op){
   if(P.mecanica==="leitura"){ const t=porId[op.texto]||textoDoDia(); S.texto=t.id; S.espelho=!!t.espelho; }
   if(P.mecanica==="luzes"){ S.alvo=60; if(op.luz){ S.campos.luz=op.luz; } }
   if(P.mecanica==="palavra"){ const pal=palavraHoje(); if(pal){ S.noite=true; S.campos.palavra=pal; } else { S.campos.texto=textoDoDia().id; } }
+  if(P.degraus){ S.degrauIdx=registrosDe(id).length%P.degraus.length; S.instrDin=P.degraus[S.degrauIdx]; }
+  if(P.frasesDia){ S.cabecalho=P.frasesDia[hash(hoje())%P.frasesDia.length]; }
+  if(P.campoInicial){ S.campos[P.campoInicial[0]]=prefs["ultima-"+id]||""; }
+  if(P.mecanica==="repeticao"){ S.ciclo=prefs.cicloRep||33; S.campos.frase=prefs.fraseRep||""; }
+  if(P.mecanica==="manhanoite"){ const hj=registrosDe(id,hoje()); const m=hj.find(r=>r.campos._fase==="manha"), n=hj.find(r=>r.campos._fase==="noite"); if(m&&!n){ S.noite=true; S.ref=m.campos; } }
+  if(P.mecanica==="copiar"){ const t=porId[op.texto]||textoDoDia(); S.texto=t.id; }
+  if(P.mecanica==="teramao"){ const tm=terAMaoAtiva(); S.tmFim = tm && diasEntre(tm.inicio,hoje())>=6; }
   if(P.ramo==="finitude"&&!prefs.avisoFinitude) S.fase="aviso";
   abrirTela("#sessao"); manterAcesa(); desenharSessao();
 }
@@ -712,7 +900,7 @@ function passo(){
 }
 function guardarSessao(){ if(S) store.set("ee-sessao",{...S,acum:Math.round(decorrido()),rodando:false,salvoEm:Date.now(),dia:hoje()}); }
 function encerrar(){ const P=PRATICAS[S.id]; pausar(); S.fase=P.campoFinal?"campo":"fim"; desenharSessao(); }
-function sair(){ pausar(); soltarTela(); store.del("ee-sessao"); S=null; fecharTela("#sessao"); render(); }
+function sair(){ pausar(); soltarTela(); store.del("ee-sessao"); S=null; $("#sessao").style.filter=""; fecharTela("#sessao"); render(); }
 const barraSessao=P=>`<div class="barra"><button class="btn discreto" id="s-sair">✕ Sair</button><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span style="width:70px"></span></div>`;
 function camposHTML(campos){
   return campos.map(([k,l,tipo])=>`<div class="campo"><label for="f-${k}">${esc(l)}</label>${tipo==="textarea"?`<textarea id="f-${k}" data-k="${k}" rows="3">${esc(S.campos[k]||"")}</textarea>`:`<input id="f-${k}" data-k="${k}" value="${esc(S.campos[k]||"")}">`}<div class="aviso" id="av-${k}" hidden></div></div>`).join("");
@@ -745,7 +933,9 @@ function desenharSessao(){
       <div class="rodape-sessao"><button class="btn primario" id="r-ir">Começar</button></div></div>`;
   } else if(mec==="contar"||mec==="cronometro"||(mec==="luzes"&&S.campos.luz)){
     corpo=`<div class="palco">
-      <p class="instr">${esc(P.instr)}</p>
+      ${S.instrDin?`<p class="instr pequena">${esc(S.instrDin.split(" · ")[0])} de ${P.degraus.length}</p><p class="instr">${esc(S.instrDin.split(" · ")[1]||"")}</p>`:`<p class="instr">${esc(P.instr)}</p>`}
+      ${P.campoInicial&&S.fase==="inicio"?`<div class="form">${camposHTML([[P.campoInicial[0],P.campoInicial[1],"input"]])}</div>`:""}
+      ${P.campoInicial&&S.fase!=="inicio"&&S.campos[P.campoInicial[0]]?`<p class="fim-frase" id="ancora" style="transition:opacity 2s">${esc(S.campos[P.campoInicial[0]])}</p>`:""}
       <div class="relogio" id="relogio">${fmt(S.alvo-decorrido())}</div>
       ${mec==="contar"?`<button class="toque" id="c-toque" aria-label="${esc(P.toque)}"><span id="c-num">${S.contagem}</span><small>${esc(P.toque)}</small></button>`:""}
       <div class="rodape-sessao">
@@ -763,9 +953,56 @@ function desenharSessao(){
       <p class="instr" id="fase-txt" style="min-height:5.5em">${S.fase==="inicio"?"Sente-se ou deite-se. Um sino suave marca cada passagem.":esc(P.fases[idx][0])}</p>
       <div class="relogio peq" id="relogio">${fmt(S.alvo-decorrido())}</div>
       <div class="rodape-sessao"><button class="btn primario" id="t-play">${S.fase==="inicio"?"Começar":(S.rodando?"Pausar":"Continuar")}</button>${S.fase!=="inicio"?`<button class="btn" id="t-fim">Encerrar</button>`:""}</div></div>`;
+  } else if(mec==="repeticao"){
+    if(S.fase==="inicio"){
+      corpo=`<div class="palco"><div class="form">
+        <p class="instr centro" style="margin:0 auto 10px">Uma frase sua, e o tamanho do ciclo.</p>
+        ${camposHTML([["frase","A sua frase","input"]])}
+        <div class="alternar" role="group" aria-label="Ciclo">${[[33,"33 · cordão, dhikr"],[50,"50 · cordão"],[100,"100 · cordão"],[108,"108 · mālā"]].map(([n,l])=>`<button data-ciclo="${n}" aria-pressed="${S.ciclo===n}">${l}</button>`).join("")}</div>
+        <div class="rodape-sessao"><button class="btn primario" id="rp-ir">Começar</button></div></div></div>`;
+    } else {
+      corpo=`<div class="palco"><p class="instr">${esc(S.campos.frase)}</p>
+        <button class="toque" id="rp-toque" aria-label="Uma repetição"><span id="rp-num">${S.contagem%S.ciclo}</span><small id="rp-sub">de ${S.ciclo} · ${Math.floor(S.contagem/S.ciclo)} ciclo(s)</small></button>
+        <p class="instr pequena">um toque a cada repetição</p>
+        <div class="rodape-sessao"><button class="btn" id="rp-fim">Encerrar</button></div></div>`;
+    }
+  } else if(mec==="manhanoite"){
+    const F=S.noite?P.noite:P.manha;
+    const ideias=F.ideias?`<div class="chips">${[...F.ideias].sort((a,b)=>hash(a+hoje())-hash(b+hoje())).slice(0,4).map(i=>`<button class="chip" data-ideia2="${esc(i)}">${esc(i)}</button>`).join("")}</div>`:"";
+    corpo=`<div class="palco"><div class="form">
+      ${S.noite?`<p class="instr pequena centro">De manhã: ${esc(Object.entries(S.ref).filter(([k])=>!k.startsWith("_")).map(([,v])=>v).join(" · "))}</p>`:""}
+      <p class="instr centro" style="margin:0 auto 10px">${esc(F.instr)}</p>${ideias}
+      ${F.marcas?`<div class="alternar" role="group" aria-label="Como foi">${F.marcas.map(([k,l])=>`<button data-marca2="${k}" aria-pressed="${S.campos.marca===k}">${l}</button>`).join("")}</div>`:""}
+      ${camposHTML(F.campos)}
+      <div class="rodape-sessao"><button class="btn primario" id="mn-ok">${S.noite?"Concluir":"Guardar para hoje"}</button></div></div></div>`;
+  } else if(mec==="teramao"){
+    const tm=terAMaoAtiva();
+    if(!tm){
+      const amostra=[...FRASES].sort((a,b)=>hash(a[0]+hoje())-hash(b[0]+hoje())).slice(0,5);
+      S.amostra=amostra;
+      corpo=`<div class="palco topo"><div class="form"><p class="instr centro" style="margin:0 auto 10px">Escolha uma frase para ter à mão esta semana.</p>
+        <div class="lista">${amostra.map((f,i)=>`<button class="card" data-frase="${i}" aria-pressed="${S.campos.frase===f[0]+" — "+f[1]}" style="${S.campos.frase===f[0]+" — "+f[1]?"border-color:var(--accent)":""}"><div><div class="tit" style="font-size:1rem">“${esc(f[0])}”</div><div class="sub">${esc(f[1])}</div></div></button>`).join("")}</div>
+        ${camposHTML([["frase","Ou escreva a sua","input"]])}
+        <div class="rodape-sessao"><button class="btn primario" id="tm-ok">Ter à mão</button></div></div></div>`;
+    } else if(S.tmFim){
+      corpo=`<div class="palco"><div class="form centro"><p class="instr pequena">Fim da semana</p><p class="fim-frase">${esc(tm.frase)}</p>
+        ${camposHTML([["serviu","Uma vez em que ela serviu","textarea"]])}
+        <div class="rodape-sessao"><button class="btn primario" id="tm-fim">Concluir a semana</button></div></div></div>`;
+    } else {
+      const n=(tm.marcas||{})[hoje()]||0;
+      corpo=`<div class="palco"><div class="form centro"><p class="instr pequena">Dia ${diasEntre(tm.inicio,hoje())+1} de 7 · lembrada ${n} de 3 vezes hoje</p><p class="fim-frase">${esc(tm.frase)}</p>
+        <div class="rodape-sessao"><button class="btn primario" id="tm-lembrei">Lembrei agora</button><button class="btn discreto" id="tm-trocar">Trocar a frase</button></div></div></div>`;
+    }
+  } else if(mec==="copiar"){
+    const t=porId[S.texto];
+    corpo=`<div class="palco topo"><div class="form"><p class="instr centro" style="margin:0 auto 10px">Copie à mão, em papel, devagar. Depois, como as abelhas, uma frase sua.</p>
+      <div class="leitura-txt"><strong style="font-weight:500">${esc(t.titulo)}</strong> <span style="color:var(--muted);font-size:.9rem;font-family:var(--sans)">— ${esc(t.autor)}</span>\n\n${esc(t.texto)}</div>
+      ${camposHTML([["frase","A sua frase, fundindo o que leu","textarea"]])}
+      <div class="rodape-sessao"><button class="btn primario" id="cp-ok">Concluir</button></div></div></div>`;
   } else if(mec==="caderno"){
     const ideias=P.ideias?`<div class="chips">${[...P.ideias].sort((a,b)=>hash(a+hoje())-hash(b+hoje())).slice(0,4).map(i=>`<button class="chip" data-ideia="${esc(i)}">${esc(i)}</button>`).join("")}</div>`:"";
     corpo=`<div class="palco topo"><div class="form">
+      ${S.cabecalho?`<blockquote class="frase centro" style="margin:8px 0 18px">“${esc(S.cabecalho[0])}”<cite style="text-align:center">— ${esc(S.cabecalho[1])}</cite></blockquote>`:""}
       ${P.instr?`<p class="instr" style="margin:0 auto 6px;text-align:center">${esc(P.instr)}</p>`:""}${ideias}
       ${camposHTML(P.campos)}
       <div class="rodape-sessao"><button class="btn primario" id="cad-ok">Concluir</button></div>
@@ -842,7 +1079,9 @@ function desenharSessao(){
   const tp=$("#t-play");
   if(tp){
     tp.onclick=()=>{
-      if(S.fase==="inicio"){ S.fase="rodando"; sino(false); play(); desenharSessao(); return; }
+      if(S.fase==="inicio"){
+        if(P.campoInicial){ const k=P.campoInicial[0], v=(S.campos[k]||"").trim(); if(!v){ $("#f-"+k).focus(); toast("Escolha a sua palavra."); return; } prefs["ultima-"+S.id]=v; salvar(); }
+        S.fase="rodando"; sino(false); play(); desenharSessao(); return; }
       if(S.rodando) pausar(); else play();
       desenharSessao();
     };
@@ -885,6 +1124,41 @@ function desenharSessao(){
   if(mec==="palavra"){
     $("#pa-ok").onclick=()=>{ if(!S.noite&&!(S.campos.palavra||"").trim()){ $("#f-palavra").focus(); return; } S.campos.palavra=(S.campos.palavra||"").trim(); S.fase="fim"; desenharSessao(); };
   }
+  el.style.filter = (P.escuro&&S.fase==="rodando") ? "brightness(.35)" : "";
+  const anc=$("#ancora"); if(anc&&S.rodando) setTimeout(()=>{ anc.style.opacity="0"; },6000);
+  if(mec==="repeticao"){
+    el.querySelectorAll("[data-ciclo]").forEach(b=>b.onclick=()=>{ S.ciclo=+b.dataset.ciclo; desenharSessao(); });
+    const ir=$("#rp-ir"); if(ir) ir.onclick=()=>{ const f=(S.campos.frase||"").trim(); if(!f){ $("#f-frase").focus(); toast("Escolha a sua frase."); return; } prefs.fraseRep=f; prefs.cicloRep=S.ciclo; salvar(); S.fase="rodando"; sino(false); play(); desenharSessao(); };
+    const tq=$("#rp-toque"); if(tq) tq.onclick=()=>{ S.contagem++; $("#rp-num").textContent=S.contagem%S.ciclo; $("#rp-sub").textContent=`de ${S.ciclo} · ${Math.floor(S.contagem/S.ciclo)} ciclo(s)`; if(S.contagem%S.ciclo===0){ sino(false); } else { try{prefs.vibra&&navigator.vibrate&&navigator.vibrate(15)}catch{} } guardarSessao(); };
+    const rf=$("#rp-fim"); if(rf) rf.onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="manhanoite"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    const F=S.noite?P.noite:P.manha;
+    el.querySelectorAll("[data-ideia2]").forEach(b=>b.onclick=()=>{ const i=$("#f-"+F.campos[0][0]); i.value=b.dataset.ideia2; i.dispatchEvent(new Event("input")); });
+    el.querySelectorAll("[data-marca2]").forEach(b=>b.onclick=()=>{ S.campos.marca=b.dataset.marca2; desenharSessao(); });
+    $("#mn-ok").onclick=()=>{
+      if(F.marcas&&!S.campos.marca){ toast("Marque como foi."); return; }
+      if(!F.marcas&&!(S.campos[F.campos[0][0]]||"").trim()){ $("#f-"+F.campos[0][0]).focus(); return; }
+      S.campos._fase=S.noite?"noite":"manha"; pausar(); S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="teramao"){
+    el.querySelectorAll("[data-frase]").forEach(b=>b.onclick=()=>{ const f=S.amostra[+b.dataset.frase]; S.campos.frase=f[0]+" — "+f[1]; desenharSessao(); });
+    const ok=$("#tm-ok"); if(ok) ok.onclick=()=>{ const f=(S.campos.frase||"").trim(); if(!f){ toast("Escolha ou escreva uma frase."); return; } progresso.teramao={inicio:hoje(),frase:f,marcas:{}}; salvar(); S.campos={frase:f,_inicio:true}; S.fase="fim"; desenharSessao(); };
+    const lb=$("#tm-lembrei"); if(lb) lb.onclick=()=>{ lembrarFrase(); sair(); };
+    const tr=$("#tm-trocar"); if(tr) tr.onclick=()=>{ if(confirm("Trocar a frase desta semana?")){ progresso.teramao=null; salvar(); S.campos={}; desenharSessao(); } };
+    const fi=$("#tm-fim"); if(fi) fi.onclick=()=>{ const tm=terAMaoAtiva(); S.campos.frase=tm.frase; progresso.teramao=null; salvar(); S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="copiar"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    $("#cp-ok").onclick=()=>{ if(!(S.campos.frase||"").trim()){ $("#f-frase").focus(); return; } pausar(); S.fase="fim"; desenharSessao(); };
+  }
+}
+function lembrarFrase(){
+  const tm=terAMaoAtiva(); if(!tm) return;
+  tm.marcas=tm.marcas||{}; tm.marcas[hoje()]=(tm.marcas[hoje()]||0)+1; salvar();
+  if(tm.marcas[hoje()]===1) registrar("leitura-ter-a-mao",{_lembrei:1},0,"");
+  toast(`Lembrada ${tm.marcas[hoje()]} de 3 vezes hoje.`);
 }
 function respirar(){
   const c=$("#r-circ"), t=$("#r-txt"), n=$("#r-cont"); let ciclo=0;
@@ -897,11 +1171,13 @@ function respirar(){
 }
 function desenharFim(){
   const P=PRATICAS[S.id];
-  const pedeAto = ["caderno","exame","esculpir","etapas","leitura","palavra"].includes(P.mecanica) && !P.semAto;
+  const semAto = P.semAto || (P.mecanica==="manhanoite"&&!S.noite) || (P.mecanica==="teramao"&&S.campos._inicio);
+  const pedeAto = ["caderno","exame","esculpir","etapas","leitura","palavra","manhanoite","copiar","teramao"].includes(P.mecanica) && !semAto;
+  $("#sessao").style.filter="";
   $("#sessao").innerHTML=`<div class="barra"><span></span><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span></span></div>
   <div class="palco"><div class="form centro">
     <p class="fim-frase">${esc(P.fim||"")}</p>
-    ${P.semAto?"":`<div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>`}
+    ${semAto?"":`<div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>`}
     <div class="rodape-sessao"><button class="btn primario" id="fim-ok">Registrar</button><button class="btn discreto" id="fim-nao">Não registrar</button></div>
   </div></div>`;
   const fa=$("#f-amanha"); if(fa) fa.oninput=e=>{S.amanha=e.target.value;guardarSessao()};
@@ -910,13 +1186,18 @@ function desenharFim(){
     if(S.id==="porta-exame-noite"){ campos._variante=S.variante; if(S.soPensar) campos._soPensar=true; if(S.final) campos._final=true; }
     if(P.mecanica==="contar"&&S.contagem) campos._toques=S.contagem;
     if(P.mecanica==="leitura"){ campos.texto=S.texto; if(S.espelho) campos._espelho=true; }
+    if(P.mecanica==="copiar") campos.texto=S.texto;
+    if(P.mecanica==="repeticao"){ campos._ciclo=S.ciclo; campos._repeticoes=S.contagem; }
+    if(P.degraus) campos._degrau=S.degrauIdx+1;
+    if(S.cabecalho) campos._frase=S.cabecalho[1];
     registrar(S.id,campos,Math.round(decorrido()),(fa?fa.value:"").trim());
     toast("Registrado."); sair();
   };
   $("#fim-nao").onclick=()=>{ if(confirm("Descartar esta sessão?")){ if(P.mecanica==="esculpir"&&S.campos._inicio){ progresso.esculpir=null; salvar(); } sair(); } };
 }
 function registrar(pratica,campos,segundos,amanha){
-  const agora=new Date();
+  const antes=estadoIlum(), agora=new Date();
+  setTimeout(()=>{ const novos=ORDEM_RAMOS.filter(r=>ilumAberta(r)&&!antes.split("|")[0].split(",").includes(r)); if(novos.length) toast(`A Iluminação de ${novos.map(r=>RAMOS[r].nome).join(" e ")} se abriu.`+(antes.endsWith("false")&&aberta("coracao-desejos-de-bem")?" E, no Coração, Desejos de bem: nenhuma subida sem descida.":"")); },2600);
   registros.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:hoje(), hora:agora.toTimeString().slice(0,5), pratica, segundos, campos, amanha});
   if(!progresso.portaInicio) progresso.portaInicio=hoje();
   salvar(); pedirPersistencia();
@@ -966,17 +1247,18 @@ function abrirTiragem(){
 
 /* ================= CADERNO ================= */
 let filtroCad="tudo";
-const ROTULOS={desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",resposta:"O que o texto pede de mim",quer:"O que a história quer dizer",porque:"Por que eu acho isso",palavra:"Palavra",fez:"O que ela fez",frase:"Esta semana, tiro",marca:"Hoje",linha:"Linha",luz:"Luz",texto:"Texto"};
-function rotulo(P,k){ const c=(P.campos||[]).find(x=>x[0]===k); if(c) return c[1]; if(P.campoFinal&&P.campoFinal[0]===k) return P.campoFinal[1]; return ROTULOS[k]||k; }
-const FILTROS=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["coracao-gratidao","Meu Livro I"],["coracao-tres-perguntas","Três perguntas"],["coracao-justica","Justiça"],["liberdade-depende-de-mim","Depende de mim"],["liberdade-sem-sou","Sem “sou”"],["liberdade-esculpir","Esculpir"],["leitura","Leituras"],["leitura-uma-palavra","Palavras"],["porta-descricao-fisica","Descrições"],["finitude","Finitude"],["amanha","Atos de amanhã"]];
+const ROTULOS={renuncia:"Renúncia",fiz:"O que fiz",papel:"Papel",quem:"Para quem",serviu:"Uma vez em que serviu",gesto:"Um gesto que toca alguém longe",desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",resposta:"O que o texto pede de mim",quer:"O que a história quer dizer",porque:"Por que eu acho isso",palavra:"Palavra",fez:"O que ela fez",frase:"Esta semana, tiro",marca:"Hoje",linha:"Linha",luz:"Luz",texto:"Texto"};
+function rotulo(P,k){ const c=[...(P.campos||[]),...((P.manha||{}).campos||[]),...((P.noite||{}).campos||[])].find(x=>x[0]===k); if(P.campoInicial&&P.campoInicial[0]===k) return P.campoInicial[1]; if(c) return c[1]; if(P.campoFinal&&P.campoFinal[0]===k) return P.campoFinal[1]; return ROTULOS[k]||k; }
+const FILTROS=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["coracao-gratidao","Meu Livro I"],["coracao-tres-perguntas","Três perguntas"],["coracao-justica","Justiça"],["liberdade-depende-de-mim","Depende de mim"],["liberdade-sem-sou","Sem “sou”"],["liberdade-esculpir","Esculpir"],["leitura","Leituras"],["leitura-uma-palavra","Palavras"],["porta-descricao-fisica","Descrições"],["finitude","Finitude"],["iluminacao","Iluminação"],["amanha","Atos de amanhã"]];
 function renderCaderno(){
   let lista=[...registros].reverse();
   if(filtroCad==="amanha") lista=lista.filter(r=>r.amanha);
   else if(filtroCad==="leitura") lista=lista.filter(r=>r.pratica==="leitura-lenta");
+  else if(filtroCad==="iluminacao") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].degrau===2);
   else if(filtroCad==="finitude") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].ramo==="finitude");
   else if(filtroCad!=="tudo") lista=lista.filter(r=>r.pratica===filtroCad);
   lista=lista.filter(r=>r.amanha||Object.entries(r.campos||{}).some(([k,v])=>!k.startsWith("_")&&k!=="luz"&&String(v).trim()));
-  const MARCA={tirei:"tirei",parte:"em parte",nao:"não tirei"};
+  const MARCA={tirei:"tirei",parte:"em parte",nao:"não",feita:"feita"};
   const item=r=>{
     const P=PRATICAS[r.pratica]||{nome:r.pratica};
     let campos=Object.entries(r.campos||{}).filter(([k,v])=>!k.startsWith("_")&&String(v).trim());
@@ -1008,9 +1290,11 @@ function renderCaminho(){
       <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="26"/>
       <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${R.cor})" stroke-width="3" stroke-linecap="round" opacity="${ab?1:.35}"/>
       ${ab?`<circle cx="${mx}" cy="${my}" r="6" fill="${feito?`var(${R.cor})`:"var(--surface)"}" stroke="var(${R.cor})" stroke-width="2"/>`:""}
+      ${ilumAberta(r)?`<circle cx="${p(96)[0]}" cy="${p(96)[1]}" r="6" fill="${registros.some(x=>R.ilum.includes(x.pratica))?`var(${R.cor})`:"var(--surface)"}" stroke="var(${R.cor})" stroke-width="2"/>`:""}
       <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" font-family="system-ui,sans-serif">${R.nome}</text></g>`;
   });
-  const aneis=[64,96,128].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${i===0&&ab?2.5:1}" ${i>0||!ab?'stroke-dasharray="3 5"':""}/>`).join("");
+  const ilA=algumaIlum();
+  const aneis=[64,96,128].map((r,i)=>{ const cheio=(i===0&&ab)||(i===1&&ilA); return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${cheio?2.5:1}" ${cheio?"":'stroke-dasharray="3 5"'}/>`; }).join("");
   const nat=prefs.natureza?NATUREZAS[prefs.natureza]:null;
   $("#aba-caminho").innerHTML=`<h1 style="margin:8px 0 6px">Caminho</h1>
     <p style="color:var(--muted);margin:0 0 6px;line-height:1.5">No centro, a Porta. Os seis raios são os ramos; os três anéis, os degraus: Purificação, Iluminação, Simplificação. Toque num ramo.</p>
@@ -1068,7 +1352,7 @@ function abrirAjustes(){
     <div class="secao">Sobre</div>
     <p style="line-height:1.55;color:var(--muted)">Práticas de várias tradições, com fonte e origem em cada ficha. Textos em domínio público, em tradução nossa a partir do original; poemas em português no original. Inspiração: Pierre Hadot, <em>Exercícios espirituais e filosofia antiga</em>.</p>
     <div class="acoes"><button class="btn discreto" id="aj-apagar" style="color:var(--coracao)">Apagar todos os dados</button></div>
-    <p style="color:var(--muted);font-size:.8rem;text-align:center">Versão 1 · a Porta e o degrau de Purificação</p>
+    <p style="color:var(--muted);font-size:.8rem;text-align:center">Versão 2 · a Porta, a Purificação e a Iluminação</p>
   </div>`;
   if(!$("#ajustes").classList.contains("aberta")) abrirTela("#ajustes");
   $("#ajustes").querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>{ const k=b.dataset.pref; let v=b.dataset.v; if(v==="true")v=true; else if(v==="false")v=false; prefs[k]=v; salvar(); aplicarTema(); abrirAjustes(); });
