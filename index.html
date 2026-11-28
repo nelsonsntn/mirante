@@ -1736,6 +1736,21 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
 }
 if(instalado()) pedirPersistencia();
 
+/* ================= GESTO DE VOLTAR DO CELULAR =================
+   Sem isto, o gesto tenta sair da página e o app fica com a tela preta.
+   Agora ele faz o mesmo que o botão "← Voltar" (ou "✕ Sair", na sessão). */
+function guardaVoltar(){ if(!(history.state&&history.state.eeGuarda)) history.pushState({eeGuarda:1},""); }
+window.addEventListener("popstate",()=>{
+  const t=[...document.querySelectorAll(".tela.aberta")].pop();
+  if(t){
+    if(t.id==="sessao"){ const b=$("#s-sair"); if(b) b.click(); }
+    else if(t.id!=="boasvindas"){ fecharTela("#"+t.id); render(); }
+  } else if(abaAtual!=="hoje") irPara("hoje");
+  guardaVoltar();
+});
+guardaVoltar();
+document.addEventListener("pointerdown",guardaVoltar,{capture:true,once:true});
+
 /* ================= INÍCIO ================= */
 salvar();
 aplicarTema();
