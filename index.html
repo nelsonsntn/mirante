@@ -37,7 +37,7 @@ button{font:inherit;color:inherit}
 header.topo{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 0;max-width:640px;margin:0 auto}
 header.topo .nome{font-family:var(--serif);font-size:1rem;color:var(--muted);letter-spacing:.02em}
 .icone-btn{background:none;border:0;padding:8px;border-radius:10px;cursor:pointer;color:var(--muted)}
-.icone-btn:focus-visible,button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,a:focus-visible,textarea:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0}
 h1{font-size:1.6rem}
 .saudacao{display:flex;justify-content:space-between;align-items:baseline;margin:8px 0 18px}
@@ -49,19 +49,25 @@ h1{font-size:1.6rem}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:16px;display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer}
 .card:hover{border-color:var(--accent)}
 .card .tit{font-family:var(--serif);font-size:1.2rem}
-.card .sub{font-size:.85rem;color:var(--muted);margin-top:3px}
+.card .sub{font-size:.85rem;color:var(--muted);margin-top:3px;line-height:1.4}
 .card .min{margin-left:auto;font-size:.85rem;color:var(--muted);white-space:nowrap}
 .card .play{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.card.ramo{border-left:5px solid var(--c)}
+.card.fechada{opacity:.55;cursor:default}
 .lista{display:grid;gap:8px}
+.grade2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .gesto{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
 .gesto:last-child{border-bottom:0}
-.check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;cursor:pointer;flex:none;display:grid;place-items:center}
+.check{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--muted);background:none;cursor:pointer;flex:none;display:grid;place-items:center;font-size:.8rem}
 .check.feito{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .gesto .txt{flex:1;min-width:0}
 .gesto .txt small{display:block;color:var(--muted)}
+.luzes{display:flex;gap:6px}
+.luzes .check{width:auto;border-radius:999px;padding:4px 10px;font-size:.78rem}
 .linha-input{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:8px 0;font-family:var(--serif);font-size:1.05rem;color:var(--ink)}
 .comvoce p{margin:6px 0;font-family:var(--serif);font-size:1.05rem}
 .comvoce small{color:var(--muted);font-family:var(--sans)}
+.comvoce .rot{font-family:var(--sans);font-size:.8rem;color:var(--muted)}
 .semana{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;max-width:340px}
 .semana span{font-size:.75rem;color:var(--muted)}
 .ponto{width:12px;height:12px;border-radius:50%;margin:6px auto 0;border:1.5px solid var(--muted)}
@@ -72,6 +78,7 @@ h1{font-size:1.6rem}
 .btn{border:1px solid var(--line);background:var(--surface);padding:12px 18px;border-radius:999px;cursor:pointer;font-size:1rem}
 .btn.primario{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .btn.discreto{background:none;border-color:transparent;color:var(--muted)}
+.btn.peq{padding:6px 12px;font-size:.85rem}
 .btn:disabled{opacity:.45;cursor:default}
 .centro{text-align:center}
 .progresso{height:6px;background:var(--soft);border-radius:999px;overflow:hidden;margin:8px 0}
@@ -84,20 +91,24 @@ nav.abas svg{width:22px;height:22px}
 .tela{position:fixed;inset:0;background:var(--bg);z-index:20;overflow:auto;display:none}
 .tela.aberta{display:block}
 .tela .wrap{padding-bottom:40px}
-.barra{display:flex;align-items:center;justify-content:space-between;padding:12px 8px;max-width:640px;margin:0 auto}
+.barra{display:flex;align-items:center;justify-content:space-between;padding:12px 8px;max-width:640px;margin:0 auto;gap:8px}
 .ficha h2{font-size:1.7rem;margin:6px 0 4px}
 .ficha .meta{color:var(--muted);font-size:.85rem}
-.ficha .umafrase{font-family:var(--serif);font-size:1.15rem;margin:16px 0}
+.ficha .umafrase{font-family:var(--serif);font-size:1.15rem;margin:16px 0;line-height:1.5}
 .ficha h3{font-size:.75rem;font-family:var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
 .ficha p,.ficha li{line-height:1.55}
 .ficha blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);font-family:var(--serif);font-size:1.05rem;line-height:1.55;border-radius:0 10px 10px 0}
 .ficha blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:.85rem;font-family:var(--sans);margin-top:6px}
 .selo{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:4px}
-.cuidado{background:var(--soft);padding:12px 14px;border-radius:12px}
+.cuidado{background:var(--soft);padding:12px 14px;border-radius:12px;line-height:1.55}
 .acoes{display:flex;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
+.texto{font-family:var(--serif);font-size:1.12rem;line-height:1.65;white-space:pre-wrap;margin:14px 0}
+.texto.original{font-size:1.02rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .palco{min-height:calc(100vh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;max-width:640px;margin:0 auto;text-align:center}
+.palco.topo{justify-content:flex-start}
 .relogio{font-family:var(--serif);font-size:3.4rem;font-variant-numeric:tabular-nums;margin:10px 0}
-.instr{font-family:var(--serif);font-size:1.2rem;line-height:1.5;max-width:30ch;color:var(--ink)}
+.relogio.peq{font-size:1.6rem;color:var(--muted)}
+.instr{font-family:var(--serif);font-size:1.2rem;line-height:1.5;max-width:32ch;color:var(--ink)}
 .instr.pequena{font-size:1rem;color:var(--muted)}
 .circulo{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle at 50% 45%,var(--surface),var(--soft));border:2px solid var(--accent);transform:scale(.55);transition:transform 5s ease-in-out;margin:24px auto}
 .toque{width:150px;height:150px;border-radius:50%;border:2px dashed var(--accent);background:var(--surface);font-family:var(--serif);font-size:2.4rem;cursor:pointer;margin:16px auto;display:grid;place-items:center;align-content:center;color:var(--ink)}
@@ -106,12 +117,15 @@ nav.abas svg{width:22px;height:22px}
 .campo label{display:block;font-family:var(--serif);font-size:1.05rem;margin-bottom:6px}
 .campo textarea,.campo input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;font-family:var(--serif);font-size:1.05rem;color:var(--ink);resize:vertical}
 .campo textarea{min-height:76px}
+.campo .aviso{color:var(--liberdade);font-size:.85rem;margin-top:4px}
 .form{width:100%;max-width:520px;text-align:left}
-.alternar{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
-.alternar button{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:.85rem;cursor:pointer}
-.alternar button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.alternar,.chips{display:flex;gap:6px;justify-content:center;margin:6px 0 10px;flex-wrap:wrap}
+.chips{justify-content:flex-start}
+.alternar button,.chips button,.chip{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:.85rem;cursor:pointer}
+.alternar button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .rodape-sessao{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 .fim-frase{font-family:var(--serif);font-size:1.3rem;line-height:1.5;max-width:30ch;margin:0 auto 24px}
+.leitura-txt{font-family:var(--serif);font-size:1.12rem;line-height:1.65;white-space:pre-wrap;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:16px;margin:10px 0;width:100%}
 .reg{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:14px 16px}
 .reg .cab{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted)}
 .reg .nomep{font-family:var(--serif);font-size:1.1rem;color:var(--ink)}
@@ -122,13 +136,17 @@ nav.abas svg{width:22px;height:22px}
 .filtro button{border:1px solid var(--line);background:var(--surface);padding:6px 12px;border-radius:999px;font-size:.85rem;white-space:nowrap;cursor:pointer}
 .filtro button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .mapa{display:block;margin:10px auto;max-width:340px;width:100%}
+.mapa .raio{cursor:pointer}
 .opcao{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);gap:12px}
 .opcao small{display:block;color:var(--muted)}
+.opcao input[type=time]{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:6px 8px;font:inherit}
 .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
 .seg button{border:0;background:none;padding:6px 12px;font-size:.85rem;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.9rem;z-index:50;opacity:0;transition:opacity .3s;pointer-events:none;max-width:90vw;text-align:center}
 .toast.ver{opacity:1}
+.marcas{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.marcas span{font-size:.8rem;padding:3px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
 @media (prefers-reduced-motion: reduce){ .circulo{transition:none} }
 </style>
 </head>
@@ -137,7 +155,7 @@ nav.abas svg{width:22px;height:22px}
 <header class="topo">
   <span class="nome">Exercícios espirituais</span>
   <span style="display:flex;gap:4px;align-items:center">
-  <button class="btn" id="instalar" hidden style="padding:6px 12px;font-size:.85rem">Instalar</button>
+  <button class="btn peq" id="instalar" hidden>Instalar</button>
   <button class="icone-btn" id="abrir-ajustes" aria-label="Ajustes">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
   </button>
@@ -158,53 +176,82 @@ nav.abas svg{width:22px;height:22px}
   <button data-aba="estante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16.5 4.5l3.5 1-3.8 14.5-3.5-1z"/></svg>Estante</button>
 </nav>
 
-<div class="tela" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo"></div>
+<div class="tela" id="ficha" role="dialog" aria-modal="true" aria-label="Detalhe"></div>
+<div class="tela" id="tiragem" role="dialog" aria-modal="true" aria-label="Tiragem"></div>
 <div class="tela" id="sessao" role="dialog" aria-modal="true" aria-label="Sessão"></div>
-<div class="tela" id="ajustes" role="dialog" aria-modal="true" aria-labelledby="ajustes-titulo"></div>
-<div class="tela" id="boasvindas" role="dialog" aria-modal="true" aria-labelledby="bv-titulo"></div>
+<div class="tela" id="ajustes" role="dialog" aria-modal="true" aria-label="Ajustes"></div>
+<div class="tela" id="boasvindas" role="dialog" aria-modal="true" aria-label="Boas-vindas"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
-/* ================= CONTEÚDO ================= */
+/* ================= BIBLIOTECA (gerada de biblioteca-v1.md) ================= */
+/*DADOS-INICIO*/
+const TEXTOS = [{"id": "L01", "ref": "Platão, República VII, 518c–d", "original": "ὁ δέ γε νῦν λόγος, ἦν δ’ ἐγώ, σημαίνει ταύτην τὴν ἐνοῦσαν ἑκάστου δύναμιν ἐν τῇ ψυχῇ καὶ τὸ ὄργανον ᾧ καταμανθάνει ἕκαστος, οἷον εἰ ὄμμα μὴ δυνατὸν ἦν ἄλλως ἢ σὺν ὅλῳ τῷ σώματι στρέφειν πρὸς τὸ φανὸν ἐκ τοῦ σκοτώδους, οὕτω σὺν ὅλῃ τῇ ψυχῇ ἐκ τοῦ γιγνομένου περιακτέον εἶναι, ἕως ἂν εἰς τὸ ὂν καὶ τοῦ ὄντος τὸ φανότατον δυνατὴ γένηται ἀνασχέσθαι θεωμένη· τοῦτο δ’ εἶναί φαμεν τἀγαθόν. […] τούτου τοίνυν αὐτοῦ τέχνη ἂν εἴη, τῆς περιαγωγῆς, τίνα τρόπον ὡς ῥᾷστά τε καὶ ἀνυσιμώτατα μεταστραφήσεται, οὐ τοῦ ἐμποιῆσαι αὐτῷ τὸ ὁρᾶν, ἀλλ’ ὡς ἔχοντι μὲν αὐτό, οὐκ ὀρθῶς δὲ τετραμμένῳ οὐδὲ βλέποντι οἷ ἔδει, τοῦτο διαμηχανήσασθαι.", "texto": "O argumento de agora mostra que essa capacidade já está na alma de cada um, assim como o órgão com que cada um aprende. E que, assim como o olho não poderia se voltar da escuridão para a luz senão junto com o corpo inteiro, assim também esse órgão precisa ser desviado, com a alma inteira, daquilo que muda, até ser capaz de suportar a contemplação do que é, e do mais luminoso do que é — e a isso chamamos o bem. […] Haveria, então, uma arte disso mesmo, da conversão: de como esse órgão pode ser voltado do modo mais fácil e eficaz. Não uma arte de pôr nele a visão, mas, já que ele a tem, só que não está voltado na direção certa nem olha para onde deveria, de conseguir isso.", "nota": "é o texto fundador da ideia de \"voltar-se\" — a Porta do app. Educar não é pôr visão em olhos cegos; é virar o olhar.", "titulo": "A conversão do olhar", "autor": "Platão", "tradicao": "Grécia", "ramos": ["Porta", "Leitura"], "conferido": true, "indireta": false}, {"id": "L02", "ref": "Platão, Banquete 211c–d", "original": "ἀρχόμενον ἀπὸ τῶνδε τῶν καλῶν ἐκείνου ἕνεκα τοῦ καλοῦ ἀεὶ ἐπανιέναι, ὥσπερ ἐπαναβασμοῖς χρώμενον, ἀπὸ ἑνὸς ἐπὶ δύο καὶ ἀπὸ δυοῖν ἐπὶ πάντα τὰ καλὰ σώματα, καὶ ἀπὸ τῶν καλῶν σωμάτων ἐπὶ τὰ καλὰ ἐπιτηδεύματα, καὶ ἀπὸ τῶν ἐπιτηδευμάτων ἐπὶ τὰ καλὰ μαθήματα, καὶ ἀπὸ τῶν μαθημάτων ἐπ’ ἐκεῖνο τὸ μάθημα τελευτῆσαι, ὅ ἐστιν οὐκ ἄλλου ἢ αὐτοῦ ἐκείνου τοῦ καλοῦ μάθημα, καὶ γνῷ αὐτὸ τελευτῶν ὃ ἔστι καλόν. ἐνταῦθα τοῦ βίου, ὦ φίλε Σώκρατες, ἔφη ἡ Μαντινικὴ ξένη, εἴπερ που ἄλλοθι, βιωτὸν ἀνθρώπῳ, θεωμένῳ αὐτὸ τὸ καλόν.", "texto": "Começando pelas coisas belas daqui, subir sempre, por causa daquele belo, como quem usa degraus: de um corpo a dois, e de dois a todos os corpos belos; dos corpos belos às belas ocupações; das ocupações aos belos saberes; e dos saberes chegar, por fim, àquele saber que não é de outra coisa senão do próprio belo, e conhecer enfim o que é o belo. É aí, caro Sócrates — disse a estrangeira de Mantineia —, se em algum lugar, que a vida vale a pena ser vivida: contemplando o próprio belo.", "nota": "quem fala é Diotima, a \"estrangeira de Mantineia\". É o roteiro do degrau de Iluminação do ramo Beleza.", "titulo": "A escada da beleza", "autor": "Platão", "tradicao": "Grécia", "ramos": ["Beleza"], "conferido": true, "indireta": false}, {"id": "L03", "ref": "Plotino, Enéadas IV, 8, 1", "original": "Πολλάκις ἐγειρόμενος εἰς ἐμαυτὸν ἐκ τοῦ σώματος καὶ γινόμενος τῶν μὲν ἄλλων ἔξω, ἐμαυτοῦ δὲ εἴσω, θαυμαστὸν ἡλίκον ὁρῶν κάλλος, καὶ τῆς κρείττονος μοίρας πιστεύσας τότε μάλιστα εἶναι, ζωήν τε ἀρίστην ἐνεργήσας καὶ τῷ θείῳ εἰς ταὐτὸν γεγενημένος […] μετὰ ταύτην τὴν ἐν τῷ θείῳ στάσιν εἰς λογισμὸν ἐκ νοῦ καταβὰς ἀπορῶ, πῶς ποτε καὶ νῦν καταβαίνω […]", "texto": "Muitas vezes, despertando do corpo para mim mesmo — fora de todas as outras coisas e dentro de mim —, vejo uma beleza espantosamente grande; e tenho certeza, então mais do que nunca, de pertencer à parte melhor: vivo a vida mais alta e me torno um só com o divino […]. Depois desse repouso no divino, descendo do intelecto ao raciocínio, fico sem saber: como é que, também agora, eu desço?", "nota": "um dos raros trechos em que Plotino fala na primeira pessoa. E termina na descida — a pergunta que o ramo Coração responde (\"nenhuma subida sem descida\").", "titulo": "Muitas vezes, despertando", "autor": "Plotino", "tradicao": "Neoplatonismo", "ramos": ["Atenção", "Coração"], "conferido": true, "indireta": false}, {"id": "L04", "ref": "Plotino, Enéadas I, 6, 9", "original": "ἐθιστέον οὖν τὴν ψυχὴν αὐτὴν πρῶτον μὲν τὰ καλὰ βλέπειν ἐπιτηδεύματα· εἶτα ἔργα καλά, οὐχ ὅσα αἱ τέχναι ἐργάζονται, ἀλλ’ ὅσα οἱ ἄνδρες οἱ λεγόμενοι ἀγαθοί· εἶτα ψυχὴν ἰδὲ τῶν τὰ ἔργα τὰ καλὰ ἐργαζομένων. πῶς ἂν οὖν ἴδοις ψυχὴν ἀγαθὴν οἷον τὸ κάλλος ἔχει; ἄναγε ἐπὶ σαυτὸν καὶ ἰδέ· κἂν μήπω σαυτὸν ἴδῃς καλόν, οἷα ποιητὴς ἀγάλματος, ὃ δεῖ καλὸν γενέσθαι, τὸ μὲν ἀφαιρεῖ, τὸ δὲ ἀπέξεσε, τὸ δὲ λεῖον, τὸ δὲ καθαρὸν ἐποίησεν, ἕως ἔδειξε καλὸν ἐπὶ τῷ ἀγάλματι πρόσωπον, οὕτω καὶ σὺ ἀφαίρει ὅσα περιττὰ καὶ ἀπεύθυνε ὅσα σκολιά, ὅσα σκοτεινὰ καθαίρων ἐργάζου εἶναι λαμπρὰ καὶ μὴ παύσῃ τεκταίνων τὸ σὸν ἄγαλμα, ἕως ἂν ἐκλάμψῃ σοι τῆς ἀρετῆς ἡ θεοειδὴς ἀγλαία, ἕως ἂν ἴδῃς σωφροσύνην ἐν ἁγνῷ βεβῶσαν βάθρῳ.\n(mais adiante) οὐ γὰρ ἂν πώποτε εἶδεν ὀφθαλμὸς ἥλιον ἡλιοειδὴς μὴ γεγενημένος, οὐδὲ τὸ καλὸν ἂν ἴδοι ψυχὴ μὴ καλὴ γενομένη.", "texto": "É preciso, pois, habituar a alma a ver primeiro as belas ocupações; depois, as belas obras — não as que as artes produzem, mas as que fazem as pessoas que chamamos de boas; depois, olha a alma dos que fazem as belas obras. Mas como verias uma alma boa, que tipo de beleza ela tem? Volta-te para ti mesmo e olha. E se ainda não te vês belo, faz como o escultor de uma estátua que deve ficar bela: ele tira aqui, raspa ali, alisa isto, limpa aquilo, até fazer aparecer na estátua um belo rosto. Assim também tu: tira tudo o que sobra, endireita o que está torto, limpa o que está escuro até que brilhe, e não pares de trabalhar a tua estátua, até que brilhe em ti o esplendor divino da virtude, até que vejas a temperança assentada em seu pedestal sagrado.\n\nPois nunca um olho veria o sol sem ter se tornado semelhante ao sol; nem uma alma veria o belo sem ter se tornado bela.", "nota": "A primeira frase do texto já é uma escada da beleza: belas ocupações, belas obras, a alma de quem as faz.", "titulo": "Esculpir a estátua", "autor": "Plotino", "tradicao": "Neoplatonismo", "ramos": ["Liberdade", "Porta"], "conferido": true, "indireta": false}, {"id": "L05", "ref": "Marco Aurélio, Meditações II, 1", "original": "Ἕωθεν προλέγειν ἑαυτῷ· συντεύξομαι περιέργῳ, ἀχαρίστῳ, ὑβριστῇ, δολερῷ, βασκάνῳ, ἀκοινωνήτῳ· πάντα ταῦτα συμβέβηκεν ἐκείνοις παρὰ τὴν ἄγνοιαν τῶν ἀγαθῶν καὶ κακῶν. ἐγὼ δὲ τεθεωρηκὼς τὴν φύσιν τοῦ ἀγαθοῦ ὅτι καλόν, καὶ τοῦ κακοῦ ὅτι αἰσχρόν, καὶ τὴν αὐτοῦ τοῦ ἁμαρτάνοντος φύσιν ὅτι μοι συγγενής, οὐχὶ αἵματος ἢ σπέρματος τοῦ αὐτοῦ, ἀλλὰ νοῦ καὶ θείας ἀπομοίρας μέτοχος, οὔτε βλαβῆναι ὑπό τινος αὐτῶν δύναμαι· αἰσχρῷ γάρ με οὐδεὶς περιβαλεῖ· οὔτε ὀργίζεσθαι τῷ συγγενεῖ δύναμαι οὔτε ἀπέχθεσθαι αὐτῷ. γεγόναμεν γὰρ πρὸς συνεργίαν ὡς πόδες, ὡς χεῖρες, ὡς βλέφαρα, ὡς οἱ στοῖχοι τῶν ἄνω καὶ κάτω ὀδόντων. τὸ οὖν ἀντιπράσσειν ἀλλήλοις παρὰ φύσιν· ἀντιπρακτικὸν δὲ τὸ ἀγανακτεῖν καὶ ἀποστρέφεσθαι.", "texto": "Desde a aurora, diz a ti mesmo: vou encontrar um intrometido, um ingrato, um insolente, um falso, um invejoso, um egoísta. Tudo isso lhes acontece por ignorarem o que é bom e o que é mau. Mas eu, que contemplei a natureza do bem, que é belo, e a do mal, que é feio, e a natureza de quem erra, que é meu parente — não por ter o mesmo sangue ou a mesma semente, mas por participar da mesma inteligência e da mesma parcela divina —, não posso ser prejudicado por nenhum deles, pois ninguém me arrastará para o que é feio; nem posso me irritar com meu parente, nem odiá-lo. Nascemos para cooperar, como os pés, como as mãos, como as pálpebras, como as fileiras de dentes de cima e de baixo. Agir uns contra os outros é contra a natureza; e irritar-se e virar o rosto é agir contra.", "nota": "", "titulo": "Desde a aurora", "autor": "Marco Aurélio", "tradicao": "Estoicismo", "ramos": ["Coração"], "conferido": true, "indireta": false}, {"id": "L06", "ref": "Marco Aurélio, Meditações IV, 3 (início)", "original": "Ἀναχωρήσεις αὑτοῖς ζητοῦσιν ἀγροικίας καὶ αἰγιαλοὺς καὶ ὄρη, εἴωθας δὲ καὶ σὺ τὰ τοιαῦτα μάλιστα ποθεῖν. ὅλον δὲ τοῦτο ἰδιωτικώτατόν ἐστιν ἐξόν, ἧς ἂν ὥρας ἐθελήσῃς, εἰς ἑαυτὸν ἀναχωρεῖν. οὐδαμοῦ γὰρ οὔτε ἡσυχιώτερον οὔτε ἀπραγμονέστερον ἄνθρωπος ἀναχωρεῖ ἢ εἰς τὴν ἑαυτοῦ ψυχήν, μάλισθ’ ὅστις ἔχει ἔνδον τοιαῦτα, εἰς ἃ ἐγκύψας ἐν πάσῃ εὐμαρείᾳ εὐθὺς γίνεται· τὴν δὲ εὐμάρειαν οὐδὲν ἄλλο λέγω ἢ εὐκοσμίαν. συνεχῶς οὖν δίδου σεαυτῷ ταύτην τὴν ἀναχώρησιν καὶ ἀνανέου σεαυτόν· βραχέα δὲ ἔστω καὶ στοιχειώδη ἃ εὐθὺς ἀπαντήσαντα ἀρκέσει εἰς τὸ πᾶσαν λύπην ἀποκλύσαι καὶ ἀποπέμψαι σε μὴ δυσχεραίνοντα ἐκείνοις ἐφ’ ἃ ἐπανέρχῃ.", "texto": "Procuram retiros: casas no campo, praias, montanhas; e tu também costumas desejar muito essas coisas. Mas isso é coisa de gente comum, quando podes, a qualquer hora que quiseres, retirar-te em ti mesmo. Em parte alguma o ser humano se retira com mais sossego e menos agitação do que na própria alma — sobretudo quem tem dentro de si coisas tais que, ao inclinar-se para elas, logo se acha em pleno bem-estar; e por bem-estar não entendo outra coisa senão boa ordem. Concede-te, pois, sem cessar esse retiro, e renova-te. Que sejam breves e elementares os princípios que, assim que os encontrares, bastem para lavar toda tristeza e te devolver, sem irritação, àquilo a que voltas.", "nota": "", "titulo": "O retiro em si mesmo", "autor": "Marco Aurélio", "tradicao": "Estoicismo", "ramos": ["Atenção"], "conferido": true, "indireta": false}, {"id": "L07", "ref": "Marco Aurélio, Meditações IV, 43", "original": "Ποταμός τίς ἐστι τῶν γινομένων καὶ ῥεῦμα βίαιον ὁ αἰών· ἅμα τε γὰρ ὤφθη ἕκαστον, καὶ παρενήνεκται καὶ ἄλλο παραφέρεται, τὸ δὲ ἐνεχθήσεται.", "texto": "O tempo é um rio do que acontece, uma correnteza violenta: mal uma coisa aparece, já foi levada; outra passa em seu lugar, e também esta será levada.", "nota": "", "titulo": "O rio", "autor": "Marco Aurélio", "tradicao": "Estoicismo", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "L08", "ref": "Marco Aurélio, Meditações V, 1 (início)", "original": "Ὄρθρου, ὅταν δυσόκνως ἐξεγείρῃ, πρόχειρον ἔστω ὅτι ἐπὶ ἀνθρώπου ἔργον ἐγείρομαι· τί οὖν δυσκολαίνω, εἰ πορεύομαι ἐπὶ τὸ ποιεῖν ὧν ἕνεκεν γέγονα καὶ ὧν χάριν προῆγμαι εἰς τὸν κόσμον; ἢ ἐπὶ τοῦτο κατεσκεύασμαι, ἵνα κατακείμενος ἐν στρωματίοις ἐμαυτὸν θάλπω; ἀλλὰ τοῦτο ἥδιον. […] οὐ βλέπεις τὰ φυτάρια, τὰ στρουθάρια, τοὺς μύρμηκας, τοὺς ἀράχνας, τὰς μελίσσας τὸ ἴδιον ποιούσας, τὸ καθ’ αὑτὰς συγκροτούσας κόσμον; ἔπειτα σὺ οὐ θέλεις τὰ ἀνθρωπικὰ ποιεῖν; […] ἀλλὰ δεῖ καὶ ἀναπαύεσθαι. φημὶ κἀγώ· ἔδωκε μέντοι καὶ τούτου μέτρα ἡ φύσις […]", "texto": "De manhã, quando custar levantar, tem à mão este pensamento: levanto-me para a obra de um ser humano. Por que, então, me aborreço, se vou fazer aquilo para que nasci e por causa do que fui trazido ao mundo? Ou fui feito para ficar deitado entre as cobertas, me aquecendo? \"Mas isso é mais gostoso.\" […] Não vês as plantinhas, os passarinhos, as formigas, as aranhas, as abelhas, cada qual fazendo o seu trabalho e ajudando, à sua maneira, a compor a ordem do mundo? E tu não queres fazer o que é humano? […] \"Mas também é preciso descansar.\" Também acho. Mas a natureza deu medida também a isso […]", "nota": "o imperador também tinha preguiça de levantar. Os diminutivos (plantinhas, passarinhos) são dele.", "titulo": "Quando custar levantar", "autor": "Marco Aurélio", "tradicao": "Estoicismo", "ramos": ["Liberdade"], "conferido": true, "indireta": false}, {"id": "L09", "ref": "Marco Aurélio, Meditações VII, 59", "original": "Ἔνδον σκάπτε, ἔνδον ἡ πηγὴ τοῦ ἀγαθοῦ καὶ ἀεὶ ἀναβλύειν δυναμένη, ἐὰν ἀεὶ σκάπτῃς.", "texto": "Cava por dentro. Dentro está a fonte do bem, e ela pode jorrar sempre, se sempre cavares.", "nota": "", "titulo": "Cava por dentro", "autor": "Marco Aurélio", "tradicao": "Estoicismo", "ramos": ["Atenção"], "conferido": true, "indireta": false}, {"id": "L10", "ref": "Epicteto, Manual 5", "original": "ταράσσει τοὺς ἀνθρώπους οὐ τὰ πράγματα, ἀλλὰ τὰ περὶ τῶν πραγμάτων δόγματα· οἷον ὁ θάνατος οὐδὲν δεινόν (ἐπεὶ καὶ Σωκράτει ἂν ἐφαίνετο), ἀλλὰ τὸ δόγμα τὸ περὶ τοῦ θανάτου, διότι δεινόν, ἐκεῖνο τὸ δεινόν ἐστιν. ὅταν οὖν ἐμποδιζώμεθα ἢ ταρασσώμεθα ἢ λυπώμεθα, μηδέποτε ἄλλον αἰτιώμεθα, ἀλλ’ ἑαυτούς, τοῦτ’ ἔστι τὰ ἑαυτῶν δόγματα. ἀπαιδεύτου ἔργον τὸ ἄλλοις ἐγκαλεῖν, ἐφ’ οἷς αὐτὸς πράσσει κακῶς· ἠργμένου παιδεύεσθαι τὸ ἑαυτῷ· πεπαιδευμένου τὸ μήτε ἄλλῳ μήτε ἑαυτῷ.", "texto": "O que perturba as pessoas não são as coisas, mas as opiniões sobre as coisas. A morte, por exemplo, não é nada de terrível — senão também a Sócrates teria parecido; terrível é a opinião de que a morte é terrível. Quando, pois, formos impedidos, perturbados ou entristecidos, nunca culpemos outra pessoa, mas a nós mesmos, isto é, as nossas opiniões. É coisa de quem não foi educado acusar os outros pelo que vai mal consigo; de quem começou a se educar, acusar a si mesmo; de quem está educado, não acusar nem os outros nem a si.", "nota": "o final é uma pequena escada em três degraus — e o último é não acusar nem a si mesmo.", "titulo": "O que perturba", "autor": "Epicteto", "tradicao": "Estoicismo", "ramos": ["Liberdade"], "conferido": true, "indireta": false}, {"id": "L11", "ref": "Epicteto, Manual 8", "original": "μὴ ζήτει τὰ γινόμενα γίνεσθαι ὡς θέλεις, ἀλλὰ θέλε τὰ γινόμενα ὡς γίνεται καὶ εὐροήσεις.", "texto": "Não peças que as coisas aconteçam como queres; queira que aconteçam como acontecem, e tua vida correrá bem.", "nota": "\"correrá bem\" traduz euroéseis, \"terás bom fluxo\" — a mesma imagem de rio do L07.", "titulo": "Querer o que acontece", "autor": "Epicteto", "tradicao": "Estoicismo", "ramos": ["Liberdade"], "conferido": true, "indireta": false}, {"id": "L12", "ref": "Sêneca, Cartas a Lucílio 1, 1–3", "original": "Ita fac, mi Lucili: vindica te tibi, et tempus quod adhuc aut auferebatur aut subripiebatur aut excidebat collige et serva. Persuade tibi hoc sic esse ut scribo: quaedam tempora eripiuntur nobis, quaedam subducuntur, quaedam effluunt. Turpissima tamen est iactura quae per neglegentiam fit. Et si volueris attendere, magna pars vitae elabitur male agentibus, maxima nihil agentibus, tota vita aliud agentibus. Quem mihi dabis qui aliquod pretium tempori ponat, qui diem aestimet, qui intellegat se cotidie mori? In hoc enim fallimur, quod mortem prospicimus: magna pars eius iam praeterit; quidquid aetatis retro est mors tenet. Fac ergo, mi Lucili, quod facere te scribis, omnes horas complectere; sic fiet ut minus ex crastino pendeas, si hodierno manum inieceris. Dum differtur vita transcurrit. Omnia, Lucili, aliena sunt, tempus tantum nostrum est.", "texto": "Faz assim, meu Lucílio: reclama-te para ti, e o tempo que até agora te era tirado, ou roubado, ou te escapava, recolhe-o e guarda-o. Convence-te de que é como te escrevo: certas horas nos são arrancadas, outras desviadas, outras escorrem. A perda mais vergonhosa, porém, é a que vem do descuido. E, se quiseres prestar atenção, grande parte da vida se escoa fazendo o mal, a maior parte fazendo nada, a vida inteira fazendo outra coisa. Quem me mostrarás que dê algum valor ao tempo, que saiba o preço de um dia, que entenda que morre todos os dias? Pois nisto nos enganamos: vemos a morte à nossa frente, e grande parte dela já passou; todo o tempo que ficou para trás, a morte o tem. Faz, pois, meu Lucílio, o que me escreves que fazes: abraça todas as horas. Assim dependerás menos do amanhã, se puseres a mão no hoje. Enquanto se adia, a vida passa. Tudo, Lucílio, é alheio; só o tempo é nosso.", "nota": "", "titulo": "Reclama-te para ti", "autor": "Sêneca", "tradicao": "Estoicismo", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "L13", "ref": "Sêneca, Cartas a Lucílio 2, 1–5", "original": "Ex iis quae mihi scribis et ex iis quae audio bonam spem de te concipio: non discurris nec locorum mutationibus inquietaris. Aegri animi ista iactatio est: primum argumentum compositae mentis existimo posse consistere et secum morari. Illud autem vide, ne ista lectio auctorum multorum et omnis generis voluminum habeat aliquid vagum et instabile. Certis ingeniis immorari et innutriri oportet, si velis aliquid trahere quod in animo fideliter sedeat. Nusquam est qui ubique est. […] Distringit librorum multitudo […]. Probatos itaque semper lege, et si quando ad alios deverti libuerit, ad priores redi. […] et cum multa percurreris, unum excerpe quod illo die concoquas. Hoc ipse quoque facio; ex pluribus quae legi aliquid apprehendo.", "texto": "Pelo que me escreves e pelo que ouço, tenho boa esperança a teu respeito: não andas de um lado para outro nem te inquietas mudando de lugar. Essa agitação é de alma doente; a primeira prova de uma mente bem ordenada, penso eu, é conseguir parar e ficar consigo. Cuida, porém, de que essa leitura de muitos autores e de livros de todo tipo não tenha algo de vago e instável. É preciso demorar-se em certos espíritos e nutrir-se deles, se quiseres tirar algo que fique fielmente na alma. Quem está em toda parte não está em parte alguma. […] A multidão de livros dispersa […]. Lê, pois, sempre os autores aprovados e, se alguma vez te der vontade de desviar para outros, volta aos primeiros. […] E, depois de percorrer muitas coisas, escolhe uma que digiras naquele dia. Eu mesmo faço assim: de muitas coisas que li, retenho alguma.", "nota": "\"escolhe uma que digiras naquele dia\" é, quase literalmente, a prática Uma palavra. Sêneca a fazia.", "titulo": "Quem está em toda parte", "autor": "Sêneca", "tradicao": "Estoicismo", "ramos": ["Leitura"], "conferido": true, "indireta": false}, {"id": "L14", "ref": "Sêneca, Cartas a Lucílio 84, 5–7", "original": "nos quoque has apes debemus imitari et quaecumque ex diversa lectione congessimus separare (melius enim distincta servantur), deinde adhibita ingenii nostri cura et facultate in unum saporem varia illa libamenta confundere, ut etiam si apparuerit unde sumptum sit, aliud tamen esse quam unde sumptum est appareat. […] idem in his quibus aluntur ingenia praestemus, ut quaecumque hausimus non patiamur integra esse, ne aliena sint. Concoquamus illa […]", "texto": "Também nós devemos imitar as abelhas: separar o que juntamos de leituras diversas — pois as coisas se conservam melhor separadas — e depois, aplicando o cuidado e a força do nosso engenho, fundir esses vários sabores num só, de modo que, mesmo que se veja de onde foi tirado, apareça como outra coisa que aquilo de onde foi tirado. […] Façamos o mesmo com aquilo de que o espírito se alimenta: não deixemos inteiro o que absorvemos, para que não continue alheio. Digiramos.", "nota": "", "titulo": "As abelhas", "autor": "Sêneca", "tradicao": "Estoicismo", "ramos": ["Leitura"], "conferido": true, "indireta": false}, {"id": "L15", "ref": "Epicuro, Carta a Meneceu 124–125 (em Diógenes Laércio X)", "original": "Συνέθιζε δὲ ἐν τῷ νομίζειν μηδὲν πρὸς ἡμᾶς εἶναι τὸν θάνατον· ἐπεὶ πᾶν ἀγαθὸν καὶ κακὸν ἐν αἰσθήσει· στέρησις δέ ἐστιν αἰσθήσεως ὁ θάνατος. ὅθεν γνῶσις ὀρθὴ τοῦ μηθὲν εἶναι πρὸς ἡμᾶς τὸν θάνατον ἀπολαυστὸν ποιεῖ τὸ τῆς ζωῆς θνητόν, οὐκ ἄπειρον προστιθεῖσα χρόνον ἀλλὰ τὸν τῆς ἀθανασίας ἀφελομένη πόθον. οὐθὲν γάρ ἐστιν ἐν τῷ ζῆν δεινὸν τῷ κατειληφότι γνησίως τὸ μηθὲν ὑπάρχειν ἐν τῷ μὴ ζῆν δεινόν. […] τὸ φρικωδέστατον οὖν τῶν κακῶν ὁ θάνατος οὐθὲν πρὸς ἡμᾶς, ἐπειδή περ ὅταν μὲν ἡμεῖς ὦμεν, ὁ θάνατος οὐ πάρεστιν· ὅταν δ’ ὁ θάνατος παρῇ, τόθ’ ἡμεῖς οὐκ ἐσμέν.", "texto": "Acostuma-te a pensar que a morte nada é para nós: pois todo bem e todo mal estão na sensação, e a morte é a privação da sensação. Por isso, saber corretamente que a morte nada é para nós torna gozosa a mortalidade da vida — não porque lhe acrescente um tempo infinito, mas porque tira o desejo de imortalidade. Não há nada de terrível no viver para quem compreendeu de verdade que não há nada de terrível no não viver. […] O mais assustador dos males, a morte, nada é para nós: quando nós somos, a morte não está; quando a morte está, nós já não somos.", "nota": "\"acostuma-te\" (synéthize) — Epicuro também fala de exercício, de hábito.", "titulo": "A morte nada é para nós", "autor": "Epicuro", "tradicao": "Epicurismo", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "L16", "ref": "Heráclito", "original": "B 101 — ἐδιζησάμην ἐμεωυτόν.\nB 12 — ποταμοῖσι τοῖσιν αὐτοῖσιν ἐμβαίνουσιν ἕτερα καὶ ἕτερα ὕδατα ἐπιρρεῖ.\nB 45 — ψυχῆς πείρατα ἰὼν οὐκ ἂν ἐξεύροιο, πᾶσαν ἐπιπορευόμενος ὁδόν· οὕτω βαθὺν λόγον ἔχει.\nB 119 — ἦθος ἀνθρώπῳ δαίμων.", "texto": "B 101 — Busquei a mim mesmo.\n\nB 12 — Sobre os que entram nos mesmos rios, correm outras e outras águas.\n\nB 45 — Os limites da alma, tu não os encontrarias, ainda que percorresses todos os caminhos: tão profunda é a sua medida.\n\nB 119 — O caráter é, para o ser humano, o seu destino.", "nota": "numeração de Diels-Kranz. Em B 45, lógos (razão, medida, palavra) não tem tradução única; \"medida\" é uma escolha. Em B 119, daímon é o \"gênio\" ou \"destino\" de cada um.", "titulo": "Quatro fragmentos", "autor": "Heráclito", "tradicao": "Pré-socráticos", "ramos": ["Atenção", "Finitude"], "conferido": false, "indireta": false}, {"id": "L17", "ref": "Boécio, A consolação da filosofia II, prosa 4", "original": "Quid igitur, o mortales, extra petitis intra vos positam felicitatem? Error vos inscitiaque confundit.", "texto": "Por que, ó mortais, procurais fora a felicidade que está dentro de vós? O erro e a ignorância vos confundem.", "nota": "quem fala é a Filosofia, que visita Boécio na prisão, à espera da execução.", "titulo": "Dentro de vós", "autor": "Boécio", "tradicao": "Antiguidade tardia", "ramos": ["Liberdade"], "conferido": false, "indireta": false}, {"id": "L18", "ref": "Agostinho, Confissões XI, 14, 17", "original": "quid est ergo tempus? si nemo ex me quaerat, scio; si quaerenti explicare velim, nescio. fidenter tamen dico scire me quod, si nihil praeteriret, non esset praeteritum tempus, et si nihil adveniret, non esset futurum tempus, et si nihil esset, non esset praesens tempus. duo ergo illa tempora, praeteritum et futurum, quomodo sunt, quando et praeteritum iam non est et futurum nondum est?", "texto": "O que é, então, o tempo? Se ninguém me pergunta, eu sei; se quero explicá-lo a quem me pergunta, não sei. Digo, porém, com confiança, que sei isto: se nada passasse, não haveria tempo passado; se nada viesse, não haveria tempo futuro; e se nada fosse, não haveria tempo presente. Mas esses dois tempos, o passado e o futuro, como são, se o passado já não é e o futuro ainda não é?", "nota": "", "titulo": "O que é o tempo?", "autor": "Agostinho", "tradicao": "Antiguidade tardia", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "L19", "ref": "Montaigne, Ensaios III, 13 (\"Da experiência\")", "original": "Quand je dance, je dance ; quand je dors, je dors ; voire et quand je me promeine solitairement en un beau vergier, si mes pensées se sont entretenues des occurrences estrangieres quelque partie du temps, quelque autre partie je les rameine à la promenade, au vergier, à la douceur de cette solitude et à moy.", "texto": "Quando danço, danço; quando durmo, durmo. E mesmo quando passeio sozinho num belo pomar, se meus pensamentos se ocuparam por algum tempo de assuntos alheios, por outro tanto eu os trago de volta ao passeio, ao pomar, à doçura desta solidão, e a mim.", "nota": "é exatamente o gesto de Nomear o que surge e de Contar respirações: perceber que se foi e trazer de volta.", "titulo": "Quando danço, danço", "autor": "Montaigne", "tradicao": "Renascimento", "ramos": ["Atenção"], "conferido": false, "indireta": false}, {"id": "L20", "ref": "Pascal, Pensamentos, fr. 139 Brunschvicg (136 Lafuma)", "original": "[…] j'ai découvert que tout le malheur des hommes vient d'une seule chose, qui est de ne savoir pas demeurer en repos, dans une chambre.", "texto": "[…] descobri que toda a infelicidade dos homens vem de uma só coisa: não saber ficar em repouso num quarto.", "nota": "", "titulo": "Um quarto", "autor": "Pascal", "tradicao": "Séc. XVII", "ramos": ["Atenção"], "conferido": false, "indireta": false}, {"id": "L21", "ref": "Espinosa, Ética IV, proposição 67", "original": "Homo liber de nulla re minus quam de morte cogitat et ejus sapientia non mortis sed vitae meditatio est.", "texto": "O homem livre em nada pensa menos que na morte, e a sua sabedoria é meditação não da morte, mas da vida.", "nota": "um contraponto deliberado ao ramo Finitude. O app pode mostrá-lo ao fim do degrau, como lembrete de que lembrar a morte serve à vida.", "titulo": "Meditação da vida", "autor": "Espinosa", "tradicao": "Séc. XVII", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "L22", "ref": "Angelus Silesius, O peregrino querubínico I, 289 (1657)", "original": "Die Ros' ist ohn warum; sie blühet, weil sie blühet,\nSie acht nicht ihrer selbst, fragt nicht, ob man sie siehet.", "texto": "A rosa é sem porquê; floresce porque floresce,\nnão cuida de si mesma, não pergunta se a veem.", "nota": "", "titulo": "A rosa é sem porquê", "autor": "Angelus Silesius", "tradicao": "Mística alemã", "ramos": ["Beleza"], "conferido": false, "indireta": false}, {"id": "L23", "ref": "Lao-Tsé, Tao Te Ching 11 (texto recebido, de Wang Bi)", "original": "三十輻共一轂，當其無，有車之用。埏埴以為器，當其無，有器之用。鑿戶牖以為室，當其無，有室之用。故有之以為利，無之以為用。", "texto": "Trinta raios se juntam num só cubo: é do vazio no meio que depende o uso da roda. Molda-se o barro para fazer um vaso: é do vazio dentro dele que depende o uso do vaso. Abrem-se portas e janelas para fazer um quarto: é do vazio que depende o uso do quarto. Assim, o que existe dá o proveito; o que não existe dá o uso.", "nota": "", "titulo": "O vazio da roda", "autor": "Lao-Tsé", "tradicao": "Taoísmo", "ramos": ["Atenção"], "conferido": false, "indireta": false}, {"id": "L24", "ref": "Zhuangzi, cap. 2 (\"Sobre igualar as coisas\")", "original": "昔者莊周夢爲胡蝶，栩栩然胡蝶也，自喻適志與，不知周也。俄然覺，則蘧蘧然周也。不知周之夢爲胡蝶與？胡蝶之夢爲周與？周與胡蝶，則必有分矣，此之謂物化。", "texto": "Certa vez, Zhuang Zhou sonhou que era uma borboleta: uma borboleta esvoaçando, contente, fazendo o que queria — não sabia que era Zhou. De repente acordou, e lá estava ele, espantado, Zhou. Não sabia se era Zhou que tinha sonhado ser uma borboleta, ou uma borboleta que sonhava ser Zhou. Entre Zhou e a borboleta, porém, há de haver uma diferença. A isso se chama a transformação das coisas.", "nota": "", "titulo": "O sonho da borboleta", "autor": "Zhuangzi", "tradicao": "Taoísmo", "ramos": ["Finitude", "Beleza"], "conferido": true, "indireta": false}, {"id": "L25", "ref": "Dhammapada 5", "original": "Na hi verena verāni sammantīdha kudācanaṃ,\naverena ca sammanti, esa dhammo sanantano.", "texto": "Neste mundo, o ódio nunca se apaga pelo ódio;\napaga-se pelo não-ódio. Esta é uma lei eterna.", "nota": "", "titulo": "O ódio não se apaga com ódio", "autor": "Dhammapada", "tradicao": "Budismo", "ramos": ["Coração"], "conferido": false, "indireta": false}, {"id": "L26", "ref": "Rumi, Masnavi I, 1–2", "original": "بشنو این نی چون شکایت می‌کند — از جدایی‌ها حکایت می‌کند\nکز نیستان تا مرا ببریده‌اند — در نفیرم مرد و زن نالیده‌اند", "texto": "Escuta a flauta de junco, como ela conta uma história, queixando-se das separações:\n\"Desde que me cortaram do canavial, o meu lamento faz gemer homens e mulheres.\"", "nota": "o sufismo é uma tradição viva e iniciática; suas práticas não viram fichas (princípio 3). O poema entra só como leitura.", "titulo": "A flauta de junco", "autor": "Rumi", "tradicao": "Sufismo", "ramos": ["Coração", "Beleza"], "conferido": false, "indireta": true}, {"id": "L27", "ref": "Ovídio, Metamorfoses III, 346–348, 424–436 e 463–466; Plotino, Enéadas I, 6, 8", "original": "de quo consultus, an esset / tempora maturae visurus longa senectae, / fatidicus vates \"si se non noverit\" inquit.\ncunctaque miratur, quibus est mirabilis ipse: / se cupit inprudens et, qui probat, ipse probatur, / dumque petit, petitur, pariterque accendit et ardet. / inrita fallaci quotiens dedit oscula fonti, / in mediis quotiens visum captantia collum / bracchia mersit aquis nec se deprendit in illis! / quid videat, nescit; sed quod videt, uritur illo, / atque oculos idem, qui decipit, incitat error. / credule, quid frustra simulacra fugacia captas? / quod petis, est nusquam; quod amas, avertere, perdes! / ista repercussae, quam cernis, imaginis umbra est: / nil habet ista sui; tecum venitque manetque; / tecum discedet, si tu discedere possis!\niste ego sum: sensi, nec me mea fallit imago; / uror amore mei: flammas moveoque feroque. / quid faciam? roger anne rogem? quid deinde rogabo? / quod cupio mecum est: inopem me copia fecit.\nἰδόντα γὰρ δεῖ τὰ ἐν σώμασι καλὰ μήτοι προστρέχειν, ἀλλὰ γνόντα, ὥς εἰσιν εἰκόνες καὶ ἴχνη καὶ σκιαί, φεύγειν πρὸς ἐκεῖνο, οὗ ταῦτα εἰκόνες. εἰ γάρ τις ἐπιδράμοι λαβεῖν βουλόμενος ὡς ἀληθινοῦ, οἷα εἰδώλου καλοῦ ἐφ’ ὕδατος ὀχουμένου, οὗ λαβεῖν βουληθείς, ὥς πού τις μῦθος, δοκεῖ μοι, αἰνίττεται, δὺς εἰς τὸ κάτω τοῦ ῥεύματος ἀφανὴς ἐγένετο, τὸν αὐτὸν δὴ τρόπον ὁ ἐχόμενος τῶν καλῶν σωμάτων καὶ μὴ ἀφιεὶς οὐ τῷ σώματι, τῇ δὲ ψυχῇ καταδύσεται […]", "texto": "Consultado se o menino veria os longos tempos de uma velhice madura, o adivinho respondeu: \"Se não se conhecer.\"\n\nAdmira tudo aquilo que o torna admirável. Sem saber, deseja a si mesmo: quem aprova é o aprovado; enquanto busca, é buscado; ao mesmo tempo acende o fogo e arde. Quantas vezes deu beijos inúteis à fonte enganosa! Quantas vezes mergulhou os braços na água para agarrar o pescoço que via, e não se alcançou ali! Não sabe o que vê; mas o que vê o queima, e o mesmo erro que engana os olhos os excita. Crédulo, por que tentas em vão agarrar imagens fugidias? O que buscas não está em parte alguma; o que amas, se te voltas, perdes. Isso que vês é a sombra de uma imagem refletida: não tem nada de seu; veio contigo, fica contigo, e contigo irá embora — se tu conseguires ir embora.\n\nEsse sou eu! Percebi, minha imagem já não me engana: ardo de amor por mim mesmo, acendo as chamas e as sofro. Que farei? Ser pedido, ou pedir? E pedir o quê? O que desejo está comigo: a abundância me fez pobre.\n\nPlotino lê o mito:\n\nQuem vê as belezas dos corpos não deve correr atrás delas, mas, sabendo que são imagens, vestígios e sombras, fugir para aquilo de que elas são imagens. Pois, se alguém corresse para agarrá-las como se fossem verdadeiras — como aquele que quis agarrar uma bela imagem que flutuava sobre a água e, como insinua, creio, um certo mito, afundou no fundo da correnteza e desapareceu —, do mesmo modo quem se agarra aos corpos belos e não os larga afundará, não com o corpo, mas com a alma […]", "nota": "o mito avisa contra amar uma imagem — inclusive a própria. É o primeiro texto da variante Leitura-espelho: o que eu acho que esta história quer dizer? E por que acho isso? Também ilumina a epígrafe da Porta: Plotino só diz \"volta-te para ti mesmo\" depois de lembrar Narciso — voltar-se não é se admirar.", "titulo": "Eco e Narciso", "autor": "Ovídio, com Plotino", "tradicao": "Roma / Neoplatonismo", "ramos": ["Leitura", "Porta"], "conferido": true, "indireta": false, "espelho": true}, {"id": "P01", "ref": "Luís de Camões (soneto; ed. de 1843, via Wikisource)", "original": "", "texto": "Mudam-se os tempos, mudam-se as vontades,\nMuda-se o ser, muda-se a confiança;\nTodo o mundo é composto de mudança,\nTomando sempre novas qualidades.\n\nContinuamente vemos novidades,\nDiferentes em tudo da esperança;\nDo mal ficam as mágoas na lembrança,\nE do bem (se algum houve), as saudades.\n\nO tempo cobre o chão de verde manto,\nQue já coberto foi de neve fria,\nE em mim converte em choro o doce canto.\n\nE, afora este mudar-se cada dia,\nOutra mudança faz de mor espanto:\nQue não se muda já como soía.", "nota": "", "titulo": "Mudam-se os tempos", "autor": "Camões", "tradicao": "Poesia portuguesa", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "P02", "ref": "Alberto Caeiro (Fernando Pessoa), O Guardador de Rebanhos, II", "original": "", "texto": "O meu olhar é nítido como um girassol.\nTenho o costume de andar pelas estradas\nOlhando para a direita e para a esquerda,\nE de vez em quando olhando para trás...\nE o que vejo a cada momento\nÉ aquilo que nunca antes eu tinha visto,\nE eu sei dar por isso muito bem...\nSei ter o pasmo essencial\nQue tem uma criança se, ao nascer,\nReparasse que nascera deveras...\nSinto-me nascido a cada momento\nPara a eterna novidade do Mundo...", "nota": "", "titulo": "O meu olhar é nítido", "autor": "Alberto Caeiro (Pessoa)", "tradicao": "Poesia portuguesa", "ramos": ["Beleza", "Atenção"], "conferido": false, "indireta": false}, {"id": "P03", "ref": "Ricardo Reis (Fernando Pessoa), Odes", "original": "", "texto": "Vem sentar-te comigo, Lídia, à beira do rio.\nSossegadamente fitemos o seu curso e aprendamos\nQue a vida passa, e não estamos de mãos enlaçadas.\n(Enlacemos as mãos.)\n\nDepois pensemos, crianças adultas, que a vida\nPassa e não fica, nada deixa e nunca regressa,\nVai para um mar muito longe, para ao pé do Fado,\nMais longe que os deuses.\n\nDesenlacemos as mãos, porque não vale a pena cansarmo-nos.\nQuer gozemos, quer não gozemos, passamos como o rio.\nMais vale saber passar silenciosamente\nE sem desassossegos grandes.\n\nSem amores, nem ódios, nem paixões que levantam a voz,\nNem invejas que dão movimento demais aos olhos,\nNem cuidados, porque se os tivesse o rio sempre correria,\nE sempre iria ter ao mar.\n\nAmemo-nos tranquilamente, pensando que podíamos,\nSe quiséssemos, trocar beijos e abraços e carícias,\nMas que mais vale estarmos sentados ao pé um do outro\nOuvindo correr o rio e vendo-o.\n\nColhamos flores, pega tu nelas e deixa-as\nNo colo, e que o seu perfume suavize o momento —\nEste momento em que sossegadamente não cremos em nada,\nPagãos inocentes da decadência.\n\nAo menos, se for sombra antes, lembrar-te-ás de mim depois\nSem que a minha lembrança te arda ou te fira ou te mova,\nPorque nunca enlaçamos as mãos, nem nos beijamos\nNem fomos mais do que crianças.\n\nE se antes do que eu levares o óbolo ao barqueiro sombrio,\nEu nada terei que sofrer ao lembrar-me de ti.\nSer-me-ás suave à memória lembrando-te assim — à beira-rio,\nPagã triste e com flores no regaço.", "nota": "", "titulo": "Vem sentar-te comigo, Lídia", "autor": "Ricardo Reis (Pessoa)", "tradicao": "Poesia portuguesa", "ramos": ["Finitude"], "conferido": true, "indireta": false}, {"id": "P04", "ref": "Ricardo Reis (Fernando Pessoa), Odes (1933)", "original": "", "texto": "Para ser grande, sê inteiro: nada\nTeu exagera ou exclui.\nSê todo em cada coisa. Põe quanto és\nNo mínimo que fazes.\nAssim em cada lago a lua toda\nBrilha, porque alta vive.", "nota": "", "titulo": "Para ser grande, sê inteiro", "autor": "Ricardo Reis (Pessoa)", "tradicao": "Poesia portuguesa", "ramos": ["Atenção"], "conferido": true, "indireta": false}, {"id": "P05", "ref": "Cruz e Sousa, Últimos sonetos (1905)", "original": "", "texto": "O ser que é ser e que jamais vacila\nNas guerras imortais entra sem susto,\nLeva consigo esse brasão augusto\nDo grande amor, da nobre fé tranquila.\n\nOs abismos carnais da triste argila\nEle os vence sem ânsias e sem custo...\nFica sereno, num sorriso justo,\nEnquanto tudo em derredor oscila.\n\nOndas interiores de grandeza\nDão-lhe essa glória em frente à Natureza,\nEsse esplendor, todo esse largo eflúvio.\n\nO ser que é ser transforma tudo em flores...\nE para ironizar as próprias dores\nCanta por entre as águas do Dilúvio!", "nota": "", "titulo": "Sorriso interior", "autor": "Cruz e Sousa", "tradicao": "Poesia brasileira", "ramos": ["Liberdade"], "conferido": true, "indireta": false}, {"id": "P06", "ref": "Machado de Assis, Ocidentais (Poesias completas, 1901)", "original": "", "texto": "Bailando no ar, gemia inquieto vaga-lume:\n— \"Quem me dera que fosse aquela loura estrela,\nQue arde no eterno azul, como uma eterna vela!\"\nMas a estrela, fitando a lua, com ciúme:\n\n— \"Pudesse eu copiar o transparente lume,\nQue, da grega coluna à gótica janela,\nContemplou, suspirosa, a fronte amada e bela!\"\nMas a lua, fitando o sol, com azedume:\n\n— \"Mísera! tivesse eu aquela enorme, aquela\nClaridade imortal, que toda a luz resume!\"\nMas o sol, inclinando a rútila capela:\n\n— \"Pesa-me esta brilhante auréola de nume...\nEnfara-me esta azul e desmedida umbela...\nPor que não nasci eu um simples vaga-lume?\"", "nota": "um comentário perfeito, e bem-humorado, do Manual 1 de Epicteto e do desejo do que não depende de nós.", "titulo": "Círculo vicioso", "autor": "Machado de Assis", "tradicao": "Poesia brasileira", "ramos": ["Liberdade"], "conferido": true, "indireta": false}, {"id": "P07", "ref": "Antero de Quental, Sonetos", "original": "", "texto": "Sonho de olhos abertos, caminhando\nNão entre as formas já e as aparências,\nMas vendo a face imóvel das essências,\nEntre ideias e espíritos pairando...\n\nQue é o mundo ante mim? fumo ondeando,\nVisões sem ser, fragmentos de existências...\nUma névoa de enganos e impotências\nSobre vácuo insondável rastejando...\n\nE dentre a névoa e a sombra universais\nSó me chega um murmúrio, feito de ais...\nÉ a queixa, o profundíssimo gemido\n\nDas coisas, que procuram cegamente\nNa sua noite e dolorosamente\nOutra luz, outro fim só pressentido...", "nota": "um soneto quase neoplatônico — \"a face imóvel das essências\", e as coisas que procuram, cegas, \"outra luz\". Bom para o fim do degrau de Iluminação do ramo Beleza.", "titulo": "Contemplação", "autor": "Antero de Quental", "tradicao": "Poesia portuguesa", "ramos": ["Beleza"], "conferido": true, "indireta": false}];
+const FRASES = [["Volta-te para ti mesmo e olha.", "Plotino", "L04"], ["Nunca um olho veria o sol sem ter se tornado semelhante ao sol.", "Plotino", "L04"], ["Cava por dentro. Dentro está a fonte do bem.", "Marco Aurélio", "L09"], ["O tempo é um rio do que acontece.", "Marco Aurélio", "L07"], ["Nascemos para cooperar, como os pés, como as mãos, como as pálpebras.", "Marco Aurélio", "L05"], ["Levanto-me para a obra de um ser humano.", "Marco Aurélio", "L08"], ["O que perturba as pessoas não são as coisas, mas as opiniões sobre as coisas.", "Epicteto", "L10"], ["Queira que as coisas aconteçam como acontecem, e tua vida correrá bem.", "Epicteto", "L11"], ["Tudo é alheio; só o tempo é nosso.", "Sêneca", "L12"], ["Enquanto se adia, a vida passa.", "Sêneca", "L12"], ["Quem está em toda parte não está em parte alguma.", "Sêneca", "L13"], ["Escolhe uma coisa que digiras hoje.", "Sêneca", "L13"], ["Quando nós somos, a morte não está; quando a morte está, nós já não somos.", "Epicuro", "L15"], ["Busquei a mim mesmo.", "Heráclito", "L16"], ["Os limites da alma, tu não os encontrarias, ainda que percorresses todos os caminhos.", "Heráclito", "L16"], ["Se ninguém me pergunta, eu sei; se quero explicar, não sei.", "Agostinho", "L18"], ["Quando danço, danço; quando durmo, durmo.", "Montaigne", "L19"], ["Toda a infelicidade dos homens vem de não saber ficar em repouso num quarto.", "Pascal", "L20"], ["A sabedoria do homem livre é meditação não da morte, mas da vida.", "Espinosa", "L21"], ["A rosa é sem porquê; floresce porque floresce.", "Angelus Silesius", "L22"], ["O que não existe dá o uso.", "Lao-Tsé", "L23"], ["O ódio nunca se apaga pelo ódio.", "Dhammapada", "L25"], ["Sê todo em cada coisa.", "Ricardo Reis", "P04"], ["Sinto-me nascido a cada momento para a eterna novidade do Mundo.", "Alberto Caeiro", "P02"], ["Todo o mundo é composto de mudança.", "Camões", "P01"], ["Faz como o escultor: tira o que sobra.", "Plotino", "L04"], ["Desta vez, eu te perdoo.", "Sêneca", "*Sobre a ira* III, 36"], ["Os versos são para usar, não para recitar.", "Epicteto", "*Diatribes* III, 10"], ["O que buscas não está em parte alguma.", "Ovídio", "L27"], ["A abundância me fez pobre.", "Ovídio", "L27"], ["Tornamo-nos justos praticando atos justos.", "Aristóteles", "*Ética a Nicômaco* II, 1"], ["Não digas como se deve comer; come como se deve.", "Epicteto", "*Manual* 46"], ["Por que, ó mortais, procurais fora a felicidade que está dentro de vós?", "Boécio", "L17"]];
+const CICLO = ["L01", "P04", "L09", "L10", "L23", "P06", "L04", "L19", "L12", "P01", "L24", "L13", "P02", "L06", "L15", "L22", "L08", "L25", "P05", "L16", "L05", "P07", "L18", "L26", "L14", "P03", "L02", "L27", "L03", "L21"];
+/*DADOS-FIM*/
+
+/* ================= RAMOS ================= */
+const RAMOS = {
+  atencao:{nome:"Atenção",cor:"--atencao",mov:"permanecer",texto:"Aquietar a mente e reconhecer o que passa por ela.",prat:["atencao-contar","atencao-nomear"]},
+  liberdade:{nome:"Liberdade",cor:"--liberdade",mov:"permanecer",texto:"Separar o que é seu do que não é, e tirar o que sobra.",prat:["liberdade-depende-de-mim","liberdade-esculpir","liberdade-sem-sou"]},
+  coracao:{nome:"Coração",cor:"--coracao",mov:"sair",texto:"O bem que transborda para os outros. O outro não é personagem da sua história: ele tem uma vida da qual você não faz parte, decide por si e sabe da própria dor mais do que você. Diante do sofrimento alheio, simpatia antes de empatia: a dor é dele, e é maior do que você. Muitas vezes, o melhor é dizer pouco e ficar disponível.",prat:["coracao-gratidao","coracao-tres-perguntas","coracao-justica"]},
+  finitude:{nome:"Finitude",cor:"--finitude",mov:"retornar",texto:"Ver a própria vida na escala do todo e do tempo — para aliviar, não para assustar.",aviso:"Estas práticas lidam com a passagem do tempo e com a morte. Você pode pular qualquer uma, a qualquer momento. Em luto recente, prefira não fazê-las agora. O luto não tem atalho, e este app não tenta tirar a sua tristeza nem substitui acompanhamento terapêutico.",prat:["finitude-visao-do-alto","finitude-tudo-passa"]},
+  beleza:{nome:"Beleza",cor:"--beleza",mov:"retornar",texto:"Começar pela beleza das coisas sensíveis, mesmo as gastas e imperfeitas.",prat:["beleza-olhar-demorado","beleza-tres-luzes"]},
+  leitura:{nome:"Leitura",cor:"--leitura",mov:"retornar",texto:"Ler devagar, como quem come, e deixar uma palavra trabalhar.",prat:["leitura-lenta","leitura-uma-palavra"]}
+};
+const ORDEM_RAMOS = ["atencao","liberdade","coracao","finitude","beleza","leitura"];
+const NATUREZAS = {
+  musico:{nome:"O músico",desc:"tocado pela beleza dos sons e das formas",ramos:["beleza","atencao"]},
+  amante:{nome:"O amante",desc:"tocado pela beleza das pessoas e dos gestos",ramos:["coracao","beleza"]},
+  filosofo:{nome:"O filósofo",desc:"já a caminho, pelo pensamento",ramos:["leitura","liberdade"]}
+};
+
+/* ================= PRÁTICAS ================= */
+const CONTAR = {
+  frase:"Contar as respirações de um a dez, e recomeçar.",
+  origem:"A contagem da respiração é ensinada nos grandes manuais budistas, como o Caminho da purificação (Visuddhimagga) de Buddhaghosa, no século V. É uma técnica dos comentários, posterior aos discursos antigos do Buda.",
+  fonte:[["atestado","Visuddhimagga VIII, 190–191"]],
+  trecho:["Não pare antes de cinco nem passe de dez. Abaixo de cinco, a mente se agita como gado num curral apertado; acima de dez, ela passa a cuidar do número e esquece a respiração. No começo, conte devagar, como quem mede grãos.","Visuddhimagga VIII, 190–191 (paráfrase nossa)"],
+  passos:["Sente-se com as costas retas, sem rigidez. Feche os olhos ou deixe-os pousados no chão.","Respire normalmente. A cada expiração, conte em silêncio: um… dois… até dez.","No dez, volte ao um.","Se perder a conta, ou passar do dez sem perceber, volte ao um. Sem bronca: perceber que se perdeu já é a prática."],
+  instr:"Conte cada expiração, de um a dez. No dez, volte ao um. Perdeu a conta? Volte ao um.", toque:"toque a cada dez",
+  cuidado:"Perder a conta muitas vezes é normal, sobretudo nos primeiros dias.", fim:"Perceber que se perdeu já é a prática."
+};
 const PRATICAS = {
   "porta-tres-respiracoes": {
-    nome:"Três respirações", lugar:"Porta", movimento:"permanecer", momento:"ao acordar; antes de comer; ao chegar em casa", minutos:1, mecanica:"respiracao",
+    nome:"Três respirações", lugar:"Porta", movimento:"permanecer", momento:"ao acordar; antes de comer; ao chegar em casa", mom:[], minutos:1, mecanica:"respiracao",
     frase:"Um sino, e você para; três respirações, e você volta.",
     origem:"Na comunidade de Plum Village, fundada pelo monge vietnamita Thich Nhat Hanh, quem ouve um sino — do mosteiro, do relógio, do telefone — para o que está fazendo e respira com atenção.",
     fonte:[["atestado","o gesto de parar ao sino e respirar (Plum Village)"],["adaptação","fixamos três respirações e ligamos a prática a momentos do dia"]],
     passos:["Ao ouvir o sino, pare. Se estiver falando, termine a frase; se estiver andando, fique parado.","Inspire e expire devagar, três vezes, sentindo o ar entrar e sair.","Volte ao que estava fazendo."],
-    cuidado:"Se prestar atenção na respiração deixar você ansioso, respire normalmente e só repare nos sons ao redor."
+    cuidado:"Se prestar atenção na respiração deixar você ansioso, respire normalmente e só repare nos sons ao redor.", fim:"Volta-te para ti mesmo e olha."
   },
-  "porta-contar": {
-    nome:"Contar respirações", lugar:"Porta", movimento:"permanecer", momento:"manhã", minutos:5, mecanica:"contar",
-    frase:"Contar as respirações de um a dez, e recomeçar.",
-    origem:"A contagem da respiração é ensinada nos grandes manuais budistas, como o Caminho da purificação (Visuddhimagga) de Buddhaghosa, no século V. É uma técnica dos comentários, posterior aos discursos antigos do Buda.",
-    fonte:[["atestado","Visuddhimagga VIII, 190–191"]],
-    trecho:["Não pare antes de cinco nem passe de dez. Abaixo de cinco, a mente se agita como gado num curral apertado; acima de dez, ela passa a cuidar do número e esquece a respiração. No começo, conte devagar, como quem mede grãos.","Visuddhimagga VIII, 190–191 (paráfrase nossa)"],
-    passos:["Sente-se com as costas retas, sem rigidez. Feche os olhos ou deixe-os pousados no chão.","Respire normalmente. A cada expiração, conte em silêncio: um… dois… até dez.","No dez, volte ao um.","Se perder a conta, ou passar do dez sem perceber, volte ao um. Sem bronca: perceber que se perdeu já é a prática."],
-    cuidado:"Perder a conta muitas vezes é normal, sobretudo nos primeiros dias."
-  },
+  "porta-contar": {...CONTAR, nome:"Contar respirações", lugar:"Porta", movimento:"permanecer", momento:"manhã", mom:["alvorada","dia"], minutos:5, mecanica:"contar"},
   "porta-descricao-fisica": {
-    nome:"Descrição física", lugar:"Porta", movimento:"retornar", momento:"tarde", minutos:5, mecanica:"caderno",
+    nome:"Descrição física", lugar:"Porta", movimento:"retornar", momento:"tarde", mom:["dia","poente"], minutos:5, mecanica:"caderno",
     frase:"Descrever uma coisa como ela é, sem o valor que damos a ela.",
     origem:"Marco Aurélio, imperador romano e filósofo estoico, escrevia para si mesmo descrições “despidas” das coisas. Pierre Hadot mostrou que esse era um dos exercícios centrais das Meditações.",
     fonte:[["atestado","Marco Aurélio, Meditações III, 11 e VI, 13"],["adaptação","começamos por objetos neutros"]],
     trecho:["Fazer sempre uma definição ou descrição daquilo que se apresenta, para vê-lo tal como é em sua essência — nu, inteiro e parte por parte — e dizer a si mesmo o seu nome próprio e os nomes das coisas de que foi composto e nas quais se desfará.","Marco Aurélio, Meditações III, 11"],
+    trecho2:["O Falerno é um suquinho de uva, e a toga de púrpura, pelos de ovelha molhados no sangue de um molusco; e, quanto ao sexo, é a fricção de uma tripinha e, com um certo espasmo, a expulsão de um pouco de muco.","Marco Aurélio, Meditações VI, 13"],
     passos:["Escolha um objeto ao alcance da mão: uma xícara, uma pedra, uma folha, uma caneta.","Escreva de 3 a 5 linhas: de que é feito, como chegou a existir, em que vai se desfazer.","Evite palavras de valor (“bonito”, “caro”, “feio”, “importante”).","No fim, uma linha: o que mudou no seu olhar?"],
-    cuidado:"Use coisas e situações, não pessoas nem o próprio corpo. Descrever pessoas desse modo pode virar desprezo, o contrário do que se busca."
+    instr:"Descreva a coisa como ela é, sem palavras de valor.",
+    sorteio:["objeto",["uma xícara","uma pedra","uma folha","uma caneta","uma chave","um copo d’água","uma colher","uma moeda","um pedaço de pão","uma laranja","um lápis","uma vela"]],
+    campos:[["objeto","Objeto","input"],["descricao","De que é feito, como chegou a existir, em que vai se desfazer","textarea"],["olhar","O que mudou no seu olhar?","input"]],
+    cuidado:"Use coisas e situações, não pessoas nem o próprio corpo. Descrever pessoas desse modo pode virar desprezo, o contrário do que se busca.", fim:"Ver a coisa como ela é: o começo da liberdade."
   },
   "porta-caminhada-lenta": {
-    nome:"Caminhada lenta", lugar:"Porta", movimento:"permanecer", momento:"qualquer", minutos:5, mecanica:"cronometro",
+    nome:"Caminhada lenta", lugar:"Porta", movimento:"permanecer", momento:"qualquer", mom:["dia","poente"], minutos:5, mecanica:"cronometro",
     frase:"Andar muito devagar, num trajeto curto, prestando atenção nos pés.",
     origem:"A meditação andando já aparece nos discursos do Buda, que lhe atribui cinco benefícios — o último é que a concentração alcançada andando dura. No zen sōtō, a caminhada lenta entre as sessões sentadas (kinhin) segue o ritmo da respiração.",
     fonte:[["atestado","Aṅguttara Nikāya 5.29; tradição zen sōtō"],["adaptação","trajeto doméstico de ida e volta"]],
     passos:["Escolha um trajeto de 5 a 10 passos — um corredor, um canto da sala.","Fique de pé por uma respiração. Sinta o peso nos pés.","Ande muito devagar, cerca de um passo por respiração. Repare no calcanhar que sai, no pé que se move, no pé que pousa.","No fim do trajeto, pare por uma respiração, vire-se devagar e volte."],
-    instrucao:"Ande muito devagar, um passo por respiração. O celular pode ficar no bolso: um sino avisa o fim.",
-    cuidado:"Para quem não anda ou não pode ficar de pé: a mesma prática sentada, movendo as mãos muito devagar sobre as coxas, ou num deslocamento lento de cadeira de rodas."
+    instr:"Ande muito devagar, um passo por respiração. O celular pode ficar no bolso: um sino avisa o fim.",
+    cuidado:"Para quem não anda ou não pode ficar de pé: a mesma prática sentada, movendo as mãos muito devagar sobre as coxas, ou num deslocamento lento de cadeira de rodas.", fim:"Quando danço, danço; quando durmo, durmo."
   },
   "porta-exame-noite": {
-    nome:"Exame da noite", lugar:"Porta", movimento:"retornar", momento:"noite, antes de dormir", minutos:5, mecanica:"exame",
+    nome:"Exame da noite", lugar:"Porta", movimento:"retornar", momento:"noite, antes de dormir", mom:["noite"], minutos:5, mecanica:"exame",
     frase:"Repassar o dia antes de dormir, com três perguntas e uma frase de perdão.",
     origem:"Um costume antigo e muito difundido. Os Versos de ouro, atribuídos aos pitagóricos, já eram citados por Epicteto por volta do ano 100; Sêneca conta que aprendeu o exame com o filósofo Sêxtio; o neoplatônico Hiérocles comentou os versos no século V.",
     fonte:[["atestado","Sêneca, Sobre a ira III, 36; Versos de ouro 40–44; Epicteto, Diatribes III, 10 e IV, 6"],["adaptação","o tom de Sêneca, que termina com perdão"]],
@@ -216,60 +263,171 @@ const PRATICAS = {
       porta:[["desviei","Em que me desviei?"],["bom","O que fiz de bom?"],["deixei","O que deixei de fazer?"]],
       relacoes:[["desviei","Em que me desviei do bom curso da vida?"],["inamistoso","O que fiz de inamistoso, de insociável, de insensato?"],["devia","O que eu devia ter feito por alguém e não fiz?"]]
     },
-    cuidado:"O exame não é tribunal. Num dia muito difícil, fique só com a pergunta do que foi bom e com a frase do perdão — ou pule."
+    cuidado:"O exame não é tribunal. Num dia muito difícil, fique só com a pergunta do que foi bom e com a frase do perdão — ou pule.", fim:"Desta vez, eu te perdoo."
   },
   "porta-uma-linha": {
-    nome:"Uma linha", lugar:"Porta", movimento:"retornar", momento:"noite", minutos:1, mecanica:"linha",
+    nome:"Uma linha", lugar:"Porta", movimento:"retornar", momento:"noite", mom:[], minutos:1, mecanica:"caderno",
     frase:"Escrever uma linha por dia, sobre qualquer coisa.",
     origem:"Plínio, o Velho, conta que o pintor grego Apeles nunca deixava passar um dia sem traçar ao menos uma linha. Daí o provérbio, que só ganhou a forma latina conhecida (nulla dies sine linea) no século XVI.",
     fonte:[["atestado","Plínio, História natural XXXV, 84"],["adaptação","a linha de Apeles era um traço de desenho; a nossa é escrita"]],
     trecho:["Apeles tinha o costume constante de nunca passar um dia tão ocupado que não exercitasse a sua arte traçando uma linha; daí isso virou provérbio.","Plínio, História natural XXXV, 84"],
-    passos:["Escreva uma linha sobre o seu dia. Pode ser um fato, uma imagem, uma frase ouvida.","Não precisa ser bonita nem profunda. Precisa só existir."]
+    passos:["Escreva uma linha sobre o seu dia. Pode ser um fato, uma imagem, uma frase ouvida.","Não precisa ser bonita nem profunda. Precisa só existir."],
+    campos:[["linha","Uma linha sobre o seu dia","input"]], semAto:true, fim:"Nenhum dia sem uma linha."
+  },
+
+  /* ---------- Purificação ---------- */
+  "atencao-contar": {...CONTAR, nome:"Contar respirações (10 min)", lugar:"Atenção · Purificação", ramo:"atencao", movimento:"permanecer", momento:"manhã", mom:["alvorada","dia"], minutos:10, mecanica:"contar"},
+  "atencao-nomear": {
+    nome:"Nomear o que surge", lugar:"Atenção · Purificação", ramo:"atencao", movimento:"permanecer", momento:"manhã", mom:["alvorada","dia","noite"], minutos:10, mecanica:"contar",
+    frase:"Quando algo aparece na mente, dar-lhe um nome simples e voltar.",
+    origem:"A “anotação mental” foi sistematizada no século XX pelo mestre birmanês Mahasi Sayadaw: nomear em silêncio o que surge — “vendo”, “ouvindo”, “pensando”. A ideia tem um parente antigo em Epicteto, que mandava responder a cada impressão: “és uma impressão”.",
+    fonte:[["atestado","Mahasi Sayadaw, 1951; Epicteto, Manual 1, 5"],["adaptação","rótulos em português, poucos e simples"]],
+    trecho:["A toda impressão áspera, exercita-te em dizer logo: “És uma impressão, e não de todo aquilo que aparentas.”","Epicteto, Manual 1, 5"],
+    passos:["Sente-se e acompanhe a respiração por alguns ciclos.","Quando algo puxar a sua atenção, nomeie em silêncio, uma vez, com uma palavra: pensando, lembrando, planejando, imaginando, ouvindo, sentindo.","Volte à respiração.","Não procure o rótulo perfeito. Qualquer palavra serve; até “isto”."],
+    instr:"Quando algo puxar sua atenção, nomeie em silêncio — pensando, lembrando, planejando, imaginando, ouvindo, sentindo — e volte à respiração.", toque:"toque a cada nome",
+    cuidado:"Nomear sem julgar. Se surgir uma emoção forte, você pode abrir os olhos, nomear “sentindo” e encerrar a sessão.", fim:"És uma impressão, e não de todo aquilo que aparentas."
+  },
+  "liberdade-depende-de-mim": {
+    nome:"O que depende de mim", lugar:"Liberdade · Purificação", ramo:"liberdade", movimento:"permanecer", momento:"manhã", mom:["alvorada"], minutos:5, mecanica:"caderno",
+    frase:"Separar uma preocupação em duas colunas — o que depende de mim e o que não depende.",
+    origem:"É a frase de abertura do Manual de Epicteto, filósofo estoico que tinha sido escravizado. Toda a sua filosofia parte dessa distinção.",
+    fonte:[["atestado","Epicteto, Manual 1, 1–3"],["adaptação","a forma de exercício escrito em duas colunas"]],
+    trecho:["Das coisas que existem, umas dependem de nós, outras não. Dependem de nós o juízo, o impulso, o desejo, a aversão — numa palavra, tudo o que é obra nossa. Não dependem de nós o corpo, os bens, a reputação, os cargos — numa palavra, tudo o que não é obra nossa.","Epicteto, Manual 1, 1"],
+    passos:["Escreva uma preocupação de hoje.","Divida-a em duas colunas: depende de mim / não depende de mim.","Na primeira coluna, escolha uma ação concreta para hoje.","Para a segunda, diga: “Isto não é obra minha.”"],
+    instr:"Uma preocupação, duas colunas, uma ação para hoje.",
+    campos:[["preocupacao","Uma preocupação de hoje","input"],["depende","O que depende de mim","textarea"],["naodepende","O que não depende de mim — isto não é obra minha","textarea"],["acao","Uma ação concreta, hoje","input"]],
+    cuidado:"A distinção não serve para culpar quem sofre por circunstâncias reais — doença, violência, pobreza — nem para aceitar passivamente uma injustiça. O que depende de nós inclui a maneira de responder a ela.", fim:"Queira que as coisas aconteçam como acontecem, e tua vida correrá bem."
+  },
+  "liberdade-esculpir": {
+    nome:"Esculpir a estátua", lugar:"Liberdade · Purificação", ramo:"liberdade", movimento:"permanecer", momento:"início da semana, com retomada à noite", mom:["noite"], minutos:5, mecanica:"esculpir",
+    frase:"Escolher uma coisa a tirar de si nesta semana, e acompanhá-la.",
+    origem:"A imagem é de Plotino, o fundador do neoplatonismo: o trabalho sobre si é como o do escultor, que tira em vez de acrescentar. Para os neoplatônicos, purificar é exatamente isto — retirar o que sobra.",
+    fonte:[["atestado","Plotino, Enéadas I, 6, 9"],["adaptação","a forma semanal, uma coisa por vez"]],
+    trecho:["Faz como o escultor de uma estátua que deve ficar bela: ele tira aqui, raspa ali, alisa isto, limpa aquilo, até fazer aparecer na estátua um belo rosto. Assim também tu: tira tudo o que sobra, endireita o que está torto, limpa o que está escuro até que brilhe, e não pares de trabalhar a tua estátua, até que brilhe em ti o esplendor divino da virtude.","Plotino, Enéadas I, 6, 9"],
+    passos:["No início da semana, escolha uma coisa a retirar: um hábito, um excesso, uma palavra que você repete, uma reclamação.","Escreva-a numa frase curta: “Esta semana, tiro ___.”","Toda noite, marque: tirei / em parte / não tirei, e uma linha, se quiser.","No sétimo dia, olhe a semana inteira. Mantenha, troque ou deixe descansar."],
+    cuidado:"Esculpir não é se odiar. O tom é o do artesão paciente, que trabalha devagar e sem raiva da pedra. Uma coisa por vez.", fim:"Faz como o escultor: tira o que sobra."
+  },
+  "liberdade-sem-sou": {
+    nome:"Sem “sou”", lugar:"Liberdade · Purificação", ramo:"liberdade", movimento:"permanecer", momento:"qualquer", mom:["dia","poente"], minutos:5, mecanica:"caderno",
+    frase:"Descrever a si mesmo sem usar a palavra “sou”.",
+    origem:"Epicteto pedia aos alunos que nunca se chamassem de filósofos: em vez de dizer, num banquete, como se deve comer, que comessem como se deve. Aristóteles dizia o mesmo de outro modo: ninguém se torna justo sendo chamado de justo, mas praticando atos justos. O exercício leva essa ideia para a linguagem — troca o que eu “sou” pelo que eu faço.",
+    fonte:[["atestado","o princípio: Epicteto, Manual 46; Aristóteles, Ética a Nicômaco II, 1"],["adaptação","a forma de exercício escrito"]],
+    trecho:["Nunca chames a ti mesmo de filósofo, nem fales muito, entre leigos, sobre os princípios: faze o que deles decorre. Num banquete, por exemplo, não digas como se deve comer; come como se deve.","Epicteto, Manual 46"],
+    trecho2:["Tornamo-nos construtores construindo e citaristas tocando cítara; assim também nos tornamos justos praticando atos justos, temperantes praticando atos temperantes, corajosos praticando atos corajosos.","Aristóteles, Ética a Nicômaco II, 1"],
+    passos:["Escreva cinco frases sobre você — qualidades e defeitos — sem usar “sou” (nem “eu sou uma pessoa que…”).","Use verbos e fatos. Em vez de “sou impaciente”: “interrompi duas pessoas hoje”. Em vez de “sou generoso”: “emprestei o carro ao vizinho”.","Releia. O que sobrou de você quando o “sou” saiu?","Escolha um ato para amanhã."],
+    instr:"Cinco frases sobre você, sem “sou”: verbos e fatos.",
+    campos:[["s1","1.","input"],["s2","2.","input"],["s3","3.","input"],["s4","4.","input"],["s5","5.","input"],["sobrou","O que sobrou de você quando o “sou” saiu?","textarea"]],
+    checaSou:true,
+    cuidado:"Não é para se diminuir. Descreva também o que você faz de bom.", fim:"Tornamo-nos justos praticando atos justos."
+  },
+  "coracao-gratidao": {
+    nome:"Gratidão", lugar:"Coração · Purificação", ramo:"coracao", movimento:"sair", momento:"noite ou manhã", mom:["alvorada","noite"], minutos:5, mecanica:"caderno",
+    frase:"Escrever, como Marco Aurélio, o que você recebeu de uma pessoa.",
+    origem:"O primeiro livro das Meditações é uma lista: Marco Aurélio anota, pessoa por pessoa, o que recebeu e aprendeu de cada uma — do avô, do pai, da mãe, dos mestres, dos amigos.",
+    fonte:[["atestado","Marco Aurélio, Meditações, Livro I"],["adaptação","uma pessoa por dia, até formar o seu próprio Livro I"]],
+    trecho:["De meu avô Vero: o bom caráter e a mansidão. Da fama e da memória de meu pai: o pudor e a firmeza. De minha mãe: a piedade e a generosidade; abster-se não só de fazer o mal, mas até de pensá-lo; e a simplicidade no modo de viver.","Marco Aurélio, Meditações I, 1–3"],
+    passos:["Pense em uma pessoa — viva ou não, próxima ou distante, até alguém que você nunca conheceu.","Escreva: “De ___: ___” — o que você recebeu ou aprendeu dela.","Seja concreto: um gesto, um jeito, uma frase."],
+    instr:"Como no Livro I de Marco Aurélio: “De ___: ___”.",
+    campos:[["pessoa","De quem?","input"],["recebi","O que você recebeu ou aprendeu","textarea"]],
+    cuidado:"Gratidão não é obrigação de estar bem. “Hoje não consigo” é uma resposta válida. Ninguém que tenha feito mal a você precisa entrar no seu Livro I.", fim:"Nascemos para cooperar, como os pés, como as mãos, como as pálpebras."
+  },
+  "coracao-tres-perguntas": {
+    nome:"Três perguntas", lugar:"Coração · Purificação", ramo:"coracao", movimento:"sair", momento:"noite", mom:["noite"], minutos:10, mecanica:"caderno",
+    frase:"Olhar para uma pessoa do seu dia com três perguntas: o que recebi, o que dei, que dificuldades causei.",
+    origem:"O Naikan (“olhar para dentro”) foi criado no Japão por Yoshimoto Ishin (1916–1988), budista da escola Jōdo Shinshū, nos anos 1940. No retiro clássico, a reflexão começa pela mãe e se estende a outras relações; existe também uma versão diária, escrita.",
+    fonte:[["atestado","as três perguntas do Naikan (Yoshimoto Ishin)"],["adaptação","versão diária, a partir de alguém do próprio dia, nunca começando por relações difíceis"]],
+    passos:["Escolha uma pessoa com quem você esteve hoje — de perto ou de passagem.","Responda, com fatos pequenos e concretos: O que recebi desta pessoa? O que dei a esta pessoa? Que dificuldades causei a esta pessoa?","Não responda a perguntas que não foram feitas (por exemplo, “que dificuldades ela me causou?”). O exercício olha numa direção só, de propósito."],
+    instr:"Uma pessoa do seu dia. Fatos pequenos e concretos.",
+    campos:[["pessoa","Quem?","input"],["recebi","O que recebi desta pessoa?","textarea"],["dei","O que dei a esta pessoa?","textarea"],["causei","Que dificuldades causei a esta pessoa?","textarea"]],
+    cuidado:"Comece por relações leves. A terceira pergunta pode despertar culpa: o objetivo é ver com clareza, não se punir. Se pesar, pule a terceira pergunta ou a prática inteira.", fim:"O outro tem uma vida da qual você não faz parte."
+  },
+  "coracao-justica": {
+    nome:"Justiça nas pequenas coisas", lugar:"Coração · Purificação", ramo:"coracao", movimento:"sair", momento:"intenção de manhã, registro à noite", mom:["alvorada","noite"], minutos:2, mecanica:"caderno",
+    frase:"Um pequeno ato de justiça por dia.",
+    origem:"Para os neoplatônicos, a subida começa pelas virtudes cívicas — justiça, prudência, coragem, temperança no convívio. Plotino viveu isso: em Roma, foi tutor de órfãos, conferia pessoalmente as contas deles e, em 26 anos, arbitrou disputas sem fazer um único inimigo.",
+    fonte:[["atestado","Plotino, Enéadas I, 2; Porfírio, Sentenças 32 e Vida de Plotino 9"],["adaptação","a forma de um gesto diário"]],
+    passos:["De manhã, se quiser, escolha um gesto: cumprir uma promessa pequena; devolver algo emprestado; dar o crédito a quem merece; ser exato numa conta ou num prazo; ouvir os dois lados antes de opinar.","À noite, escreva: “Hoje fui justo em ___.”"],
+    instr:"Algumas ideias, se quiser:",
+    ideias:["cumprir uma promessa pequena","devolver algo emprestado","dar o crédito a quem merece","ser exato numa conta ou num prazo","ouvir os dois lados antes de opinar","responder uma mensagem esquecida","pagar o que deve sem esperar cobrança","não falar mal de quem não está presente"],
+    campos:[["justo","Hoje fui justo em…","textarea"]],
+    nota:"Esta prática é o primeiro degrau da escada-mestra, “A subida”.", fim:"Tornamo-nos justos praticando atos justos."
+  },
+  "finitude-visao-do-alto": {
+    nome:"Visão do alto", lugar:"Finitude · Purificação", ramo:"finitude", movimento:"retornar", momento:"qualquer", mom:["dia","poente"], minutos:7, mecanica:"etapas",
+    frase:"Subir em imaginação até ver a Terra inteira, e voltar.",
+    origem:"Marco Aurélio pratica com frequência o “olhar do alto”, que ele atribui a Platão. A frase não aparece assim nos diálogos que conhecemos; o parente mais próximo é o Teeteto (173e), onde só o corpo do filósofo mora na cidade e o seu pensamento vai “sob a terra” e “acima do céu”. Pierre Hadot tornou esse exercício conhecido.",
+    fonte:[["atestado","Marco Aurélio, Meditações IX, 30 e VII, 48; Platão, Teeteto 173e"],["adaptação","a forma de visualização guiada em etapas"]],
+    trecho:["Olhar do alto os rebanhos sem conta, os ritos sem conta, as navegações de toda espécie, em tempestades e calmarias, e as diferenças dos que nascem, dos que convivem, dos que se vão.","Marco Aurélio, Meditações IX, 30"],
+    passos:["Sinta o corpo onde está.","Suba devagar: o cômodo visto do teto… a casa… o bairro… a cidade… o país… a Terra inteira, girando.","Lá de cima, olhe a vida humana: casamentos, mercados, festas, lamentos — tudo ao mesmo tempo.","Desça devagar, pelo mesmo caminho, até o seu corpo.","Pergunte-se: o que ficou menor? O que continua importante?"],
+    fases:[["Sinta o corpo onde está: o peso, o apoio, a respiração.",50],["Suba devagar até o teto. Veja o cômodo de cima: você, as coisas, a luz.",50],["Continue subindo. A casa inteira, o telhado, a rua.",50],["O bairro: ruas, quintais, pessoas indo e vindo.",50],["A cidade inteira. Milhares de vidas, cada uma com suas pressas.",55],["A Terra inteira, girando, metade no dia, metade na noite. Lá embaixo, ao mesmo tempo: casamentos, mercados, festas, lamentos.",70],["Agora desça, pelo mesmo caminho: a cidade, o bairro, a casa.",50],["De volta ao corpo. Sinta o peso, o apoio, a respiração.",45]],
+    campoFinal:["menor","O que ficou menor? O que continua importante?"],
+    cuidado:"A visão do alto deve trazer alívio, não desamparo. Se der vertigem ou angústia, abra os olhos e volte. Você pode encerrar a qualquer momento.", fim:"A grande mistura, e a ordem que se forma a partir dos contrários."
+  },
+  "finitude-tudo-passa": {
+    nome:"Tudo passa", lugar:"Finitude · Purificação", ramo:"finitude", movimento:"retornar", momento:"tarde", mom:["poente"], minutos:5, mecanica:"etapas",
+    frase:"Imaginar um dia comum de outra época, e lembrar que tudo aquilo passou.",
+    origem:"Marco Aurélio, imperador, gostava de imaginar a corte dos imperadores anteriores, cheia de gente ocupada e aflita, e lembrar que nada daquilo existia mais.",
+    fonte:[["atestado","Marco Aurélio, Meditações IV, 32"],["adaptação","a pessoa escolhe uma época próxima da sua história"]],
+    trecho:["Pensa, por exemplo, nos tempos de Vespasiano: verás tudo igual — gente casando, criando filhos, adoecendo, morrendo, guerreando, festejando, negociando […]. Pois bem: aquela vida deles já não existe em parte alguma.","Marco Aurélio, Meditações IV, 32"],
+    passos:["Escolha uma época: a infância dos seus avós, a sua cidade cem anos atrás.","Imagine um dia comum: pessoas apressadas, brigas, namoros, mercados, festas, preocupações enormes.","Lembre, com calma, que tudo aquilo passou — as alegrias e as aflições.","Volte ao seu dia. O que nele é pequeno? O que é precioso?","Escreva uma linha."],
+    fases:[["Escolha uma época: a infância dos seus avós, a sua cidade cem anos atrás.",50],["Imagine um dia comum lá: gente apressada, namoros, brigas, mercados, festas.",60],["Veja as preocupações daquelas pessoas — enormes para elas.",55],["Lembre, com calma: tudo aquilo passou. As alegrias e as aflições.",55],["Volte ao seu dia. O que nele é pequeno? O que é precioso?",60]],
+    campoFinal:["linha","Uma linha"],
+    cuidado:"Prática de finitude: você pode pular quando quiser.", fim:"O tempo é um rio do que acontece."
+  },
+  "beleza-olhar-demorado": {
+    nome:"Olhar demorado", lugar:"Beleza · Purificação", ramo:"beleza", movimento:"retornar", momento:"qualquer", mom:["dia","poente"], minutos:5, mecanica:"cronometro",
+    frase:"Olhar uma coisa comum, sem pressa, até encontrar nela uma graça.",
+    origem:"Numa das passagens mais bonitas das Meditações, Marco Aurélio repara na beleza do que é imperfeito: o pão que racha no forno, o figo maduro que se abre, a azeitona perto de apodrecer, o viço da velhice.",
+    fonte:[["atestado","Marco Aurélio, Meditações III, 2"],["adaptação","a forma de exercício cronometrado"]],
+    trecho:["Quando o pão assa, algumas partes se racham; e essas fendas, que de certo modo contrariam a intenção do padeiro, ficam bem e despertam a vontade de comer. Os figos, quando estão no ponto, se abrem; e nas azeitonas que caem maduras, a própria proximidade da podridão dá ao fruto uma beleza particular.","Marco Aurélio, Meditações III, 2"],
+    passos:["Escolha uma coisa comum — de preferência gasta, rachada, imperfeita: uma panela velha, uma parede descascada, uma fruta madura demais.","Olhe por 5 minutos: forma, cor, textura, as marcas do tempo.","Quando a mente fugir, volte ao objeto.","No fim, escreva uma linha: o que eu vi."],
+    instr:"Olhe uma coisa comum, de preferência gasta. Forma, cor, textura, as marcas do tempo. Quando a mente fugir, volte.",
+    campoFinal:["vi","O que eu vi"], fim:"A rosa é sem porquê; floresce porque floresce."
+  },
+  "beleza-tres-luzes": {
+    nome:"Três luzes", lugar:"Beleza · Purificação", ramo:"beleza", movimento:"retornar", momento:"alvorada, meio-dia e poente", mom:[], minutos:1, mecanica:"luzes",
+    frase:"Três vezes ao dia, parar um minuto para olhar a luz.",
+    origem:"O biógrafo Marino conta que o filósofo neoplatônico Proclo, mesmo com uma rotina enorme de aulas e escrita, saudava o sol ao nascer, ao meio-dia e ao poente. Para Proclo, era um gesto de adoração. Aqui, é uma pausa para olhar.",
+    fonte:[["atestado","Marino, Vida de Proclo 22"],["adaptação","sem veneração; só atenção à luz"]],
+    trecho:["Pois nunca um olho veria o sol sem ter se tornado semelhante ao sol; nem uma alma veria o belo sem ter se tornado bela.","Plotino, Enéadas I, 6, 9"],
+    passos:["Perto do nascer do sol, do meio-dia e do poente, pare por um minuto.","Olhe a luz — no céu, numa parede, através de uma janela, sobre as coisas.","Repare na cor, na direção, nas sombras.","Uma respiração, e volte."],
+    instr:"Olhe a luz — no céu, numa parede, sobre as coisas. A cor, a direção, as sombras. Nunca olhe diretamente para o sol.",
+    cuidado:"Nunca olhe diretamente para o sol. Olhe a luz que ele derrama sobre as coisas.", semAto:true, fim:"Nunca um olho veria o sol sem ter se tornado semelhante ao sol."
+  },
+  "leitura-lenta": {
+    nome:"Leitura lenta", lugar:"Leitura · Purificação", ramo:"leitura", movimento:"retornar", momento:"manhã ou noite", mom:["alvorada","noite"], minutos:15, mecanica:"leitura",
+    frase:"Ler um texto curto em quatro tempos — ler, ruminar, responder, silenciar.",
+    origem:"O monge cartuxo Guigo II descreveu, no século XII, a “escada” da leitura monástica em quatro degraus: leitura, meditação, oração e contemplação. Foi a primeira descrição metódica dessa prática no Ocidente; durante séculos circulou com o nome de Agostinho ou de Bernardo.",
+    fonte:[["atestado","Guigo II, Escada dos monges, cap. 1–2"],["adaptação","“oração” vira responder; “contemplação” vira silenciar; textos filosóficos e poéticos"]],
+    trecho:["A leitura procura a doçura da vida feliz, a meditação a encontra […]. A leitura põe na boca como que um alimento sólido; a meditação o mastiga e o parte. A leitura fica na casca; a meditação, no miolo.","Guigo II, Escada dos monges"],
+    passos:["Ler. Leia o texto do dia devagar, duas vezes. Se puder, em voz baixa.","Ruminar. Volte à frase que prendeu você. Repita-a por dentro, mastigue-a. O que ela diz? O que ela cala?","Responder. Escreva ou diga em silêncio o que o texto pede de você, hoje.","Silenciar. Fique 2 ou 3 minutos sem palavras, só com o que ficou."],
+    nota:"Variante Leitura-espelho, para mitos e histórias: em vez de ruminar e responder, duas perguntas — o que eu acho que esta história quer dizer? Por que eu acho isso, o que a minha leitura mostra de mim?", fim:"Escolhe uma coisa que digiras hoje."
+  },
+  "leitura-uma-palavra": {
+    nome:"Uma palavra", lugar:"Leitura · Purificação", ramo:"leitura", movimento:"retornar", momento:"manhã (escolher) e noite (olhar)", mom:["alvorada","noite"], minutos:2, mecanica:"palavra",
+    frase:"Escolher uma palavra de um texto e levá-la consigo o dia todo.",
+    origem:"Nos Ditos dos Padres do Deserto, monges do Egito dos séculos IV e V, muitos encontros começam com um visitante pedindo ao ancião: “Diz-me uma palavra.” A palavra recebida era para ser vivida, não discutida. Sêneca fazia algo parecido: depois de ler muito, escolhia uma coisa para “digerir naquele dia”.",
+    fonte:[["atestado","a fórmula dos Apophthegmata Patrum; Sêneca, Cartas 2"],["adaptação","a palavra vem de um texto, não de um mestre"]],
+    passos:["De manhã, leia o texto do dia e escolha uma palavra.","Leve-a com você. Volte a ela quando lembrar.","À noite, escreva: o que essa palavra fez hoje?"], fim:"Quem está em toda parte não está em parte alguma."
   }
 };
 const ORDEM_PORTA = ["porta-tres-respiracoes","porta-contar","porta-descricao-fisica","porta-caminhada-lenta","porta-exame-noite","porta-uma-linha"];
+const GESTOS = ["porta-tres-respiracoes","porta-uma-linha","beleza-tres-luzes"];
 const RITMO = [
   {p:"porta-contar",min:5},{p:"porta-descricao-fisica"},{p:"porta-caminhada-lenta",min:5},{p:"porta-exame-noite"},
   {p:"porta-contar",min:5},{p:"porta-descricao-fisica"},{p:"livre"},
   {p:"porta-contar",min:7},{p:"porta-descricao-fisica"},{p:"porta-caminhada-lenta",min:7},{p:"porta-exame-noite"},
   {p:"favorita"},{p:"estranha"},{p:"porta-exame-noite",final:true}
 ];
-const OBJETOS = ["uma xícara","uma pedra","uma folha","uma caneta","uma chave","um copo d’água","uma colher","uma moeda","um pedaço de pão","uma laranja","um lápis","uma vela"];
-const FRASES = [
- ["Volta-te para ti mesmo e olha.","Plotino"],
- ["Nunca um olho veria o sol sem ter se tornado semelhante ao sol.","Plotino"],
- ["Cava por dentro. Dentro está a fonte do bem.","Marco Aurélio"],
- ["O tempo é um rio do que acontece.","Marco Aurélio"],
- ["Nascemos para cooperar, como os pés, como as mãos, como as pálpebras.","Marco Aurélio"],
- ["Levanto-me para a obra de um ser humano.","Marco Aurélio"],
- ["O que perturba as pessoas não são as coisas, mas as opiniões sobre as coisas.","Epicteto"],
- ["Queira que as coisas aconteçam como acontecem, e tua vida correrá bem.","Epicteto"],
- ["Tudo é alheio; só o tempo é nosso.","Sêneca"],
- ["Enquanto se adia, a vida passa.","Sêneca"],
- ["Quem está em toda parte não está em parte alguma.","Sêneca"],
- ["Escolhe uma coisa que digiras hoje.","Sêneca"],
- ["Quando nós somos, a morte não está; quando a morte está, nós já não somos.","Epicuro"],
- ["Busquei a mim mesmo.","Heráclito"],
- ["Os limites da alma, tu não os encontrarias, ainda que percorresses todos os caminhos.","Heráclito"],
- ["Se ninguém me pergunta, eu sei; se quero explicar, não sei.","Agostinho"],
- ["Quando danço, danço; quando durmo, durmo.","Montaigne"],
- ["Toda a infelicidade dos homens vem de não saber ficar em repouso num quarto.","Pascal"],
- ["A sabedoria do homem livre é meditação não da morte, mas da vida.","Espinosa"],
- ["A rosa é sem porquê; floresce porque floresce.","Angelus Silesius"],
- ["O que não existe dá o uso.","Lao-Tsé"],
- ["O ódio nunca se apaga pelo ódio.","Dhammapada"],
- ["Sê todo em cada coisa.","Ricardo Reis"],
- ["Sinto-me nascido a cada momento para a eterna novidade do Mundo.","Alberto Caeiro"],
- ["Todo o mundo é composto de mudança.","Camões"],
- ["Faz como o escultor: tira o que sobra.","Plotino"],
- ["Desta vez, eu te perdoo.","Sêneca"],
- ["Os versos são para usar, não para recitar.","Epicteto"],
- ["O que buscas não está em parte alguma.","Ovídio"],
- ["A abundância me fez pobre.","Ovídio"],
- ["Tornamo-nos justos praticando atos justos.","Aristóteles"],
- ["Não digas como se deve comer; come como se deve.","Epicteto"],
- ["Por que, ó mortais, procurais fora a felicidade que está dentro de vós?","Boécio"]
-];
+const OCASIOES = {
+  insonia:["Insônia",["porta-contar","atencao-nomear","porta-tres-respiracoes","porta-exame-noite"]],
+  conversa:["Antes de uma conversa difícil",["porta-tres-respiracoes","liberdade-depende-de-mim","coracao-justica"]],
+  discussao:["Depois de uma discussão",["coracao-tres-perguntas","porta-exame-noite","porta-caminhada-lenta","porta-tres-respiracoes"]],
+  espera:["Espera",["porta-contar","beleza-olhar-demorado","atencao-nomear","porta-tres-respiracoes"]],
+  viagem:["Viagem",["finitude-visao-do-alto","beleza-olhar-demorado","leitura-uma-palavra","beleza-tres-luzes"]],
+  aniversario:["Aniversário",["finitude-tudo-passa","coracao-gratidao","porta-uma-linha"]],
+  chuva:["Dia de chuva",["leitura-lenta","beleza-olhar-demorado","porta-descricao-fisica"]]
+};
 const AVISO = "Este app é um caderno de exercícios, não terapia nem orientação religiosa. Qualquer prática pode ser pulada. O luto não tem atalho, e o app não tenta tirar a sua tristeza. Se você estiver passando por um sofrimento intenso, procure acompanhamento profissional. Os seus dados ficam só neste aparelho.";
 
 /* ================= UTILITÁRIOS ================= */
@@ -286,12 +444,15 @@ const hoje = ()=>iso(new Date());
 const diasEntre = (a,b)=>Math.round((Date.parse(b+"T12:00:00")-Date.parse(a+"T12:00:00"))/864e5);
 const somarDias = (d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return iso(x)};
 const fmt = s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
-function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("ver"),2200)}
+const dataCurta = d=>new Date(d+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"});
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("ver"),2400)}
+const porId = Object.fromEntries(TEXTOS.map(t=>[t.id,t]));
 
 /* ================= ESTADO ================= */
-let prefs = store.get("ee-prefs",{som:true,vibra:true,tema:"auto",bemvindo:false});
+let prefs = {som:true,vibra:true,tema:"auto",bemvindo:false,acordar:"06:00",poente:"17:30",natureza:null,avisoFinitude:false, ...store.get("ee-prefs",{})};
 let registros = store.get("ee-registros",[]);
-let progresso = store.get("ee-progresso",{portaInicio:null,jaPratico:false});
+let progresso = {portaInicio:null,jaPratico:false,cicloInicio:null,esculpir:null, ...store.get("ee-progresso",{})};
+if(!progresso.cicloInicio){ progresso.cicloInicio=progresso.portaInicio||hoje(); }
 function salvar(){store.set("ee-prefs",prefs);store.set("ee-registros",registros);store.set("ee-progresso",progresso)}
 
 const praticouEm = d=>registros.some(r=>r.data===d);
@@ -300,9 +461,21 @@ function diasPorta(){ if(!progresso.portaInicio) return []; return diasPraticado
 function portaConcluida(){ return progresso.jaPratico || diasPorta().length>=10 }
 function diaDaPorta(){ if(!progresso.portaInicio) return 1; return diasEntre(progresso.portaInicio,hoje())+1 }
 function feitoHoje(id){ return registros.some(r=>r.data===hoje()&&r.pratica===id) }
+function aberta(id){ const P=PRATICAS[id]; return !P.ramo || portaConcluida() }
+function praticasAbertas(){ return Object.keys(PRATICAS).filter(aberta) }
+function sessoesRamo(r){ return registros.filter(x=>PRATICAS[x.pratica]&&PRATICAS[x.pratica].ramo===r).length }
+function textoDoDia(){ return porId[CICLO[((diasEntre(progresso.cicloInicio,hoje()))%CICLO.length+CICLO.length)%CICLO.length]] }
+function registrosDe(id,dia){ return registros.filter(r=>r.pratica===id&&(!dia||r.data===dia)) }
 
 /* ================= MOMENTO DO DIA E TEMA ================= */
-function momento(){ const h=new Date().getHours(); if(h>=5&&h<9) return "alvorada"; if(h>=9&&h<17) return "dia"; if(h>=17&&h<20) return "poente"; return "noite" }
+const minutos = h=>{const [a,b]=(h||"0:0").split(":").map(Number);return a*60+(b||0)};
+function momento(){
+  const n=new Date(), m=n.getHours()*60+n.getMinutes(), ac=minutos(prefs.acordar), po=minutos(prefs.poente);
+  if(m>=ac && m<ac+180) return "alvorada";
+  if(m>=ac+180 && m<po) return "dia";
+  if(m>=po && m<po+150) return "poente";
+  return "noite";
+}
 function aplicarTema(){
   const m=momento(); document.documentElement.dataset.momento=m;
   const escuro = prefs.tema==="escuro" || (prefs.tema==="auto" && m==="noite");
@@ -332,7 +505,7 @@ let wake=null;
 async function manterAcesa(){try{if("wakeLock" in navigator&&$("#sessao").classList.contains("aberta")) wake=await navigator.wakeLock.request("screen")}catch{}}
 function soltarTela(){try{wake&&wake.release();wake=null}catch{}}
 
-/* ================= ABAS ================= */
+/* ================= ABAS E TELAS ================= */
 let abaAtual="hoje";
 function irPara(aba){
   abaAtual=aba;
@@ -342,24 +515,45 @@ function irPara(aba){
 }
 document.querySelectorAll("nav.abas button").forEach(b=>b.onclick=()=>irPara(b.dataset.aba));
 function render(){ aplicarTema(); ({hoje:renderHoje,caminho:renderCaminho,caderno:renderCaderno,estante:renderEstante})[abaAtual]() }
+function abrirTela(s){ $(s).classList.add("aberta"); document.body.style.overflow="hidden"; $(s).scrollTop=0; const b=$(s).querySelector("button"); if(b) b.focus({preventScroll:true}); }
+function fecharTela(s){ $(s).classList.remove("aberta"); if(!document.querySelector(".tela.aberta")) document.body.style.overflow=""; }
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-fechar]"); if(f){ fecharTela("#"+f.closest(".tela").id); render(); return; }
+  const a=e.target.closest("[data-abrir]"); if(a){ e.preventDefault(); const id=a.dataset.abrir; if(!aberta(id)){toast("Abre ao concluir a Porta.");return} document.querySelectorAll(".tela.aberta").forEach(t=>{ if(t.id!=="sessao") fecharTela("#"+t.id) }); iniciarSessao(id,{min:+a.dataset.min||null,final:!!a.dataset.final,texto:a.dataset.texto||null}); return; }
+  const fi=e.target.closest("[data-ficha]"); if(fi){ abrirFicha(fi.dataset.ficha); return; }
+  const r=e.target.closest("[data-ramo]"); if(r){ abrirRamo(r.dataset.ramo); return; }
+  const l=e.target.closest("[data-ler]"); if(l){ abrirTexto(l.dataset.ler); return; }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){ const t=[...document.querySelectorAll(".tela.aberta")].pop(); if(t&&t.id!=="sessao"&&t.id!=="boasvindas"){ fecharTela("#"+t.id); render(); } }
+  if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-ramo][tabindex]")){ e.preventDefault(); abrirRamo(e.target.dataset.ramo); }
+});
 
 /* ================= HOJE ================= */
+let trocas=0;
 function praticaDoDia(){
   if(portaConcluida()){
-    const sug={alvorada:"porta-contar",dia:"porta-descricao-fisica",poente:"porta-caminhada-lenta",noite:"porta-exame-noite"}[momento()];
-    return {id:sug,sub:"Sugestão para agora · a Porta está aberta"};
+    const m=momento();
+    let cands=praticasAbertas().filter(id=>!GESTOS.includes(id)&&!id.startsWith("porta-contar")&&PRATICAS[id].mom.includes(m));
+    const naoFeitas=cands.filter(id=>!feitoHoje(id)); if(naoFeitas.length) cands=naoFeitas;
+    if(prefs.natureza&&trocas===0){ const pref=cands.filter(id=>NATUREZAS[prefs.natureza].ramos.includes(PRATICAS[id].ramo)); if(pref.length&&hash(hoje())%2===0) cands=pref; }
+    const id=cands[(hash(hoje()+m)+trocas)%cands.length];
+    const P=PRATICAS[id];
+    return {id,sub:(P.ramo?RAMOS[P.ramo].nome+" · ":"")+"sugestão para agora",trocar:cands.length>1};
   }
   const d=diaDaPorta(), r=RITMO[(d-1)%14];
   const rotulo = d<=14 ? `Porta · dia ${d} de 14` : `Porta · ${diasPorta().length} de 10 dias praticados`;
   if(r.p==="livre") return {id:null,livre:"Descanse, ou repita a prática de que mais gostou.",sub:rotulo};
   if(r.p==="favorita"||r.p==="estranha"){
-    const cont={}; ORDEM_PORTA.slice(1,5).forEach(id=>cont[id]=registros.filter(x=>x.pratica===id).length);
+    const cont={}; ORDEM_PORTA.slice(1,5).forEach(id=>cont[id]=registrosDe(id).length);
     const ord=Object.entries(cont).sort((a,b)=>r.p==="favorita"?b[1]-a[1]:a[1]-b[1]);
     return {id:ord[0][0],sub:rotulo+(r.p==="favorita"?" · a que você mais praticou":" · a que você menos praticou")};
   }
   return {id:r.p,min:r.min,final:r.final,sub:rotulo+(r.final?" · olhando as duas semanas":"")};
 }
 function atos(dia){ return [...new Set(registros.filter(x=>x.data===dia&&x.amanha&&x.amanha.trim()).map(x=>x.amanha.trim()))] }
+function palavraHoje(){ const r=registrosDe("leitura-uma-palavra",hoje()).find(x=>x.campos.palavra); return r?r.campos.palavra:null }
+function esculpirAtivo(){ const e=progresso.esculpir; return e&&diasEntre(e.inicio,hoje())<7 ? e : null }
 function renderHoje(){
   const m=momento(), agora=new Date();
   const dataTxt=agora.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
@@ -368,23 +562,37 @@ function renderHoje(){
   let agoraHTML;
   if(pd.id){
     const P=PRATICAS[pd.id], min=pd.min||P.minutos, feito=feitoHoje(pd.id);
-    agoraHTML=`<button class="card" data-abrir="${pd.id}" data-min="${min}" ${pd.final?'data-final="1"':""}>
+    agoraHTML=`<button class="card ${P.ramo?"ramo":""}" style="--c:var(${P.ramo?RAMOS[P.ramo].cor:"--porta"})" data-abrir="${pd.id}" data-min="${min}" ${pd.final?'data-final="1"':""}>
       <div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(pd.sub)}${feito?" · feita hoje":""}</div></div>
-      <span class="min">${min} min</span><span class="play" aria-hidden="true">▶</span></button>`;
+      <span class="min">${min} min</span><span class="play" aria-hidden="true">▶</span></button>
+      ${pd.trocar?`<div style="text-align:right"><button class="btn discreto peq" id="trocar">trocar sugestão</button></div>`:""}`;
   } else {
     agoraHTML=`<div class="card" style="cursor:default"><div><div class="tit">Dia livre</div><div class="sub">${esc(pd.sub)} · ${esc(pd.livre)}</div></div></div>`;
   }
-  const tr=feitoHoje("porta-tres-respiracoes"), ul=registros.find(r=>r.data===hoje()&&r.pratica==="porta-uma-linha");
+  const tr=feitoHoje("porta-tres-respiracoes"), ul=registrosDe("porta-uma-linha",hoje())[0];
+  const luzesFeitas=registrosDe("beleza-tres-luzes",hoje()).map(r=>r.campos.luz);
   const paraHoje=atos(somarDias(hoje(),-1)), paraAmanha=atos(hoje());
+  const acao=registrosDe("liberdade-depende-de-mim",hoje()).map(r=>r.campos.acao).filter(Boolean);
+  const pal=palavraHoje(), escA=esculpirAtivo();
   const dow=(new Date().getDay()+6)%7; const seg=somarDias(hoje(),-dow);
   const letras=["S","T","Q","Q","S","S","D"];
-  let sem=""; for(let i=0;i<7;i++){const d=somarDias(seg,i); const c=praticouEm(d); sem+=`<div><span>${letras[i]}</span><div class="ponto ${c?"cheio":""} ${d===hoje()?"hoje":""} ${d>hoje()?"futuro":""}" title="${d}"></div></div>`}
+  let sem=""; for(let i=0;i<7;i++){const d=somarDias(seg,i); sem+=`<div><span>${letras[i]}</span><div class="ponto ${praticouEm(d)?"cheio":""} ${d===hoje()?"hoje":""} ${d>hoje()?"futuro":""}" title="${d}"></div></div>`}
   const ontem=somarDias(hoje(),-1);
   const gentil = (!praticouEm(ontem) && !praticouEm(hoje()) && registros.some(r=>r.data<ontem)) ? `<p class="gentil">Ontem não deu. Hoje é um bom dia para voltar.</p>` : "";
-  let portaInfo="";
+  const comVoce=[];
+  paraHoje.forEach(t=>comVoce.push(`<p>${esc(t)}</p><span class="rot">o que você se propôs ontem</span>`));
+  acao.forEach(t=>comVoce.push(`<p>${esc(t)}</p><span class="rot">ação de hoje · o que depende de mim</span>`));
+  if(pal) comVoce.push(`<p>“${esc(pal)}”</p><span class="rot">palavra do dia · à noite, <button class="btn discreto peq" data-abrir="leitura-uma-palavra" style="padding:0">o que ela fez?</button></span>`);
+  if(escA) comVoce.push(`<p>Esta semana, tiro: ${esc(escA.frase)}</p><span class="rot">esculpir · dia ${diasEntre(escA.inicio,hoje())+1} de 7</span>`);
+  if(paraAmanha.length) comVoce.push(`<p style="font-size:.95rem;color:var(--muted)">Para amanhã: ${paraAmanha.map(esc).join(" · ")}</p>`);
+  let portaInfo="", lista="";
   if(!portaConcluida()){
     const n=diasPorta().length;
     portaInfo=`<div class="secao">A Porta</div><p style="margin:0;color:var(--muted)">${n} de 10 dias praticados. Não precisam ser seguidos.</p><div class="progresso" aria-hidden="true"><i style="width:${n*10}%"></i></div>`;
+    lista=`<div class="secao">Práticas da Porta</div><div class="lista">${ORDEM_PORTA.map(id=>{const P=PRATICAS[id];return `<button class="card" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>`;
+  } else {
+    lista=`<div class="secao">Ramos</div><div class="grade2">${ORDEM_RAMOS.map(r=>`<button class="card ramo" style="--c:var(${RAMOS[r].cor});padding:12px" data-ramo="${r}"><div><div class="tit" style="font-size:1.05rem">${RAMOS[r].nome}</div><div class="sub">${RAMOS[r].prat.length} práticas</div></div></button>`).join("")}</div>
+      <div style="margin-top:8px"><button class="card" data-ficha="__porta"><div><div class="tit" style="font-size:1.05rem">A Porta</div><div class="sub">as seis práticas de entrada</div></div></button></div>`;
   }
   $("#aba-hoje").innerHTML=`
     <div class="saudacao"><h1>${SAUDACAO[m]}</h1><span class="data">${esc(dataTxt)}</span></div>
@@ -393,35 +601,38 @@ function renderHoje(){
     <div class="secao">Pequenos gestos</div>
     <div class="gesto"><button class="check ${tr?"feito":""}" data-gesto="resp" aria-label="Marcar três respirações">${tr?"✓":""}</button>
       <div class="txt">Três respirações <small>ao acordar · marque, ou peça o guia</small></div>
-      <button class="btn discreto" data-abrir="porta-tres-respiracoes">guiar</button></div>
+      <button class="btn discreto peq" data-abrir="porta-tres-respiracoes">guiar</button></div>
+    ${portaConcluida()?`<div class="gesto" style="flex-wrap:wrap"><div class="txt" style="flex-basis:100%">Três luzes <small>um minuto olhando a luz</small></div>
+      <div class="luzes">${[["alvorada","alvorada"],["meio-dia","meio-dia"],["poente","poente"]].map(([k,l])=>`<button class="check ${luzesFeitas.includes(k)?"feito":""}" data-luz="${k}" aria-pressed="${luzesFeitas.includes(k)}">${l}</button>`).join("")}</div></div>`:""}
     <div class="gesto"><span class="check ${ul?"feito":""}" aria-hidden="true">${ul?"✓":""}</span>
       <div class="txt">${ul?`Uma linha <small>${esc(ul.campos.linha)}</small>`:`<label for="linha">Uma linha <small>sobre o seu dia, à noite</small></label><input id="linha" class="linha-input" maxlength="200" placeholder="Escreva e toque Enter" enterkeyhint="done">`}</div></div>
-    ${paraHoje.length||paraAmanha.length?`<div class="secao">Com você hoje</div><div class="comvoce">
-      ${paraHoje.map(t=>`<p>${esc(t)}</p>`).join("")}${paraHoje.length?`<small>o que você se propôs ontem</small>`:""}
-      ${paraAmanha.length?`<p style="margin-top:${paraHoje.length?14:6}px;font-size:.95rem;color:var(--muted)">Para amanhã: ${paraAmanha.map(esc).join(" · ")}</p>`:""}
-    </div>`:""}
+    ${comVoce.length?`<div class="secao">Com você hoje</div><div class="comvoce">${comVoce.join("")}</div>`:""}
     <div class="secao">Esta semana</div><div class="semana">${sem}</div>${gentil}
-    ${portaInfo}
-    <div class="secao">Práticas da Porta</div>
-    <div class="lista">${ORDEM_PORTA.map(id=>{const P=PRATICAS[id];return `<button class="card" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>
+    <div class="acoes" style="margin:22px 0 0"><button class="btn" id="abrir-tiragem">Tirar uma carta</button></div>
+    ${portaInfo}${lista}
   `;
   const li=$("#linha"); if(li) li.addEventListener("keydown",e=>{ if(e.key==="Enter"&&li.value.trim()){ registrar("porta-uma-linha",{linha:li.value.trim()},0,""); toast("Linha guardada no seu fio."); renderHoje(); } });
   $("#aba-hoje").querySelector('[data-gesto="resp"]').onclick=()=>{ if(!feitoHoje("porta-tres-respiracoes")){ registrar("porta-tres-respiracoes",{},30,""); toast("Três respirações marcadas."); } renderHoje(); };
+  $("#aba-hoje").querySelectorAll("[data-luz]").forEach(b=>b.onclick=()=>{ const k=b.dataset.luz; if(luzesFeitas.includes(k)){ iniciarSessao("beleza-tres-luzes",{luz:k}); return; } iniciarSessao("beleza-tres-luzes",{luz:k}); });
+  const tc=$("#trocar"); if(tc) tc.onclick=()=>{ trocas++; renderHoje(); };
+  $("#abrir-tiragem").onclick=abrirTiragem;
 }
-document.addEventListener("click",e=>{
-  const a=e.target.closest("[data-abrir]"); if(a){ e.preventDefault(); iniciarSessao(a.dataset.abrir,{min:+a.dataset.min||null,final:!!a.dataset.final}); return; }
-  const f=e.target.closest("[data-ficha]"); if(f){ abrirFicha(f.dataset.ficha); }
-});
 
-/* ================= FICHA ================= */
+/* ================= FICHA, RAMO, TEXTO ================= */
 function abrirFicha(id){
+  if(id==="__porta"){
+    $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+      <div class="wrap ficha"><h2>A Porta · Voltar-se</h2><p class="umafrase">“Volta-te para ti mesmo e olha.” — Plotino</p>
+      <div class="lista">${ORDEM_PORTA.map(i=>`<button class="card" data-ficha="${i}"><div><div class="tit">${esc(PRATICAS[i].nome)}</div><div class="sub">${esc(PRATICAS[i].frase)} · feita ${registrosDe(i).length} vez(es)</div></div><span class="min">${PRATICAS[i].minutos} min</span></button>`).join("")}</div></div>`;
+    abrirTela("#ficha"); return;
+  }
   const P=PRATICAS[id];
   const q=t=>t?`<blockquote>${esc(t[0])}<cite>— ${esc(t[1])}</cite></blockquote>`:"";
   $("#ficha").innerHTML=`
-    <div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+    <div class="barra"><button class="btn discreto" data-fechar>← Voltar</button>${P.ramo?`<button class="btn discreto peq" data-ramo="${P.ramo}">${RAMOS[P.ramo].nome}</button>`:""}</div>
     <div class="wrap ficha">
       <div class="meta">${esc(P.lugar)} · ${esc(P.movimento)} · ${esc(P.momento)} · ${P.minutos} min</div>
-      <h2 id="ficha-titulo">${esc(P.nome)}</h2>
+      <h2>${esc(P.nome)}</h2>
       <p class="umafrase">${esc(P.frase)}</p>
       <h3>Origem</h3><p>${esc(P.origem)}</p>
       <h3>Fonte</h3><p>${P.fonte.map(([t,x])=>`<span class="selo">${t}</span>${esc(x)}`).join("<br>")}</p>
@@ -429,98 +640,208 @@ function abrirFicha(id){
       <h3>Como fazer</h3><ol>${P.passos.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>
       ${P.nota?`<p>${esc(P.nota)}</p>`:""}
       ${P.cuidado?`<h3>Cuidado</h3><p class="cuidado">${esc(P.cuidado)}</p>`:""}
-      <div class="acoes"><button class="btn primario" data-comecar="${id}">Começar</button></div>
+      <div class="acoes">${aberta(id)?`<button class="btn primario" data-abrir="${id}">Começar</button>`:`<p class="cuidado">Abre ao concluir a Porta.</p>`}</div>
     </div>`;
   abrirTela("#ficha");
-  $("#ficha [data-comecar]").onclick=()=>{ fecharTela("#ficha"); iniciarSessao(id,{}); };
 }
-function abrirTela(s){ $(s).classList.add("aberta"); document.body.style.overflow="hidden"; $(s).scrollTop=0; const b=$(s).querySelector("button"); if(b) b.focus({preventScroll:true}); }
-function fecharTela(s){ $(s).classList.remove("aberta"); if(!document.querySelector(".tela.aberta")) document.body.style.overflow=""; }
-document.addEventListener("click",e=>{ const f=e.target.closest("[data-fechar]"); if(f){ fecharTela("#"+f.closest(".tela").id); } });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ const t=[...document.querySelectorAll(".tela.aberta")].pop(); if(t&&t.id!=="sessao"&&t.id!=="boasvindas") fecharTela("#"+t.id); } });
+function abrirRamo(r){
+  const R=RAMOS[r], ab=portaConcluida(), n=sessoesRamo(r);
+  $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+  <div class="wrap ficha">
+    <div class="meta">Ramo · movimento: ${R.mov}</div>
+    <h2 style="color:var(${R.cor})">${R.nome}</h2>
+    <p class="umafrase">${esc(R.texto)}</p>
+    ${R.aviso?`<p class="cuidado">${esc(R.aviso)}</p>`:""}
+    <h3>Purificação</h3>
+    <div class="lista">${R.prat.map(id=>{const P=PRATICAS[id];const k=registrosDe(id).length;return `<button class="card ${ab?"":"fechada"}" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}${k?` · feita ${k} vez(es)`:""}</div></div><span class="min">${P.minutos} min</span></button>`}).join("")}</div>
+    ${ab?"":`<p class="cuidado" style="margin-top:10px">Abre ao concluir a Porta (${diasPorta().length} de 10 dias).</p>`}
+    <h3>Iluminação</h3>
+    <div class="card fechada"><div><div class="tit">Em preparação</div><div class="sub">Abrirá depois de 5 sessões deste ramo — você tem ${Math.min(n,5)} de 5. ${r!=="coracao"?"Ao abrir, abre também uma prática do Coração: nenhuma subida sem descida.":""}</div><div class="progresso"><i style="width:${Math.min(n,5)*20}%"></i></div></div></div>
+    <h3>Simplificação</h3>
+    <div class="card fechada"><div><div class="tit">Em preparação</div><div class="sub">O degrau de compromisso, com pacto.</div></div></div>
+  </div>`;
+  abrirTela("#ficha");
+}
+function abrirTexto(id,original){
+  const t=porId[id]; if(!t) return;
+  $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button>${t.original?`<button class="btn discreto peq" id="ver-orig">${original?"Ver tradução":"Ver original"}</button>`:""}</div>
+  <div class="wrap ficha">
+    <div class="meta">${esc(t.tradicao)} · ${t.ramos.map(esc).join(", ")}</div>
+    <h2>${esc(t.titulo)}</h2>
+    <p class="meta" style="margin-top:4px">${esc(t.autor)} — ${esc(t.ref)}</p>
+    <div class="texto ${original?"original":""}" ${original?'lang="und"':""}>${esc(original?t.original:t.texto)}</div>
+    ${t.nota?`<p class="cuidado">${esc(t.nota)}</p>`:""}
+    <p class="meta">${t.id.startsWith("P")?"Poema em português, no original (ortografia atualizada).":(t.indireta?"Tradução nossa, indireta.":"Tradução nossa, a partir do original.")}${t.conferido?"":" Texto transcrito de referência; a conferir na edição antes de uma versão final."}</p>
+    <div class="acoes">${aberta("leitura-lenta")?`<button class="btn primario" data-abrir="leitura-lenta" data-texto="${t.id}">Ler devagar</button>`:`<span class="meta">A Leitura lenta abre ao concluir a Porta.</span>`}</div>
+  </div>`;
+  abrirTela("#ficha");
+  const vo=$("#ver-orig"); if(vo) vo.onclick=()=>abrirTexto(id,!original);
+}
 
 /* ================= SESSÃO ================= */
 let S=null, tick=null;
 function iniciarSessao(id,op){
   const P=PRATICAS[id];
   if(!progresso.portaInicio){ progresso.portaInicio=hoje(); salvar(); }
-  S={id, inicio:Date.now(), alvo:(op.min||P.minutos)*60, acum:0, rodando:false, t0:0, fase:"inicio", campos:{}, contagem:0, final:!!op.final, variante:"porta"};
-  if(id==="porta-descricao-fisica") S.campos.objeto=OBJETOS[Math.floor(Math.random()*OBJETOS.length)];
+  S={id, inicio:Date.now(), alvo:(op.min||P.minutos)*60, acum:0, rodando:false, t0:0, fase:"inicio", campos:{}, contagem:0, final:!!op.final, variante:"porta", passo:0, faseIdx:-1};
+  if(P.sorteio) S.campos[P.sorteio[0]]=P.sorteio[1][Math.floor(Math.random()*P.sorteio[1].length)];
+  if(P.mecanica==="etapas") S.alvo=P.fases.reduce((a,f)=>a+f[1],0);
+  if(P.mecanica==="leitura"){ const t=porId[op.texto]||textoDoDia(); S.texto=t.id; S.espelho=!!t.espelho; }
+  if(P.mecanica==="luzes"){ S.alvo=60; if(op.luz){ S.campos.luz=op.luz; } }
+  if(P.mecanica==="palavra"){ const pal=palavraHoje(); if(pal){ S.noite=true; S.campos.palavra=pal; } else { S.campos.texto=textoDoDia().id; } }
+  if(P.ramo==="finitude"&&!prefs.avisoFinitude) S.fase="aviso";
   abrirTela("#sessao"); manterAcesa(); desenharSessao();
 }
 const decorrido=()=>S.acum+(S.rodando?(Date.now()-S.t0)/1000:0);
 function play(){ if(!S.rodando){S.rodando=true;S.t0=Date.now();} clearInterval(tick); tick=setInterval(passo,250); }
 function pausar(){ if(S&&S.rodando){S.acum=decorrido();S.rodando=false;} clearInterval(tick); }
+function zerar(seg){ pausar(); S.acum=0; S.alvo=seg; }
 function passo(){
   if(!S) return;
-  const el=$("#relogio"), resta=S.alvo-decorrido();
+  const P=PRATICAS[S.id], el=$("#relogio"), resta=S.alvo-decorrido();
   if(el) el.textContent=fmt(resta);
-  const mec=PRATICAS[S.id].mecanica;
-  if(resta<=0 && S.fase==="rodando" && (mec==="contar"||mec==="cronometro")){ pausar(); sino(true); S.fase="fim"; desenharSessao(); }
+  if(P.mecanica==="etapas"&&S.fase==="rodando"){
+    let acum=0, idx=P.fases.length-1; for(let i=0;i<P.fases.length;i++){ acum+=P.fases[i][1]; if(decorrido()<acum){ idx=i; break; } }
+    if(idx!==S.faseIdx){ if(S.faseIdx>=0) sino(false); S.faseIdx=idx; const t=$("#fase-txt"); if(t){ t.textContent=P.fases[idx][0]; } const c=$("#fase-n"); if(c) c.textContent=`${idx+1} de ${P.fases.length}`; }
+  }
+  if(resta<=0 && S.fase==="rodando"){
+    if(["contar","cronometro","luzes","etapas"].includes(P.mecanica)){ pausar(); sino(true); S.fase=P.campoFinal?"campo":"fim"; desenharSessao(); }
+    else if(P.mecanica==="leitura"){ pausar(); sino(true); if(S.passo===3){ S.fase="fim"; desenharSessao(); } else { const b=$("#le-prox"); if(b) b.classList.add("primario"); } }
+  }
   guardarSessao();
 }
 function guardarSessao(){ if(S) store.set("ee-sessao",{...S,acum:Math.round(decorrido()),rodando:false,salvoEm:Date.now(),dia:hoje()}); }
-function encerrar(){ pausar(); S.fase="fim"; desenharSessao(); }
+function encerrar(){ const P=PRATICAS[S.id]; pausar(); S.fase=P.campoFinal?"campo":"fim"; desenharSessao(); }
 function sair(){ pausar(); soltarTela(); store.del("ee-sessao"); S=null; fecharTela("#sessao"); render(); }
-
+const barraSessao=P=>`<div class="barra"><button class="btn discreto" id="s-sair">✕ Sair</button><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span style="width:70px"></span></div>`;
+function camposHTML(campos){
+  return campos.map(([k,l,tipo])=>`<div class="campo"><label for="f-${k}">${esc(l)}</label>${tipo==="textarea"?`<textarea id="f-${k}" data-k="${k}" rows="3">${esc(S.campos[k]||"")}</textarea>`:`<input id="f-${k}" data-k="${k}" value="${esc(S.campos[k]||"")}">`}<div class="aviso" id="av-${k}" hidden></div></div>`).join("");
+}
+function ligarCampos(el,P){
+  el.querySelectorAll("[data-k]").forEach(i=>{ const f=()=>{ S.campos[i.dataset.k]=i.value; guardarSessao(); if(P&&P.checaSou){ const a=$("#av-"+i.dataset.k); if(a){ const tem=/\bsou\b/i.test(i.value); a.hidden=!tem; a.textContent=tem?"Apareceu um “sou”. Tente um verbo e um fato.":""; } } }; i.oninput=f; f(); });
+}
 function desenharSessao(){
   const P=PRATICAS[S.id], el=$("#sessao");
   if(S.fase==="fim"){ desenharFim(); return; }
-  const barra=`<div class="barra"><button class="btn discreto" id="s-sair">✕ Sair</button><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span style="width:70px"></span></div>`;
   const mec=P.mecanica;
   let corpo="";
+  if(S.fase==="aviso"){
+    el.innerHTML=barraSessao(P)+`<div class="palco"><p class="instr">${esc(RAMOS.finitude.aviso)}</p>
+      <div class="rodape-sessao"><button class="btn primario" id="av-ok">Continuar</button><button class="btn" id="av-pular">Pular hoje</button></div></div>`;
+    $("#s-sair").onclick=sair; $("#av-pular").onclick=sair;
+    $("#av-ok").onclick=()=>{ prefs.avisoFinitude=true; salvar(); S.fase="inicio"; desenharSessao(); };
+    return;
+  }
+  if(S.fase==="campo"){
+    const [k,l]=P.campoFinal;
+    el.innerHTML=barraSessao(P)+`<div class="palco"><div class="form">${camposHTML([[k,l,"textarea"]])}<div class="rodape-sessao"><button class="btn primario" id="cf-ok">Concluir</button></div></div></div>`;
+    $("#s-sair").onclick=()=>{ if(confirm("Sair sem registrar esta sessão?")) sair(); };
+    ligarCampos(el); $("#cf-ok").onclick=()=>{ S.fase="fim"; desenharSessao(); };
+    return;
+  }
   if(mec==="respiracao"){
     corpo=`<div class="palco"><p class="instr" id="r-txt">Quando estiver pronto, comece.</p><div class="circulo" id="r-circ"></div>
       <p class="instr pequena" id="r-cont">três respirações</p>
       <div class="rodape-sessao"><button class="btn primario" id="r-ir">Começar</button></div></div>`;
-  } else if(mec==="contar"||mec==="cronometro"){
-    const instr = mec==="contar" ? "Conte cada expiração, de um a dez. No dez, volte ao um. Perdeu a conta? Volte ao um." : P.instrucao;
+  } else if(mec==="contar"||mec==="cronometro"||(mec==="luzes"&&S.campos.luz)){
     corpo=`<div class="palco">
-      <p class="instr">${esc(instr)}</p>
+      <p class="instr">${esc(P.instr)}</p>
       <div class="relogio" id="relogio">${fmt(S.alvo-decorrido())}</div>
-      ${mec==="contar"?`<button class="toque" id="c-toque" aria-label="Completei dez respirações"><span id="c-num">${S.contagem}</span><small>toque a cada dez</small></button>`:""}
+      ${mec==="contar"?`<button class="toque" id="c-toque" aria-label="${esc(P.toque)}"><span id="c-num">${S.contagem}</span><small>${esc(P.toque)}</small></button>`:""}
       <div class="rodape-sessao">
         <button class="btn primario" id="t-play">${S.fase==="inicio"?"Começar":(S.rodando?"Pausar":"Continuar")}</button>
         ${S.fase!=="inicio"?`<button class="btn" id="t-fim">Encerrar</button>`:""}
       </div>
-      <p class="instr pequena" style="margin-top:18px">${Math.round(S.alvo/60)} minutos · um sino marca o início e o fim</p>
+      <p class="instr pequena" style="margin-top:18px">${S.alvo>=60?Math.round(S.alvo/60)+(S.alvo>=120?" minutos":" minuto"):""} · um sino marca o início e o fim</p>
     </div>`;
+  } else if(mec==="luzes"){
+    const feitas=registrosDe("beleza-tres-luzes",hoje()).map(r=>r.campos.luz);
+    corpo=`<div class="palco"><p class="instr">Qual luz?</p><div class="rodape-sessao">${[["alvorada","Alvorada"],["meio-dia","Meio-dia"],["poente","Poente"]].map(([k,l])=>`<button class="btn" data-l="${k}">${l}${feitas.includes(k)?" ✓":""}</button>`).join("")}</div></div>`;
+  } else if(mec==="etapas"){
+    const idx=Math.max(0,S.faseIdx);
+    corpo=`<div class="palco"><p class="instr pequena" id="fase-n">${S.fase==="inicio"?`${P.fases.length} etapas · ${Math.round(S.alvo/60)} minutos`:`${idx+1} de ${P.fases.length}`}</p>
+      <p class="instr" id="fase-txt" style="min-height:5.5em">${S.fase==="inicio"?"Sente-se ou deite-se. Um sino suave marca cada passagem.":esc(P.fases[idx][0])}</p>
+      <div class="relogio peq" id="relogio">${fmt(S.alvo-decorrido())}</div>
+      <div class="rodape-sessao"><button class="btn primario" id="t-play">${S.fase==="inicio"?"Começar":(S.rodando?"Pausar":"Continuar")}</button>${S.fase!=="inicio"?`<button class="btn" id="t-fim">Encerrar</button>`:""}</div></div>`;
   } else if(mec==="caderno"){
-    corpo=`<div class="palco"><div class="form">
-      <p class="instr" style="margin:0 auto 6px;text-align:center">Descreva a coisa como ela é, sem palavras de valor.</p>
-      <div class="campo"><label for="f-objeto">Objeto</label><input id="f-objeto" value="${esc(S.campos.objeto||"")}"><small style="color:var(--muted)">sugestão sorteada — troque se quiser</small></div>
-      <div class="campo"><label for="f-descricao">De que é feito, como chegou a existir, em que vai se desfazer</label><textarea id="f-descricao" rows="5">${esc(S.campos.descricao||"")}</textarea></div>
-      <div class="campo"><label for="f-olhar">O que mudou no seu olhar?</label><input id="f-olhar" value="${esc(S.campos.olhar||"")}"></div>
+    const ideias=P.ideias?`<div class="chips">${[...P.ideias].sort((a,b)=>hash(a+hoje())-hash(b+hoje())).slice(0,4).map(i=>`<button class="chip" data-ideia="${esc(i)}">${esc(i)}</button>`).join("")}</div>`:"";
+    corpo=`<div class="palco topo"><div class="form">
+      ${P.instr?`<p class="instr" style="margin:0 auto 6px;text-align:center">${esc(P.instr)}</p>`:""}${ideias}
+      ${camposHTML(P.campos)}
       <div class="rodape-sessao"><button class="btn primario" id="cad-ok">Concluir</button></div>
-      <p class="instr pequena centro" style="margin:16px auto 0">sem pressa · cerca de ${Math.round(S.alvo/60)} minutos</p>
+      <p class="instr pequena centro" style="margin:16px auto 0">sem pressa · cerca de ${P.minutos} ${P.minutos>1?"minutos":"minuto"}</p>
     </div></div>`;
   } else if(mec==="exame"){
     const qs=P.variantes[S.variante];
-    corpo=`<div class="palco"><div class="form">
+    corpo=`<div class="palco topo"><div class="form">
       <p class="instr centro" style="margin:0 auto 8px">${S.final?"Repasse as duas semanas da Porta, do primeiro dia até hoje.":"Repasse o dia do começo ao fim, como um filme rápido."}</p>
       <div class="alternar" role="group" aria-label="Versão do exame">
         <button data-var="porta" aria-pressed="${S.variante==="porta"}">Três perguntas</button>
         <button data-var="relacoes" aria-pressed="${S.variante==="relacoes"}">Das relações (Epicteto)</button>
       </div>
-      ${qs.map(([k,l])=>`<div class="campo"><label for="e-${k}">${esc(l)}</label><textarea id="e-${k}" rows="2" data-k="${k}">${esc(S.campos[k]||"")}</textarea></div>`).join("")}
+      ${camposHTML(qs.map(([k,l])=>[k,l,"textarea"]))}
       <blockquote class="frase centro" style="margin:18px 0 6px">“Cuida de não fazer mais isso; desta vez, eu te perdoo.”<cite style="text-align:center">— Sêneca</cite></blockquote>
       <div class="rodape-sessao"><button class="btn primario" id="ex-ok">Concluir</button><button class="btn discreto" id="ex-pensar">Só pensar, sem escrever</button></div>
     </div></div>`;
-  } else if(mec==="linha"){
-    corpo=`<div class="palco"><div class="form"><div class="campo"><label for="f-linha">Uma linha sobre o seu dia</label><input id="f-linha" maxlength="200" value="${esc(S.campos.linha||"")}"></div>
-      <div class="rodape-sessao"><button class="btn primario" id="li-ok">Guardar</button></div></div></div>`;
+  } else if(mec==="esculpir"){
+    const e=esculpirAtivo();
+    if(!e){
+      corpo=`<div class="palco"><div class="form"><p class="instr centro" style="margin:0 auto 10px">Escolha uma coisa a retirar nesta semana: um hábito, um excesso, uma palavra que você repete, uma reclamação.</p>
+        ${camposHTML([["frase","Esta semana, tiro…","input"]])}
+        <div class="rodape-sessao"><button class="btn primario" id="es-def">Começar a semana</button></div></div></div>`;
+    } else {
+      const dia=diasEntre(e.inicio,hoje())+1;
+      const resumo=Object.entries(e.marcas||{}).sort().map(([d,v])=>`<span>${dataCurta(d)}: ${({tirei:"tirei",parte:"em parte",nao:"não tirei"})[v]}</span>`).join("");
+      corpo=`<div class="palco"><div class="form centro">
+        <p class="instr pequena">Dia ${dia} de 7</p><p class="fim-frase" style="margin-bottom:12px">Esta semana, tiro: ${esc(e.frase)}</p>
+        <div class="alternar" role="group" aria-label="Hoje">${[["tirei","Tirei"],["parte","Em parte"],["nao","Não tirei"]].map(([k,l])=>`<button data-marca="${k}" aria-pressed="${S.campos.marca===k}">${l}</button>`).join("")}</div>
+        ${camposHTML([["linha","Uma linha, se quiser","input"]])}
+        ${dia>=7?`<p class="instr pequena">Último dia: olhe a semana inteira. Amanhã você pode manter, trocar ou deixar descansar.</p>`:""}
+        ${resumo?`<div class="marcas">${resumo}</div>`:""}
+        <div class="rodape-sessao"><button class="btn primario" id="es-ok">Concluir</button></div></div></div>`;
+    }
+  } else if(mec==="leitura"){
+    const t=porId[S.texto];
+    const passos=[["Ler","Leia devagar, duas vezes. Se puder, em voz baixa."],
+      S.espelho?["Espelho","O que eu acho que esta história quer dizer?"]:["Ruminar","Volte à frase que prendeu você. Repita-a por dentro, mastigue-a. O que ela diz? O que ela cala?"],
+      S.espelho?["Espelho","Por que eu acho isso — o que a minha leitura mostra de mim?"]:["Responder","O que o texto pede de você, hoje?"],
+      ["Silenciar","Fique sem palavras, só com o que ficou."]];
+    const [nm,ins]=passos[S.passo];
+    const mostraTexto=S.passo<=1||(S.espelho&&S.passo===2);
+    corpo=`<div class="palco topo"><div class="form">
+      <p class="instr pequena centro">${S.passo+1} de 4 · ${nm}</p>
+      ${S.passo===0?`<div class="alternar" role="group" aria-label="Modo"><button data-modo="lenta" aria-pressed="${!S.espelho}">Leitura lenta</button><button data-modo="espelho" aria-pressed="${S.espelho}">Leitura-espelho</button></div>`:""}
+      <p class="instr centro" style="margin:6px auto 10px">${esc(ins)}</p>
+      ${mostraTexto?`<div class="leitura-txt"><strong style="font-weight:500">${esc(t.titulo)}</strong> <span style="color:var(--muted);font-size:.9rem;font-family:var(--sans)">— ${esc(t.autor)}</span>\n\n${esc(t.texto)}</div>`:""}
+      ${S.passo===1&&S.espelho?camposHTML([["quer","O que esta história quer dizer?","textarea"]]):""}
+      ${S.passo===2?camposHTML([[S.espelho?"porque":"resposta",S.espelho?"Por que eu acho isso?":"O que o texto pede de você, hoje","textarea"]]):""}
+      ${S.passo===1||S.passo===3?`<div class="relogio peq centro" id="relogio">${fmt(S.alvo-decorrido())}</div>`:""}
+      <div class="rodape-sessao">${S.passo===0&&!S.textoEscolhido?`<button class="btn discreto" id="le-outro">Outro texto</button>`:""}<button class="btn ${S.passo===1||S.passo===3?"":"primario"}" id="le-prox">${S.passo===3?"Concluir":"Seguir"}</button></div>
+    </div></div>`;
+  } else if(mec==="palavra"){
+    if(!S.noite){
+      const t=porId[S.campos.texto];
+      corpo=`<div class="palco topo"><div class="form"><p class="instr centro" style="margin:0 auto 10px">Leia o texto do dia e escolha uma palavra para levar com você.</p>
+        <div class="leitura-txt"><strong style="font-weight:500">${esc(t.titulo)}</strong> <span style="color:var(--muted);font-size:.9rem;font-family:var(--sans)">— ${esc(t.autor)}</span>\n\n${esc(t.texto)}</div>
+        ${camposHTML([["palavra","Uma palavra","input"]])}
+        <div class="rodape-sessao"><button class="btn primario" id="pa-ok">Levar comigo</button></div></div></div>`;
+    } else {
+      corpo=`<div class="palco"><div class="form centro"><p class="instr pequena">A palavra de hoje</p><p class="fim-frase">“${esc(S.campos.palavra)}”</p>
+        ${camposHTML([["fez","O que essa palavra fez hoje?","textarea"]])}
+        <div class="rodape-sessao"><button class="btn primario" id="pa-ok">Concluir</button></div></div></div>`;
+    }
   }
-  el.innerHTML=barra+corpo;
+  el.innerHTML=barraSessao(P)+corpo;
   $("#s-sair").onclick=()=>{
-    const escreveu=Object.entries(S.campos).some(([k,v])=>k!=="objeto"&&v&&String(v).trim());
+    const escreveu=Object.entries(S.campos).some(([k,v])=>!(P.sorteio&&k===P.sorteio[0])&&!["texto","luz","palavra"].includes(k)&&v&&String(v).trim());
     if((S.fase!=="inicio"&&decorrido()>20)||escreveu){ if(!confirm("Sair sem registrar esta sessão?")) return; }
     sair();
   };
-  if(mec==="respiracao"){
-    $("#r-ir").onclick=()=>{ $("#r-ir").hidden=true; S.fase="rodando"; respirar(); };
-  }
-  if(mec==="contar"||mec==="cronometro"){
-    $("#t-play").onclick=()=>{
+  ligarCampos(el,P);
+  if(mec==="respiracao"){ $("#r-ir").onclick=()=>{ $("#r-ir").hidden=true; S.fase="rodando"; respirar(); }; }
+  const tp=$("#t-play");
+  if(tp){
+    tp.onclick=()=>{
       if(S.fase==="inicio"){ S.fase="rodando"; sino(false); play(); desenharSessao(); return; }
       if(S.rodando) pausar(); else play();
       desenharSessao();
@@ -529,22 +850,40 @@ function desenharSessao(){
     const ct=$("#c-toque"); if(ct) ct.onclick=()=>{ S.contagem++; $("#c-num").textContent=S.contagem; try{prefs.vibra&&navigator.vibrate&&navigator.vibrate(30)}catch{} };
     if(S.rodando){ clearInterval(tick); tick=setInterval(passo,250); }
   }
+  el.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{ S.campos.luz=b.dataset.l; desenharSessao(); });
   if(mec==="caderno"){
     if(S.fase==="inicio"){ S.fase="rodando"; play(); }
-    ["objeto","descricao","olhar"].forEach(k=>{ const i=$("#f-"+k); i.oninput=()=>{S.campos[k]=i.value;guardarSessao()} });
-    $("#cad-ok").onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
+    el.querySelectorAll("[data-ideia]").forEach(b=>b.onclick=()=>{ const i=$("#f-justo"); if(i){ i.value=(i.value?i.value+"; ":"")+b.dataset.ideia; i.dispatchEvent(new Event("input")); i.focus(); } });
+    $("#cad-ok").onclick=()=>{ const temAlgo=P.campos.some(([k])=>!(P.sorteio&&k===P.sorteio[0])&&String(S.campos[k]||"").trim()); if(!temAlgo){ const p=el.querySelector("[data-k]:not(#f-objeto)")||el.querySelector("[data-k]"); p.focus(); toast("Escreva ao menos uma linha."); return; } pausar(); S.fase="fim"; desenharSessao(); };
   }
   if(mec==="exame"){
     if(S.fase==="inicio"){ S.fase="rodando"; play(); }
     el.querySelectorAll("[data-var]").forEach(b=>b.onclick=()=>{ S.variante=b.dataset.var; desenharSessao(); });
-    el.querySelectorAll("textarea[data-k]").forEach(t=>t.oninput=()=>{S.campos[t.dataset.k]=t.value;guardarSessao()});
     $("#ex-ok").onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
     $("#ex-pensar").onclick=()=>{ pausar(); S.soPensar=true; S.fase="fim"; desenharSessao(); };
   }
-  if(mec==="linha"){
+  if(mec==="esculpir"){
     if(S.fase==="inicio"){ S.fase="rodando"; play(); }
-    const i=$("#f-linha"); i.focus(); i.oninput=()=>{S.campos.linha=i.value};
-    $("#li-ok").onclick=()=>{ if(!i.value.trim()){i.focus();return} pausar(); S.fase="fim"; desenharSessao(); };
+    const def=$("#es-def"); if(def) def.onclick=()=>{ const f=(S.campos.frase||"").trim(); if(!f){ $("#f-frase").focus(); return; } progresso.esculpir={inicio:hoje(),frase:f,marcas:{}}; salvar(); S.campos={frase:f,_inicio:true}; pausar(); S.fase="fim"; desenharSessao(); };
+    el.querySelectorAll("[data-marca]").forEach(b=>b.onclick=()=>{ S.campos.marca=b.dataset.marca; desenharSessao(); });
+    const ok=$("#es-ok"); if(ok) ok.onclick=()=>{ if(!S.campos.marca){ toast("Marque como foi hoje."); return; } const e=esculpirAtivo(); e.marcas[hoje()]=S.campos.marca; salvar(); S.campos.frase=e.frase; pausar(); S.fase="fim"; desenharSessao(); };
+  }
+  if(mec==="leitura"){
+    if(S.fase==="inicio"){ S.fase="rodando"; }
+    el.querySelectorAll("[data-modo]").forEach(b=>b.onclick=()=>{ S.espelho=b.dataset.modo==="espelho"; desenharSessao(); });
+    const lo=$("#le-outro"); if(lo) lo.onclick=()=>{ fecharTela("#sessao"); pausar(); S=null; soltarTela(); irPara("estante"); toast("Escolha um texto e toque “Ler devagar”."); };
+    $("#le-prox").onclick=()=>{
+      if(S.passo===3){ pausar(); S.fase="fim"; desenharSessao(); return; }
+      S.passo++;
+      if(S.passo===1){ zerar(180); if(!S.espelho) play(); }
+      else if(S.passo===2){ pausar(); }
+      else if(S.passo===3){ zerar(120); sino(false); play(); }
+      desenharSessao();
+    };
+    if(S.rodando){ clearInterval(tick); tick=setInterval(passo,250); }
+  }
+  if(mec==="palavra"){
+    $("#pa-ok").onclick=()=>{ if(!S.noite&&!(S.campos.palavra||"").trim()){ $("#f-palavra").focus(); return; } S.campos.palavra=(S.campos.palavra||"").trim(); S.fase="fim"; desenharSessao(); };
   }
 }
 function respirar(){
@@ -556,73 +895,100 @@ function respirar(){
   function expira(){ if(!vivo()) return; t.textContent="Expire…"; c.style.transform="scale(.55)"; setTimeout(()=>{ if(!vivo()) return; if(ciclo<3) inspira(); else { S.acum=30; S.fase="fim"; sino(true); desenharSessao(); } },5000); }
   setTimeout(inspira,600);
 }
-const FRASES_FIM = {
-  "porta-tres-respiracoes":"Volta-te para ti mesmo e olha.",
-  "porta-contar":"Perceber que se perdeu já é a prática.",
-  "porta-descricao-fisica":"Ver a coisa como ela é: o começo da liberdade.",
-  "porta-caminhada-lenta":"Quando danço, danço; quando durmo, durmo.",
-  "porta-exame-noite":"Desta vez, eu te perdoo.",
-  "porta-uma-linha":"Nenhum dia sem uma linha."
-};
 function desenharFim(){
   const P=PRATICAS[S.id];
-  const pedeAto = ["caderno","exame"].includes(P.mecanica);
+  const pedeAto = ["caderno","exame","esculpir","etapas","leitura","palavra"].includes(P.mecanica) && !P.semAto;
   $("#sessao").innerHTML=`<div class="barra"><span></span><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span></span></div>
   <div class="palco"><div class="form centro">
-    <p class="fim-frase">${esc(FRASES_FIM[S.id]||"")}</p>
-    <div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>
+    <p class="fim-frase">${esc(P.fim||"")}</p>
+    ${P.semAto?"":`<div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>`}
     <div class="rodape-sessao"><button class="btn primario" id="fim-ok">Registrar</button><button class="btn discreto" id="fim-nao">Não registrar</button></div>
   </div></div>`;
-  $("#f-amanha").oninput=e=>{S.amanha=e.target.value;guardarSessao()};
+  const fa=$("#f-amanha"); if(fa) fa.oninput=e=>{S.amanha=e.target.value;guardarSessao()};
   $("#fim-ok").onclick=()=>{
     const campos={...S.campos};
     if(S.id==="porta-exame-noite"){ campos._variante=S.variante; if(S.soPensar) campos._soPensar=true; if(S.final) campos._final=true; }
-    if(S.id==="porta-contar"&&S.contagem) campos._dezenas=S.contagem;
-    registrar(S.id,campos,Math.round(decorrido()),($("#f-amanha").value||"").trim());
+    if(P.mecanica==="contar"&&S.contagem) campos._toques=S.contagem;
+    if(P.mecanica==="leitura"){ campos.texto=S.texto; if(S.espelho) campos._espelho=true; }
+    registrar(S.id,campos,Math.round(decorrido()),(fa?fa.value:"").trim());
     toast("Registrado."); sair();
   };
-  $("#fim-nao").onclick=()=>{ if(confirm("Descartar esta sessão?")) sair(); };
+  $("#fim-nao").onclick=()=>{ if(confirm("Descartar esta sessão?")){ if(P.mecanica==="esculpir"&&S.campos._inicio){ progresso.esculpir=null; salvar(); } sair(); } };
 }
 function registrar(pratica,campos,segundos,amanha){
   const agora=new Date();
   registros.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:hoje(), hora:agora.toTimeString().slice(0,5), pratica, segundos, campos, amanha});
   if(!progresso.portaInicio) progresso.portaInicio=hoje();
-  salvar();
+  salvar(); pedirPersistencia();
 }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") guardarSessao(); else { manterAcesa(); aplicarTema(); } });
 
 /* ================= RETOMAR ================= */
 function oferecerRetomar(){
   const s=store.get("ee-sessao",null);
-  if(!s||s.dia!==hoje()||Date.now()-s.salvoEm>3*3600e3||!PRATICAS[s.id]||s.fase==="inicio") { store.del("ee-sessao"); return; }
+  if(!s||s.dia!==hoje()||Date.now()-s.salvoEm>3*3600e3||!PRATICAS[s.id]||s.fase==="inicio"||s.fase==="aviso") { store.del("ee-sessao"); return; }
   const P=PRATICAS[s.id];
   const bloco=document.createElement("div");
   bloco.className="card"; bloco.style.marginBottom="12px"; bloco.style.cursor="default";
   bloco.innerHTML=`<div><div class="tit">Retomar ${esc(P.nome)}?</div><div class="sub">Você parou em ${fmt(s.acum)}.</div></div><span class="min"></span>
-    <button class="btn primario" id="ret-sim">Retomar</button><button class="btn discreto" id="ret-nao" aria-label="Descartar">✕</button>`;
+    <button class="btn primario peq" id="ret-sim">Retomar</button><button class="btn discreto peq" id="ret-nao" aria-label="Descartar">✕</button>`;
   $("#aba-hoje").prepend(bloco);
-  $("#ret-sim").onclick=()=>{ S={...s,rodando:false}; if(PRATICAS[S.id].mecanica==="respiracao") S.fase="inicio"; abrirTela("#sessao"); manterAcesa(); desenharSessao(); bloco.remove(); };
+  $("#ret-sim").onclick=()=>{ S={...s,rodando:false}; if(P.mecanica==="respiracao") S.fase="inicio"; abrirTela("#sessao"); manterAcesa(); desenharSessao(); bloco.remove(); };
   $("#ret-nao").onclick=()=>{ store.del("ee-sessao"); bloco.remove(); };
+}
+
+/* ================= TIRAGEM ================= */
+let tir={tempo:5,ocasiao:null,n:0};
+function abrirTiragem(){
+  const abertas=praticasAbertas();
+  let pool=abertas.filter(id=>PRATICAS[id].minutos<=tir.tempo);
+  if(tir.ocasiao){ const lst=OCASIOES[tir.ocasiao][1].filter(id=>abertas.includes(id)); const cab=lst.filter(id=>PRATICAS[id].minutos<=tir.tempo); pool=cab.length?cab:lst; }
+  if(!pool.length) pool=abertas.filter(id=>PRATICAS[id].minutos<=Math.max(tir.tempo,1));
+  const sem=hash(hoje()+tir.tempo+(tir.ocasiao||"")+tir.n);
+  const id=pool[sem%pool.length], P=PRATICAS[id], f=FRASES[(sem>>>3)%FRASES.length];
+  $("#tiragem").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+  <div class="wrap"><h1 style="margin-bottom:6px">Tirar uma carta</h1>
+    <div class="secao">Quanto tempo você tem?</div>
+    <div class="chips" role="group">${[1,5,15,30].map(t=>`<button data-tempo="${t}" aria-pressed="${tir.tempo===t}">${t} min</button>`).join("")}</div>
+    <div class="secao">Alguma ocasião?</div>
+    <div class="chips" role="group"><button data-oc="" aria-pressed="${!tir.ocasiao}">Nenhuma</button>${Object.entries(OCASIOES).map(([k,[l]])=>`<button data-oc="${k}" aria-pressed="${tir.ocasiao===k}">${l}</button>`).join("")}</div>
+    <div class="secao">A carta</div>
+    <button class="card ${P.ramo?"ramo":""}" style="--c:var(${P.ramo?RAMOS[P.ramo].cor:"--porta"})" data-ficha="${id}"><div><div class="tit">${esc(P.nome)}</div><div class="sub">${esc(P.frase)}</div></div><span class="min">${P.minutos} min</span></button>
+    <blockquote class="frase" style="margin:18px 0 0">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>
+    <div class="acoes"><button class="btn primario" data-abrir="${id}">Fazer agora</button><button class="btn" id="tir-outra">Tirar outra</button></div>
+    ${portaConcluida()?"":`<p class="cuidado">Por enquanto a carta sai das práticas da Porta. Os ramos entram quando a Porta se abrir.</p>`}
+  </div>`;
+  if(!$("#tiragem").classList.contains("aberta")) abrirTela("#tiragem");
+  $("#tiragem").querySelectorAll("[data-tempo]").forEach(b=>b.onclick=()=>{ tir.tempo=+b.dataset.tempo; tir.n=0; abrirTiragem(); });
+  $("#tiragem").querySelectorAll("[data-oc]").forEach(b=>b.onclick=()=>{ tir.ocasiao=b.dataset.oc||null; tir.n=0; abrirTiragem(); });
+  $("#tir-outra").onclick=()=>{ tir.n++; abrirTiragem(); };
 }
 
 /* ================= CADERNO ================= */
 let filtroCad="tudo";
-const ROTULOS={objeto:"Objeto",descricao:"Descrição",olhar:"O que mudou no olhar",desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",linha:"Linha"};
+const ROTULOS={desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",resposta:"O que o texto pede de mim",quer:"O que a história quer dizer",porque:"Por que eu acho isso",palavra:"Palavra",fez:"O que ela fez",frase:"Esta semana, tiro",marca:"Hoje",linha:"Linha",luz:"Luz",texto:"Texto"};
+function rotulo(P,k){ const c=(P.campos||[]).find(x=>x[0]===k); if(c) return c[1]; if(P.campoFinal&&P.campoFinal[0]===k) return P.campoFinal[1]; return ROTULOS[k]||k; }
+const FILTROS=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["coracao-gratidao","Meu Livro I"],["coracao-tres-perguntas","Três perguntas"],["coracao-justica","Justiça"],["liberdade-depende-de-mim","Depende de mim"],["liberdade-sem-sou","Sem “sou”"],["liberdade-esculpir","Esculpir"],["leitura","Leituras"],["leitura-uma-palavra","Palavras"],["porta-descricao-fisica","Descrições"],["finitude","Finitude"],["amanha","Atos de amanhã"]];
 function renderCaderno(){
-  const filtros=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["porta-descricao-fisica","Descrições"],["amanha","Atos de amanhã"]];
   let lista=[...registros].reverse();
   if(filtroCad==="amanha") lista=lista.filter(r=>r.amanha);
+  else if(filtroCad==="leitura") lista=lista.filter(r=>r.pratica==="leitura-lenta");
+  else if(filtroCad==="finitude") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].ramo==="finitude");
   else if(filtroCad!=="tudo") lista=lista.filter(r=>r.pratica===filtroCad);
-  lista=lista.filter(r=>r.amanha||Object.entries(r.campos||{}).some(([k,v])=>!k.startsWith("_")&&String(v).trim()));
+  lista=lista.filter(r=>r.amanha||Object.entries(r.campos||{}).some(([k,v])=>!k.startsWith("_")&&k!=="luz"&&String(v).trim()));
+  const MARCA={tirei:"tirei",parte:"em parte",nao:"não tirei"};
   const item=r=>{
-    const P=PRATICAS[r.pratica]; const dt=new Date(r.data+"T12:00:00").toLocaleDateString("pt-BR",{day:"numeric",month:"short"});
-    const campos=Object.entries(r.campos||{}).filter(([k,v])=>!k.startsWith("_")&&String(v).trim());
-    return `<article class="reg"><div class="cab"><span class="nomep">${esc(P?P.nome:r.pratica)}</span><span>${dt} · ${esc(r.hora||"")}</span></div>
-      <dl>${filtroCad==="amanha"?"":campos.map(([k,v])=>`<dt>${esc(ROTULOS[k]||k)}</dt><dd>${esc(v)}</dd>`).join("")}${r.amanha?`<dt>Amanhã, vou…</dt><dd>${esc(r.amanha)}</dd>`:""}</dl>
-      <div style="text-align:right"><button class="btn discreto" data-apagar="${r.id}" style="font-size:.85rem;padding:6px 8px">apagar</button></div></article>`;
+    const P=PRATICAS[r.pratica]||{nome:r.pratica};
+    let campos=Object.entries(r.campos||{}).filter(([k,v])=>!k.startsWith("_")&&String(v).trim());
+    let corpo;
+    if(r.pratica==="coracao-gratidao") corpo=`<dd style="margin-top:8px">De ${esc(r.campos.pessoa||"…")}: ${esc(r.campos.recebi||"")}</dd>`;
+    else corpo=campos.map(([k,v])=>`<dt>${esc(rotulo(P,k))}</dt><dd>${esc(k==="texto"&&porId[v]?porId[v].titulo+" — "+porId[v].autor:(k==="marca"?MARCA[v]:v))}</dd>`).join("");
+    return `<article class="reg"><div class="cab"><span class="nomep">${esc(P.nome)}</span><span>${dataCurta(r.data)} · ${esc(r.hora||"")}</span></div>
+      <dl>${filtroCad==="amanha"?"":corpo}${r.amanha?`<dt>Amanhã, vou…</dt><dd>${esc(r.amanha)}</dd>`:""}</dl>
+      <div style="text-align:right"><button class="btn discreto peq" data-apagar="${r.id}">apagar</button></div></article>`;
   };
   $("#aba-caderno").innerHTML=`<h1 style="margin:8px 0 14px">Caderno</h1>
-    <div class="filtro" role="group" aria-label="Filtrar">${filtros.map(([k,l])=>`<button data-fc="${k}" aria-pressed="${filtroCad===k}">${l}</button>`).join("")}</div>
+    <div class="filtro" role="group" aria-label="Filtrar">${FILTROS.map(([k,l])=>`<button data-fc="${k}" aria-pressed="${filtroCad===k}">${l}</button>`).join("")}</div>
     ${lista.length?`<div class="lista">${lista.map(item).join("")}</div>`:`<p class="vazio">Nada escrito aqui ainda.<br>O caderno é para usar, não para mostrar.</p>`}`;
   $("#aba-caderno").querySelectorAll("[data-fc]").forEach(b=>b.onclick=()=>{filtroCad=b.dataset.fc;renderCaderno()});
   $("#aba-caderno").querySelectorAll("[data-apagar]").forEach(b=>b.onclick=()=>{ if(confirm("Apagar este registro?")){ registros=registros.filter(r=>r.id!==b.dataset.apagar); salvar(); renderCaderno(); } });
@@ -630,91 +996,129 @@ function renderCaderno(){
 
 /* ================= CAMINHO ================= */
 function renderCaminho(){
-  const ramos=[["Atenção","--atencao"],["Liberdade","--liberdade"],["Coração","--coracao"],["Finitude","--finitude"],["Beleza","--beleza"],["Leitura","--leitura"]];
-  const aberta=portaConcluida(), n=diasPorta().length;
+  const ab=portaConcluida(), n=diasPorta().length;
   const cx=170,cy=170;
   let raios="";
-  ramos.forEach(([nome,cor],i)=>{
-    const ang=(-90+i*60)*Math.PI/180, x1=cx+Math.cos(ang)*38, y1=cy+Math.sin(ang)*38, x2=cx+Math.cos(ang)*128, y2=cy+Math.sin(ang)*128;
-    const lx=cx+Math.cos(ang)*150, ly=cy+Math.sin(ang)*150;
-    raios+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(${cor})" stroke-width="3" stroke-linecap="round" opacity="${aberta?1:.35}"/>
-      <text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" font-family="system-ui,sans-serif">${nome}</text>`;
+  ORDEM_RAMOS.forEach((r,i)=>{
+    const R=RAMOS[r], ang=(-90+i*60)*Math.PI/180;
+    const p=(d)=>[(cx+Math.cos(ang)*d).toFixed(1),(cy+Math.sin(ang)*d).toFixed(1)];
+    const [x1,y1]=p(38),[x2,y2]=p(128),[lx,ly]=p(150),[mx,my]=p(64);
+    const feito=sessoesRamo(r)>0;
+    raios+=`<g class="raio" data-ramo="${r}" role="button" tabindex="0" aria-label="${R.nome}">
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="transparent" stroke-width="26"/>
+      <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(${R.cor})" stroke-width="3" stroke-linecap="round" opacity="${ab?1:.35}"/>
+      ${ab?`<circle cx="${mx}" cy="${my}" r="6" fill="${feito?`var(${R.cor})`:"var(--surface)"}" stroke="var(${R.cor})" stroke-width="2"/>`:""}
+      <text x="${lx}" y="${ly}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--muted)" font-family="system-ui,sans-serif">${R.nome}</text></g>`;
   });
-  const aneis=[64,96,128].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${i===0&&aberta?2.5:1}" ${i>0||!aberta?'stroke-dasharray="3 5"':""}/>`).join("");
+  const aneis=[64,96,128].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--line)" stroke-width="${i===0&&ab?2.5:1}" ${i>0||!ab?'stroke-dasharray="3 5"':""}/>`).join("");
+  const nat=prefs.natureza?NATUREZAS[prefs.natureza]:null;
   $("#aba-caminho").innerHTML=`<h1 style="margin:8px 0 6px">Caminho</h1>
-    <p style="color:var(--muted);margin:0 0 6px;line-height:1.5">No centro, a Porta. Os seis raios são os ramos; os três anéis, os degraus: Purificação, Iluminação, Simplificação.</p>
-    <svg class="mapa" viewBox="0 0 340 340" role="img" aria-label="Mapa do caminho: a Porta no centro e seis ramos ${aberta?"abertos no primeiro degrau":"ainda fechados"}">
+    <p style="color:var(--muted);margin:0 0 6px;line-height:1.5">No centro, a Porta. Os seis raios são os ramos; os três anéis, os degraus: Purificação, Iluminação, Simplificação. Toque num ramo.</p>
+    <svg class="mapa" viewBox="0 0 340 340" role="group" aria-label="Mapa do caminho">
       ${aneis}${raios}
-      <circle cx="${cx}" cy="${cy}" r="30" fill="${aberta?"var(--porta)":"var(--surface)"}" fill-opacity="${aberta?.45:1}" stroke="var(--line)" stroke-width="3"/>
-      ${aberta?"":`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="var(--porta)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="${n*10} 100" transform="rotate(-90 ${cx} ${cy})"/>`}
-      <text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--ink)" font-family="Georgia,serif">Porta</text>
+      <g class="raio" data-ficha="__porta" role="button" tabindex="0" aria-label="A Porta">
+      <circle cx="${cx}" cy="${cy}" r="30" fill="${ab?"var(--porta)":"var(--surface)"}" fill-opacity="${ab?.45:1}" stroke="var(--line)" stroke-width="3"/>
+      ${ab?"":`<circle cx="${cx}" cy="${cy}" r="30" fill="none" stroke="var(--porta)" stroke-width="3" stroke-linecap="round" pathLength="100" stroke-dasharray="${n*10} 100" transform="rotate(-90 ${cx} ${cy})"/>`}
+      <text x="${cx}" y="${cy+1}" text-anchor="middle" dominant-baseline="middle" font-size="12" fill="var(--ink)" font-family="Georgia,serif">Porta</text></g>
     </svg>
-    <div class="card" style="cursor:default;display:block">
-      ${aberta?`<div class="tit">A Porta está aberta</div><div class="sub">Os seis ramos chegam na próxima etapa do protótipo.</div>`
-        :`<div class="tit">Voltar-se</div><div class="sub">${n} de 10 dias praticados. Ao completar, abrem-se os seis ramos no degrau de Purificação.</div><div class="progresso"><i style="width:${n*10}%"></i></div>`}
-    </div>`;
+    ${ab?"":`<div class="card" style="cursor:default;display:block;margin-bottom:10px"><div class="tit">Voltar-se</div><div class="sub">${n} de 10 dias praticados. Ao completar, abrem-se os seis ramos no degrau de Purificação.</div><div class="progresso"><i style="width:${n*10}%"></i></div></div>`}
+    ${nat?`<p class="cuidado">Sua porta: <strong>${nat.nome}</strong>, ${esc(nat.desc)}. Sugestão para começar: ${nat.ramos.map(r=>RAMOS[r].nome).join(" e ")}.</p>`:""}
+    <div class="lista" style="margin-top:10px">${ORDEM_RAMOS.map(r=>{const R=RAMOS[r];const k=sessoesRamo(r);return `<button class="card ramo" style="--c:var(${R.cor})" data-ramo="${r}"><div><div class="tit">${R.nome}</div><div class="sub">${esc(R.texto.split(". ")[0].replace(/\.$/,""))}.${k?` · ${k} sessão(ões)`:""}</div></div></button>`}).join("")}</div>
+    <div class="secao">A subida</div>
+    <p style="color:var(--muted);line-height:1.5;margin:0">A escada-mestra, das virtudes cívicas às contemplativas (Porfírio, Sentenças 32), e as trilhas temáticas estão em preparação.</p>`;
 }
 
 /* ================= ESTANTE ================= */
+let filtroEst="todos";
 function renderEstante(){
-  $("#aba-estante").innerHTML=`<h1 style="margin:8px 0 6px">Estante</h1>
-    <p class="vazio" style="padding:20px 10px">A biblioteca — 34 textos de várias tradições, com o original ao lado — chega numa próxima etapa.</p>
-    <div class="secao">Enquanto isso, frases</div>
+  const td=textoDoDia();
+  let lista=TEXTOS;
+  if(filtroEst==="poesia") lista=TEXTOS.filter(t=>t.id.startsWith("P"));
+  else if(filtroEst!=="todos") lista=TEXTOS.filter(t=>t.ramos.includes(filtroEst));
+  const filtros=[["todos","Todos"],["Atenção","Atenção"],["Liberdade","Liberdade"],["Coração","Coração"],["Finitude","Finitude"],["Beleza","Beleza"],["Leitura","Leitura"],["poesia","Poemas em português"]];
+  $("#aba-estante").innerHTML=`<h1 style="margin:8px 0 14px">Estante</h1>
+    <div class="secao">Texto do dia</div>
+    <button class="card" data-ler="${td.id}"><div><div class="tit">${esc(td.titulo)}</div><div class="sub">${esc(td.autor)} · ${esc(td.tradicao)}</div></div></button>
+    <div class="secao">Biblioteca · ${TEXTOS.length} textos</div>
+    <div class="filtro" role="group" aria-label="Filtrar">${filtros.map(([k,l])=>`<button data-fe="${k}" aria-pressed="${filtroEst===k}">${l}</button>`).join("")}</div>
+    <div class="lista">${lista.map(t=>`<button class="card" data-ler="${t.id}"><div><div class="tit" style="font-size:1.08rem">${esc(t.titulo)}</div><div class="sub">${esc(t.autor)} · ${esc(t.tradicao)}</div></div></button>`).join("")}</div>
+    <div class="secao">Frases</div>
     <div>${FRASES.map(f=>`<blockquote class="frase" style="margin:0 0 14px">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>`).join("")}</div>`;
+  $("#aba-estante").querySelectorAll("[data-fe]").forEach(b=>b.onclick=()=>{filtroEst=b.dataset.fe;renderEstante()});
 }
 
 /* ================= AJUSTES ================= */
 function abrirAjustes(){
   const seg=(chave,ops)=>`<div class="seg" role="group">${ops.map(([v,l])=>`<button data-pref="${chave}" data-v="${v}" aria-pressed="${String(prefs[chave])===String(v)}">${l}</button>`).join("")}</div>`;
   $("#ajustes").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
-  <div class="wrap"><h1 id="ajustes-titulo" style="margin-bottom:10px">Ajustes</h1>
+  <div class="wrap"><h1 style="margin-bottom:10px">Ajustes</h1>
+    <div class="opcao"><div>Acordar<small>começo da alvorada no app</small></div><input type="time" id="aj-acordar" value="${esc(prefs.acordar)}"></div>
+    <div class="opcao"><div>Pôr do sol<small>aproximado, na sua cidade</small></div><input type="time" id="aj-poente" value="${esc(prefs.poente)}"></div>
     <div class="opcao"><div>Sino<small>início e fim das sessões</small></div>${seg("som",[[true,"Ligado"],[false,"Desligado"]])}</div>
     <div class="opcao"><div>Vibração</div>${seg("vibra",[[true,"Ligada"],[false,"Desligada"]])}</div>
     <div class="opcao"><div>Tema<small>automático: escurece à noite</small></div>${seg("tema",[["auto","Auto"],["claro","Claro"],["escuro","Escuro"]])}</div>
-    <div class="opcao"><div>Já pratico<small>abrir a Porta sem os 10 dias</small></div><button class="btn" id="aj-ja">${progresso.jaPratico?"Desfazer":"Abrir a Porta"}</button></div>
-    <div class="opcao"><div>Exportar<small>um arquivo com tudo o que você registrou</small></div><button class="btn" id="aj-exp">Exportar</button></div>
-    <div class="opcao"><div>Importar<small>substitui os dados atuais</small></div><label class="btn" for="aj-imp" style="cursor:pointer">Importar</label><input type="file" id="aj-imp" accept="application/json,.json" hidden></div>
-    <div class="opcao"><div>Testar o sino</div><button class="btn" id="aj-sino">Tocar</button></div>
-    <div class="opcao"><div>Instalar no aparelho<small>${instalado()?"já está instalado: funciona sem internet":(pedidoInstalar?"cria um ícone na tela inicial e funciona sem internet":(ehIOS()?"no Safari: Compartilhar → “Adicionar à Tela de Início”":"no navegador: menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”"))}</small></div>${pedidoInstalar&&!instalado()?`<button class="btn" id="aj-instalar">Instalar</button>`:""}</div>
-    <div class="opcao"><div>Sem internet<small id="aj-offline">${"serviceWorker" in navigator?(navigator.serviceWorker.controller?"pronto: o app está guardado neste aparelho":"preparando… abra o app mais uma vez com internet"):"este navegador não guarda o app para uso offline"}</small></div></div>
+    <div class="opcao"><div>Sua porta<small>sugere por onde começar</small></div>${seg("natureza",[["musico","Músico"],["amante","Amante"],["filosofo","Filósofo"]])}</div>
+    <div class="opcao"><div>Já pratico<small>abrir a Porta sem os 10 dias</small></div><button class="btn peq" id="aj-ja">${progresso.jaPratico?"Desfazer":"Abrir a Porta"}</button></div>
+    <div class="opcao"><div>Exportar<small>um arquivo com tudo o que você registrou</small></div><button class="btn peq" id="aj-exp">Exportar</button></div>
+    <div class="opcao"><div>Importar<small>substitui os dados atuais</small></div><label class="btn peq" for="aj-imp" style="cursor:pointer">Importar</label><input type="file" id="aj-imp" accept="application/json,.json" hidden></div>
+    <div class="opcao"><div>Testar o sino</div><button class="btn peq" id="aj-sino">Tocar</button></div>
+    <div class="opcao"><div>Instalar no aparelho<small>${instalado()?"já está instalado: funciona sem internet":(pedidoInstalar?"cria um ícone na tela inicial e funciona sem internet":(ehIOS()?"no Safari: Compartilhar → “Adicionar à Tela de Início”":"no navegador: menu ⋮ → “Instalar app” ou “Adicionar à tela inicial”"))}</small></div>${pedidoInstalar&&!instalado()?`<button class="btn peq" id="aj-instalar">Instalar</button>`:""}</div>
+    <div class="opcao"><div>Sem internet<small>${"serviceWorker" in navigator?(navigator.serviceWorker.controller?"pronto: o app está guardado neste aparelho":"preparando… abra o app mais uma vez com internet"):"este navegador não guarda o app para uso offline"}</small></div></div>
     <div class="secao">Cuidado</div><p class="cuidado">${esc(AVISO)}</p>
+    <div class="secao">Sobre</div>
+    <p style="line-height:1.55;color:var(--muted)">Práticas de várias tradições, com fonte e origem em cada ficha. Textos em domínio público, em tradução nossa a partir do original; poemas em português no original. Inspiração: Pierre Hadot, <em>Exercícios espirituais e filosofia antiga</em>.</p>
     <div class="acoes"><button class="btn discreto" id="aj-apagar" style="color:var(--coracao)">Apagar todos os dados</button></div>
-    <p style="color:var(--muted);font-size:.8rem;text-align:center">Protótipo · etapa 1 (a Porta)</p>
+    <p style="color:var(--muted);font-size:.8rem;text-align:center">Versão 1 · a Porta e o degrau de Purificação</p>
   </div>`;
-  abrirTela("#ajustes");
+  if(!$("#ajustes").classList.contains("aberta")) abrirTela("#ajustes");
   $("#ajustes").querySelectorAll("[data-pref]").forEach(b=>b.onclick=()=>{ const k=b.dataset.pref; let v=b.dataset.v; if(v==="true")v=true; else if(v==="false")v=false; prefs[k]=v; salvar(); aplicarTema(); abrirAjustes(); });
+  ["acordar","poente"].forEach(k=>{ $("#aj-"+k).onchange=e=>{ if(e.target.value){ prefs[k]=e.target.value; salvar(); aplicarTema(); } }; });
   $("#aj-ja").onclick=()=>{ progresso.jaPratico=!progresso.jaPratico; salvar(); abrirAjustes(); };
   $("#aj-sino").onclick=()=>sino(true);
   const ai=$("#aj-instalar"); if(ai) ai.onclick=instalar;
   $("#aj-exp").onclick=()=>{
-    const blob=new Blob([JSON.stringify({app:"exercicios-espirituais",versao:1,exportadoEm:new Date().toISOString(),prefs,registros,progresso},null,2)],{type:"application/json"});
+    const blob=new Blob([JSON.stringify({app:"exercicios-espirituais",versao:2,exportadoEm:new Date().toISOString(),prefs,registros,progresso},null,2)],{type:"application/json"});
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`exercicios-${hoje()}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   };
   $("#aj-imp").onchange=e=>{
     const f=e.target.files[0]; if(!f) return;
     f.text().then(t=>{ const d=JSON.parse(t); if(!Array.isArray(d.registros)) throw 0;
       if(!confirm(`Importar ${d.registros.length} registros? Os dados atuais serão substituídos.`)) return;
-      registros=d.registros.filter(r=>r&&r.data&&r.pratica); progresso=d.progresso||progresso; prefs={...prefs,...(d.prefs||{})}; salvar(); toast("Dados importados."); abrirAjustes(); })
+      registros=d.registros.filter(r=>r&&r.data&&r.pratica); progresso={...progresso,...(d.progresso||{})}; prefs={...prefs,...(d.prefs||{})}; salvar(); toast("Dados importados."); abrirAjustes(); })
     .catch(()=>toast("Não consegui ler esse arquivo."));
   };
   $("#aj-apagar").onclick=()=>{ if(confirm("Apagar todos os registros e ajustes deste aparelho? Isso não pode ser desfeito.")){ ["ee-prefs","ee-registros","ee-progresso","ee-sessao"].forEach(k=>store.del(k)); location.reload(); } };
 }
 $("#abrir-ajustes").onclick=abrirAjustes;
 
-/* ================= BOAS-VINDAS ================= */
-function boasVindas(){
-  $("#boasvindas").innerHTML=`<div class="palco" style="max-width:520px">
-    <h1 id="bv-titulo" style="font-size:1.9rem;margin-bottom:14px">Exercícios espirituais</h1>
-    <p class="instr" style="max-width:34ch">Práticas de várias tradições, filosóficas e religiosas, para fazer com ou sem fé.</p>
-    <blockquote class="frase" style="margin:22px 0">“Volta-te para ti mesmo e olha.”<cite style="text-align:center">— Plotino</cite></blockquote>
-    <p style="line-height:1.55;color:var(--muted);font-size:.95rem">${esc(AVISO)}</p>
-    <div class="rodape-sessao" style="flex-direction:column;align-items:center">
-      <button class="btn primario" id="bv-porta">Atravessar a Porta (14 dias)</button>
-      <button class="btn discreto" id="bv-ja">Já pratico — entrar direto</button>
-    </div></div>`;
-  abrirTela("#boasvindas");
+/* ================= PRIMEIRA ABERTURA ================= */
+function boasVindas(passo){
+  passo=passo||1;
+  let html;
+  if(passo===1){
+    html=`<h1 style="font-size:1.9rem;margin-bottom:14px">Exercícios espirituais</h1>
+      <p class="instr" style="max-width:34ch">Práticas de várias tradições, filosóficas e religiosas, para fazer com ou sem fé.</p>
+      <blockquote class="frase" style="margin:22px 0">“Volta-te para ti mesmo e olha.”<cite style="text-align:center">— Plotino</cite></blockquote>
+      <p style="line-height:1.55;color:var(--muted);font-size:.95rem">${esc(AVISO)}</p>
+      <div class="rodape-sessao"><button class="btn primario" id="bv-1">Seguir</button></div>`;
+  } else if(passo===2){
+    html=`<h1 style="font-size:1.6rem;margin-bottom:10px">Qual é a sua porta?</h1>
+      <p class="instr pequena" style="max-width:36ch">Plotino diz que três naturezas sobem: o músico, o amante e o filósofo. Cada uma começa por uma porta diferente. É só uma sugestão.</p>
+      <div class="lista" style="width:100%;max-width:420px;margin-top:14px">${Object.entries(NATUREZAS).map(([k,N])=>`<button class="card" data-nat="${k}"><div><div class="tit">${N.nome}</div><div class="sub">${esc(N.desc)} · começar por ${N.ramos.map(r=>RAMOS[r].nome).join(" e ")}</div></div></button>`).join("")}</div>
+      <div class="rodape-sessao"><button class="btn discreto" data-nat="">Pular</button></div>`;
+  } else {
+    html=`<h1 style="font-size:1.6rem;margin-bottom:10px">Por onde começar</h1>
+      <p class="instr pequena" style="max-width:36ch">A Porta são seis práticas curtas, por 14 dias. Com 10 dias praticados, seguidos ou não, abrem-se os seis ramos.</p>
+      <div class="rodape-sessao" style="flex-direction:column;align-items:center">
+        <button class="btn primario" id="bv-porta">Atravessar a Porta (14 dias)</button>
+        <button class="btn discreto" id="bv-ja">Já pratico — entrar direto</button></div>`;
+  }
+  $("#boasvindas").innerHTML=`<div class="palco" style="max-width:520px">${html}</div>`;
+  if(!$("#boasvindas").classList.contains("aberta")) abrirTela("#boasvindas");
+  const b1=$("#bv-1"); if(b1) b1.onclick=()=>boasVindas(2);
+  $("#boasvindas").querySelectorAll("[data-nat]").forEach(b=>b.onclick=()=>{ prefs.natureza=b.dataset.nat||null; salvar(); boasVindas(3); });
   const fim=ja=>{ prefs.bemvindo=true; if(ja) progresso.jaPratico=true; if(!progresso.portaInicio) progresso.portaInicio=hoje(); salvar(); fecharTela("#boasvindas"); render(); };
-  $("#bv-porta").onclick=()=>fim(false); $("#bv-ja").onclick=()=>fim(true);
+  const bp=$("#bv-porta"); if(bp){ bp.onclick=()=>fim(false); $("#bv-ja").onclick=()=>fim(true); }
 }
 
 /* ================= INSTALAÇÃO E MODO OFFLINE ================= */
@@ -740,14 +1144,13 @@ if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostn
   window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
 }
 if(instalado()) pedirPersistencia();
-const registrarOriginal=registrar;
-registrar=function(...a){ registrarOriginal(...a); pedirPersistencia(); };
 
 /* ================= INÍCIO ================= */
+salvar();
 aplicarTema();
 render();
 oferecerRetomar();
-if(!prefs.bemvindo) boasVindas();
+if(!prefs.bemvindo) boasVindas(1);
 setInterval(()=>{ if(!S) aplicarTema(); },60000);
 </script>
 </body>
