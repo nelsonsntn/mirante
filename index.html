@@ -101,6 +101,11 @@ nav.abas svg{width:22px;height:22px}
 .ficha blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:.85rem;font-family:var(--sans);margin-top:6px}
 .selo{display:inline-block;font-size:.72rem;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);margin-right:4px}
 .cuidado{background:var(--soft);padding:12px 14px;border-radius:12px;line-height:1.55}
+.guia h2{font-size:1.25rem;margin:26px 0 8px}
+.guia p,.guia li{line-height:1.6}
+.guia ul{padding-left:1.1em;margin:0 0 10px}
+.guia li{margin-bottom:6px}
+.guia .intro{font-family:var(--serif);font-size:1.12rem;color:var(--ink)}
 .acoes{display:flex;gap:10px;justify-content:center;margin:28px 0 8px;flex-wrap:wrap}
 .texto{font-family:var(--serif);font-size:1.12rem;line-height:1.65;white-space:pre-wrap;margin:14px 0}
 .texto.original{font-size:1.02rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
@@ -181,6 +186,7 @@ nav.abas svg{width:22px;height:22px}
 <div class="tela" id="sessao" role="dialog" aria-modal="true" aria-label="Sessão"></div>
 <div class="tela" id="ajustes" role="dialog" aria-modal="true" aria-label="Ajustes"></div>
 <div class="tela" id="boasvindas" role="dialog" aria-modal="true" aria-label="Boas-vindas"></div>
+<div class="tela" id="guia" role="dialog" aria-modal="true" aria-label="Como usar o app"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -783,7 +789,7 @@ function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("ver")
 const porId = Object.fromEntries(TEXTOS.map(t=>[t.id,t]));
 
 /* ================= ESTADO ================= */
-let prefs = {som:true,vibra:true,tema:"auto",bemvindo:false,acordar:"06:00",poente:"17:30",natureza:null,avisoFinitude:false, ...store.get("ee-prefs",{})};
+let prefs = {som:true,vibra:true,tema:"auto",bemvindo:false,guiaVisto:false,acordar:"06:00",poente:"17:30",natureza:null,avisoFinitude:false, ...store.get("ee-prefs",{})};
 let registros = store.get("ee-registros",[]);
 let progresso = {portaInicio:null,jaPratico:false,cicloInicio:null,esculpir:null, ...store.get("ee-progresso",{})};
 if(!progresso.cicloInicio){ progresso.cicloInicio=progresso.portaInicio||hoje(); }
@@ -1643,6 +1649,7 @@ function abrirAjustes(){
   const seg=(chave,ops)=>`<div class="seg" role="group">${ops.map(([v,l])=>`<button data-pref="${chave}" data-v="${v}" aria-pressed="${String(prefs[chave])===String(v)}">${l}</button>`).join("")}</div>`;
   $("#ajustes").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
   <div class="wrap"><h1 style="margin-bottom:10px">Ajustes</h1>
+    <div class="opcao"><div>Como usar o app<small>o que há em cada parte e como avançar</small></div><button class="btn peq" id="aj-guia">Abrir</button></div>
     <div class="opcao"><div>Acordar<small>começo da alvorada no app</small></div><input type="time" id="aj-acordar" value="${esc(prefs.acordar)}"></div>
     <div class="opcao"><div>Pôr do sol<small>aproximado, na sua cidade</small></div><input type="time" id="aj-poente" value="${esc(prefs.poente)}"></div>
     <div class="opcao"><div>Sino<small>início e fim das sessões</small></div>${seg("som",[[true,"Ligado"],[false,"Desligado"]])}</div>
@@ -1666,6 +1673,7 @@ function abrirAjustes(){
   ["acordar","poente"].forEach(k=>{ $("#aj-"+k).onchange=e=>{ if(e.target.value){ prefs[k]=e.target.value; salvar(); aplicarTema(); } }; });
   $("#aj-ja").onclick=()=>{ progresso.jaPratico=!progresso.jaPratico; salvar(); abrirAjustes(); };
   $("#aj-sino").onclick=()=>sino(true);
+  $("#aj-guia").onclick=abrirGuia;
   const ai=$("#aj-instalar"); if(ai) ai.onclick=instalar;
   $("#aj-exp").onclick=()=>{
     const blob=new Blob([JSON.stringify({app:"exercicios-espirituais",versao:2,exportadoEm:new Date().toISOString(),prefs,registros,progresso},null,2)],{type:"application/json"});
@@ -1708,8 +1716,65 @@ function boasVindas(passo){
   if(!$("#boasvindas").classList.contains("aberta")) abrirTela("#boasvindas");
   const b1=$("#bv-1"); if(b1) b1.onclick=()=>boasVindas(2);
   $("#boasvindas").querySelectorAll("[data-nat]").forEach(b=>b.onclick=()=>{ prefs.natureza=b.dataset.nat||null; salvar(); boasVindas(3); });
-  const fim=ja=>{ prefs.bemvindo=true; if(ja) progresso.jaPratico=true; if(!progresso.portaInicio) progresso.portaInicio=hoje(); salvar(); fecharTela("#boasvindas"); render(); };
+  const fim=ja=>{ prefs.bemvindo=true; if(ja) progresso.jaPratico=true; if(!progresso.portaInicio) progresso.portaInicio=hoje(); salvar(); fecharTela("#boasvindas"); render(); abrirGuia(); };
   const bp=$("#bv-porta"); if(bp){ bp.onclick=()=>fim(false); $("#bv-ja").onclick=()=>fim(true); }
+}
+
+/* ================= COMO USAR ================= */
+function abrirGuia(){
+  if(!prefs.guiaVisto){ prefs.guiaVisto=true; salvar(); }
+  $("#guia").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
+  <div class="wrap guia"><h1 style="margin-bottom:12px">Como usar o app</h1>
+    <p class="intro">Pouco por dia, todos os dias. O app sugere uma prática para cada momento; você pode aceitar, trocar ou escolher outra.</p>
+
+    <h2>Hoje</h2>
+    <ul>
+      <li><b>Agora</b> mostra a prática sugerida para este momento do dia (alvorada, dia, poente ou noite). Toque nela para começar. Se não servir, use “trocar sugestão”.</li>
+      <li><b>Pequenos gestos</b> são os hábitos curtos: três respirações ao acordar, uma linha sobre o dia à noite e, depois da Porta, as três luzes.</li>
+      <li><b>Com você hoje</b> reúne o que você se propôs ontem e o que escreveu nas práticas de hoje, para levar ao longo do dia.</li>
+      <li><b>Esta semana</b> marca os dias em que você praticou. Se um dia falhar, não há castigo: é só voltar.</li>
+      <li>No fim da página: <b>Tirar uma carta</b> (uma prática ao acaso, para ocasiões especiais), <b>Trilhas</b> e <b>Juntos</b>.</li>
+    </ul>
+
+    <h2>A Porta</h2>
+    <p>Todo mundo começa por seis práticas curtas, distribuídas em 14 dias. Com 10 dias praticados, seguidos ou não, abrem-se os seis ramos. Quem já tem prática pode abrir a Porta direto, em Ajustes → Já pratico.</p>
+
+    <h2>Uma sessão</h2>
+    <ul>
+      <li>Em Agora, um toque já começa a sessão. Nas listas, o toque abre antes a ficha, que explica a prática e de onde ela vem.</li>
+      <li>Durante a sessão, o sino e a vibração marcam o início, as trocas e o fim, para que dê para praticar de olhos fechados. Dá para pausar ou encerrar quando quiser.</li>
+      <li>Se o app fechar no meio, ele oferece retomar de onde parou, no mesmo dia.</li>
+      <li>No fim, há espaço para escrever. O campo <b>Amanhã, vou…</b> pede um ato concreto, que volta no dia seguinte em “Com você hoje”.</li>
+    </ul>
+
+    <h2>Caminho</h2>
+    <ul>
+      <li>O mapa mostra a Porta no centro, os seis ramos como raios (Atenção, Liberdade, Coração, Finitude, Beleza e Leitura) e três degraus como anéis: Purificação, Iluminação e Simplificação.</li>
+      <li>Cada degrau de um ramo se abre com cinco sessões do degrau anterior nesse ramo. Quem já pratica pode abrir antes, na página do ramo.</li>
+      <li>Nenhuma subida sem descida: subir um degrau também abre uma prática do Coração, voltada aos outros.</li>
+      <li><b>A subida</b> não tem práticas próprias: ela lê o caminho que você já fez.</li>
+      <li><b>Trilhas temáticas</b> são sequências de alguns dias, sem bloqueio. A trilha em curso aparece no topo de Hoje.</li>
+      <li><b>Juntos</b> traz práticas em dupla e em grupo: um aparelho marca os tempos, os turnos e sorteia as perguntas.</li>
+    </ul>
+
+    <h2>Caderno</h2>
+    <p>Tudo o que você escreve fica aqui, com filtros por prática. O caderno é para usar, não para mostrar.</p>
+
+    <h2>Estante</h2>
+    <p>O texto do dia, a biblioteca, com cada texto também no original, e as frases que aparecem em Hoje.</p>
+
+    <h2>Ajustes</h2>
+    <ul>
+      <li>Informe a hora em que você acorda e a do pôr do sol: elas definem os momentos do dia, as sugestões e o tema escuro à noite.</li>
+      <li>Sino, vibração, tema e a sua porta de entrada (músico, amante ou filósofo).</li>
+      <li>Os dados ficam só neste aparelho. Use <b>Exportar</b> de vez em quando para guardar uma cópia, e <b>Importar</b> para levá-la a outro aparelho.</li>
+      <li><b>Instalar no aparelho</b> cria um ícone na tela inicial, e o app passa a funcionar sem internet.</li>
+    </ul>
+
+    <p class="cuidado" style="margin-top:24px">Qualquer prática pode ser pulada. Este guia fica sempre em Ajustes → Como usar o app.</p>
+    <div class="acoes"><button class="btn primario" data-fechar>Entendi</button></div>
+  </div>`;
+  if(!$("#guia").classList.contains("aberta")) abrirTela("#guia");
 }
 
 /* ================= INSTALAÇÃO E MODO OFFLINE ================= */
@@ -1757,6 +1822,7 @@ aplicarTema();
 render();
 oferecerRetomar();
 if(!prefs.bemvindo) boasVindas(1);
+else if(!prefs.guiaVisto) abrirGuia();
 setInterval(()=>{ if(!S) aplicarTema(); },60000);
 </script>
 </body>
