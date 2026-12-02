@@ -475,6 +475,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-02", titulo:"Nasce o Largo, a praça de todos os apps", itens:[
+    "O Largo reúne todos os apps num lugar só: Clareira, Mirante, Coxia, Oficina, Varanda, Claraboia e Galpão, com uma pergunta rápida para ajudar a escolher por onde começar e as novidades de todos juntas. Fica em nelsonsntn.github.io/largo.",
+    "Nos ajustes (⚙) há agora um item para voltar ao Largo."]},
   {"id": "2026-12-01", "titulo": "Nova seção: Notícias", "itens": ["Nova seção Notícias nos ajustes (⚙), com o que mudou em cada atualização.", "Quando houver novidade, aparece um ponto no ⚙ e, uma vez, um aviso discreto no pé da tela."]},
   {"id": "2026-11-28-c", "titulo": "Novo nome e novo visual", "itens": ["O app passou a se chamar Mirante, com novo endereço.", "Visual da família de apps: abas no alto, práticas em cartas e fundo verde claro, que muda de leve com o momento do dia.", "As práticas e o seu caminho continuam os mesmos."]},
   {"id": "2026-11-28-b", "titulo": "Simplificação, A subida, trilhas e Juntos", "itens": ["12 práticas de Simplificação, com pacto de 7, 21 ou 40 dias.", "A subida: a escada longa, que lê o caminho que você já fez.", "8 trilhas temáticas, sem bloqueio, no alto do Hoje.", "Juntos: 10 práticas para fazer com outra pessoa, com turnos, acordos e perguntas sorteadas.", "Seu manual: exporte o que escreveu em um arquivo de texto."]},
@@ -1966,6 +1969,7 @@ function abrirAjustes(){
   $("#ajustes").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div>
   <div class="wrap"><h1 style="margin-bottom:10px">Ajustes</h1>
     <div class="opcao"><div>Notícias<small class="fni-sub">${esc(fNotiResumo())}</small></div><button class="btn peq f-noti-ponto" onclick="fNoticias()">Abrir</button></div>
+    <div class="opcao"><div>Largo<small>Todos os apps num lugar só</small></div><button class="btn peq" onclick="location.href='https://nelsonsntn.github.io/largo/'">← Ir</button></div>
     <div class="opcao"><div>Como usar o app<small>o que há em cada parte e como avançar</small></div><button class="btn peq" id="aj-guia">Abrir</button></div>
     <div class="opcao"><div>Acordar<small>começo da alvorada no app</small></div><input type="time" id="aj-acordar" value="${esc(prefs.acordar)}"></div>
     <div class="opcao"><div>Pôr do sol<small>aproximado, na sua cidade</small></div><input type="time" id="aj-poente" value="${esc(prefs.poente)}"></div>
