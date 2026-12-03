@@ -113,6 +113,7 @@ nav.abas svg{width:22px;height:22px}
 .ficha .meta{color:var(--muted);font-size:.85rem}
 .ficha .umafrase{font-family:var(--serif);font-size:1.15rem;margin:16px 0;line-height:1.5}
 .ficha h3{font-size:.75rem;font-family:var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:22px 0 6px}
+.mais-dia{margin-top:26px;border-style:dashed}
 .ficha p,.ficha li{line-height:1.55}
 .ficha blockquote{margin:8px 0;padding:10px 14px;border-left:3px solid var(--accent);background:var(--surface);font-family:var(--serif);font-size:1.05rem;line-height:1.55;border-radius:0 10px 10px 0}
 .ficha blockquote cite{display:block;font-style:normal;color:var(--muted);font-size:.85rem;font-family:var(--sans);margin-top:6px}
@@ -407,7 +408,7 @@ function fFechar(){ const d = document.getElementById("f-ficha"); if(d && d.open
      toca ao trocar de aba (.f-abas button, .tabs [role=tab]) ou com fSomTransicao().
      Ajustes: fSomAlternar() liga/desliga; fSomEstado() devolve "Ligado"/"Desligado";
      elementos .fsom-estado recebem o texto. A escolha vale para todos os apps
-     (localStorage "familia-som", mesmo endereço nelsonsntn.github.io).
+     (localStorage "familia-som", mesmo endereço clarejo.com.br).
    ===================================================================== */
 (function(){
 const N={D3:146.83,E3:164.81,A3:220,D4:293.66,E4:329.63,Fs4:369.99,A4:440,B4:493.88,D5:587.33,Fs5:739.99,A5:880,D6:1174.66,A6:1760};
@@ -709,8 +710,17 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-endereco", titulo:"Endereço novo: clarejo.com.br", itens:[
+    "Os apps da família ganharam casa própria. Agora o Mirante fica em clarejo.com.br/mirante, e o endereço antigo continua funcionando: ele traz você para cá.",
+    "Por ser um endereço novo, o navegador o trata como outro site: o que você tinha salvo no endereço antigo não veio junto, e o percurso recomeça aqui.",
+    "Se você tinha instalado o app no celular, abra clarejo.com.br/mirante e instale de novo. Depois pode apagar o ícone antigo."
+  ]},
+  {id:"2026-12-03-b", titulo:"Um Hoje mais leve", itens:[
+    "O Hoje agora mostra só o que é do dia: a sugestão de agora, os pequenos gestos, o que está com você hoje e a semana.",
+    "Tirar uma carta, os ramos, as trilhas, os retiros e Juntos foram para Acrescentar ao dia, no fim do Hoje. Também continuam no Caminho."
+  ]},
   {id:"2026-12-03-retiros", titulo:"Retiros: o Dia de recolhimento", itens:[
-    "Nova seção Retiros, no Caminho e no botão Retiros do Hoje: para quando sobra tempo, como férias, um feriado ou uma tarde inteira.",
+    "Nova seção Retiros, no Caminho: para quando sobra tempo, como férias, um feriado ou uma tarde inteira.",
     "O primeiro é o Dia de recolhimento: uma manhã, uma tarde ou um dia inteiro organizado em horas, como os pitagóricos faziam, da caminhada da manhã à leitura da noite.",
     "Durante o retiro, o Hoje mostra o plano do dia. O que passar sem ser feito, simplesmente passou. Dá para interromper a qualquer momento.",
     "Práticas novas: Relembrar o ontem, Antever o dia, Caminhada longa, Leitura inteira, Ler em voz alta, Cópia longa, Caderno de retiro, Trabalho com as mãos, Silêncio do meio-dia e A volta.",
@@ -1710,6 +1720,7 @@ document.addEventListener("click",e=>{
   const tv=e.target.closest("[data-trilha-ver]"); if(tv){ abrirTrilha(tv.dataset.trilhaVer); return; }
   if(e.target.closest("[data-trilhas]")){ irPara("caminho"); setTimeout(()=>{ const s=[...document.querySelectorAll(".secao")].find(x=>x.textContent.includes("Trilhas")); if(s) s.scrollIntoView(); },50); return; }
   if(e.target.closest("[data-juntos]")){ abrirJuntos(); return; }
+  if(e.target.closest("[data-mais]")){ abrirMais(); return; }
   const rv=e.target.closest("[data-retiro-ver]"); if(rv){ abrirRetiro(rv.dataset.retiroVer); return; }
   if(e.target.closest("[data-retiros]")){ irPara("caminho"); setTimeout(()=>{ const s=[...document.querySelectorAll(".secao")].find(x=>x.textContent.trim()==="Retiros"); if(s) s.scrollIntoView(); },50); return; }
 });
@@ -1785,14 +1796,6 @@ function renderHoje(){
   const tmA=terAMaoAtiva();
   if(tmA){ const n=(tmA.marcas||{})[hoje()]||0; comVoce.push(`<p>${esc(tmA.frase)}</p><span class="rot">ter à mão · ${n} de 3 hoje · <button class="btn discreto peq" id="lembrei" style="padding:0">lembrei agora</button>${diasEntre(tmA.inicio,hoje())>=6?` · <button class="btn discreto peq" data-abrir="leitura-ter-a-mao" style="padding:0">fechar a semana</button>`:""}</span>`); }
   if(paraAmanha.length) comVoce.push(`<p style="font-size:.95rem;color:var(--muted)">Para amanhã: ${paraAmanha.map(esc).join(" · ")}</p>`);
-  let portaInfo="", lista="";
-  if(!portaConcluida()){
-    const n=diasPorta().length;
-    portaInfo=`<div class="secao">A Porta</div><p style="margin:0;color:var(--muted)">${n} de 10 dias praticados. Não precisam ser seguidos.</p><div class="progresso" aria-hidden="true"><i style="width:${n*10}%"></i></div>`;
-    lista=`<div class="secao">Práticas da Porta</div><div class="f-mao mini">${ORDEM_PORTA.map(id=>cartaMirante(id,{fechada:false})).join("")}</div>`;
-  } else {
-    lista=`<div class="secao">Ramos</div><div class="f-mao mini">${ORDEM_RAMOS.map(cartaRamo).join("")}${fCarta({c:"var(--porta)",icone:ICO.porta,naipe:"Porta",titulo:"A Porta",meta:"as seis práticas de entrada",acao:"abrirFicha('__porta')"})}</div>`;
-  }
   $("#aba-hoje").innerHTML=`
     <div class="saudacao"><h1>${SAUDACAO[m]}</h1><span class="data">${esc(dataTxt)}</span></div>
     <blockquote class="frase">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>
@@ -1810,15 +1813,37 @@ function renderHoje(){
       <div class="txt">${ul?`Uma linha <small>${esc(ul.campos.linha)}</small>`:`<label for="linha">Uma linha <small>sobre o seu dia, à noite</small></label><input id="linha" class="linha-input" maxlength="200" placeholder="Escreva e toque Enter" enterkeyhint="done">`}</div></div>
     ${comVoce.length?`<div class="secao">Com você hoje</div><div class="comvoce">${comVoce.join("")}</div>`:""}
     <div class="secao">Esta semana</div><div class="semana">${sem}</div>${gentil}
-    <div class="acoes" style="margin:22px 0 0"><button class="btn" id="abrir-tiragem">Tirar uma carta</button><button class="btn" data-retiros="1">Retiros</button><button class="btn" data-trilhas="1">Trilhas</button><button class="btn" data-juntos="1">Juntos</button></div>
-    ${portaInfo}${lista}
+    <button class="card mais-dia" data-mais="1"><div><div class="tit">＋ Acrescentar ao dia</div><div class="sub">uma carta ao acaso, ${portaConcluida()?"uma prática de um ramo":"uma prática da Porta"}, uma trilha, um retiro, juntos</div></div></button>
   `;
   const li=$("#linha"); if(li) li.addEventListener("keydown",e=>{ if(e.key==="Enter"&&li.value.trim()){ registrar("porta-uma-linha",{linha:li.value.trim()},0,""); toast("Linha guardada no seu fio."); renderHoje(); } });
   $("#aba-hoje").querySelector('[data-gesto="resp"]').onclick=()=>{ if(!feitoHoje("porta-tres-respiracoes")){ registrar("porta-tres-respiracoes",{},30,""); toast("Três respirações marcadas."); } renderHoje(); };
   $("#aba-hoje").querySelectorAll("[data-luz]").forEach(b=>b.onclick=()=>{ const k=b.dataset.luz; if(luzesFeitas.includes(k)){ iniciarSessao("beleza-tres-luzes",{luz:k}); return; } iniciarSessao("beleza-tres-luzes",{luz:k}); });
   const tc=$("#trocar"); if(tc) tc.onclick=()=>{ trocas++; renderHoje(); };
   const lb=$("#lembrei"); if(lb) lb.onclick=()=>{ lembrarFrase(); renderHoje(); };
-  $("#abrir-tiragem").onclick=abrirTiragem;
+}
+/* Acrescentar ao dia: o que não é do dia sai do Hoje e fica aqui */
+function abrirMais(){
+  const ta=trilhaAtiva(), er=retiroEstado();
+  const praticas = portaConcluida()
+    ? `<h3>Uma prática de um ramo</h3><div class="f-mao mini">${ORDEM_RAMOS.map(cartaRamo).join("")}${fCarta({c:"var(--porta)",icone:ICO.porta,naipe:"Porta",titulo:"A Porta",meta:"as seis práticas de entrada",acao:"abrirFicha('__porta')"})}</div>`
+    : `<h3>Uma prática da Porta</h3><p class="meta">${diasPorta().length} de 10 dias praticados. Não precisam ser seguidos.</p><div class="f-mao mini">${ORDEM_PORTA.map(id=>cartaMirante(id,{fechada:false})).join("")}</div>`;
+  $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div><div class="wrap ficha">
+    <h2>Acrescentar ao dia</h2>
+    <p class="umafrase">O Hoje já basta. Isto é para quando quiser mais: uma prática a mais, ou começar algo que dura alguns dias.</p>
+    <h3>Ao acaso</h3>
+    <button class="card" id="mais-carta"><div><div class="tit">Tirar uma carta</div><div class="sub">uma prática ao acaso, pelo tempo que você tem ou pela ocasião</div></div></button>
+    ${praticas}
+    <h3>Trilhas temáticas</h3>
+    ${ta?`<p class="cuidado">Em curso: ${esc(ta.T.nome)}, dia ${ta.dia+1} de ${ta.T.dias.length}.</p>`:""}
+    <div class="lista">${Object.entries(TRILHAS).map(([k,T])=>`<button class="card" data-trilha-ver="${k}"><div><div class="tit" style="font-size:1.05rem">${esc(T.nome)}</div><div class="sub">${T.dias.length} dias · ${esc(T.desc)}</div></div></button>`).join("")}</div>
+    <h3>Retiros</h3>
+    ${er?`<p class="cuidado">${er.futuro?"Marcado":"Em curso"}: ${esc(er.R.nome)}${er.futuro?", "+dataCurta(er.inicio):""}.</p>`:""}
+    <div class="lista">${Object.entries(RETIROS).map(([k,R])=>`<button class="card ramo" style="--c:var(--retiro)" data-retiro-ver="${k}"><div><div class="tit" style="font-size:1.05rem">${esc(R.nome)}</div><div class="sub">${esc(R.desc)}</div></div></button>`).join("")}</div>
+    <h3>Juntos</h3>
+    <button class="card" data-juntos="1"><div><div class="tit" style="font-size:1.05rem">Práticas em dupla e em grupo</div><div class="sub">Um aparelho marca os tempos, os turnos e sorteia perguntas.</div></div></button>
+  </div>`;
+  abrirTela("#ficha");
+  $("#mais-carta").onclick=()=>{ fecharTela("#ficha"); abrirTiragem(); };
 }
 
 /* ================= FICHA, RAMO, TEXTO ================= */
@@ -2501,7 +2526,7 @@ function abrirAjustes(){
   <div class="wrap"><h1 style="margin-bottom:10px">Ajustes</h1>
     <div class="opcao"><div>Sons de abertura e de troca de aba<small>Vale para todos os apps</small></div><button class="btn peq" onclick="fSomAlternar()"><span class="fsom-estado">${fSomEstado()}</span></button></div>
     <div class="opcao"><div>Notícias<small class="fni-sub">${esc(fNotiResumo())}</small></div><button class="btn peq f-noti-ponto" onclick="fNoticias()">Abrir</button></div>
-    <div class="opcao"><div>Largo<small>Todos os apps num lugar só</small></div><button class="btn peq" onclick="location.href='https://nelsonsntn.github.io/largo/'">← Ir</button></div>
+    <div class="opcao"><div>Largo<small>Todos os apps num lugar só</small></div><button class="btn peq" onclick="location.href='https://clarejo.com.br/largo/'">← Ir</button></div>
     <div class="opcao"><div>Como usar o app<small>o que há em cada parte e como avançar</small></div><button class="btn peq" id="aj-guia">Abrir</button></div>
     <div class="opcao"><div>Acordar<small>começo da alvorada no app</small></div><input type="time" id="aj-acordar" value="${esc(prefs.acordar)}"></div>
     <div class="opcao"><div>Pôr do sol<small>aproximado, na sua cidade</small></div><input type="time" id="aj-poente" value="${esc(prefs.poente)}"></div>
@@ -2590,7 +2615,7 @@ function abrirGuia(){
       <li><b>Pequenos gestos</b> são os hábitos curtos: três respirações ao acordar, uma linha sobre o dia à noite e, depois da Porta, as três luzes.</li>
       <li><b>Com você hoje</b> reúne o que você se propôs ontem e o que escreveu nas práticas de hoje, para levar ao longo do dia.</li>
       <li><b>Esta semana</b> marca os dias em que você praticou. Se um dia falhar, não há castigo: é só voltar.</li>
-      <li>No fim da página: <b>Tirar uma carta</b> (uma prática ao acaso, para ocasiões especiais), <b>Trilhas</b> e <b>Juntos</b>.</li>
+      <li>O Hoje mostra só o que é do dia. No fim da página, <b>Acrescentar ao dia</b> reúne o resto: tirar uma carta (uma prática ao acaso, para ocasiões especiais), as práticas dos ramos, as trilhas, os retiros e Juntos.</li>
     </ul>
 
     <h2>A Porta</h2>
