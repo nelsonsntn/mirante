@@ -23,7 +23,7 @@
   --sans: "Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --raio: 14px;
   --bg:#e4eee1; --surface:#f6faf4; --ink:#232a22; --muted:#5d6a58; --line:#c9d8c4; --accent:#7a5a2e; --accent-ink:#fff; --soft:#d6e5d1;
-  --atencao:#4b5aa8; --liberdade:#b0603e; --coracao:#c46a6a; --finitude:#5d6b78; --beleza:#a8842c; --leitura:#6b7a3c; --porta:#b8a888;
+  --atencao:#4b5aa8; --liberdade:#b0603e; --coracao:#c46a6a; --finitude:#5d6b78; --beleza:#a8842c; --leitura:#6b7a3c; --porta:#b8a888; --retiro:#4f86b0;
 }
 /* o verde muda um pouco com a hora: mais quente na alvorada e no poente */
 html[data-momento="alvorada"]{ --bg:#e8eedf; --surface:#f8faf3; --soft:#dde6cf; --accent:#8a5a3f; }
@@ -31,7 +31,7 @@ html[data-momento="dia"]{ --bg:#e4eee1; --surface:#f6faf4; --soft:#d6e5d1; --acc
 html[data-momento="poente"]{ --bg:#e7ecd9; --surface:#f8f9f0; --soft:#dde3c6; --accent:#8a5a1e; }
 html[data-tema="escuro"]{
   --bg:#151c17; --surface:#1f2a22; --ink:#e6ebe3; --muted:#a3b09f; --line:#334237; --accent:#c9a26a; --accent-ink:#1b1b1b; --soft:#26332a;
-  --atencao:#8e9be0; --liberdade:#e09272; --coracao:#e79a9a; --finitude:#9fb0c0; --beleza:#d8b860; --leitura:#a7b874; --porta:#cbbd9c;
+  --atencao:#8e9be0; --liberdade:#e09272; --coracao:#e79a9a; --finitude:#9fb0c0; --beleza:#d8b860; --leitura:#a7b874; --porta:#cbbd9c; --retiro:#8fbfe2;
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-text-size-adjust:100%}
@@ -147,6 +147,17 @@ nav.abas svg{width:22px;height:22px}
 .alternar button[aria-pressed="true"],.chips button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
 .rodape-sessao{display:flex;gap:10px;justify-content:center;margin-top:24px;flex-wrap:wrap}
 .fim-frase{font-family:var(--serif);font-size:1.3rem;line-height:1.5;max-width:30ch;margin:0 auto 24px}
+/* ---------- retiros: a linha do dia ---------- */
+.ret-cab{border-left:4px solid var(--retiro);padding:2px 0 2px 12px;margin:14px 0 6px}
+.ret-cab .k{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--retiro);font-weight:600}
+.ret-cab .t{font-family:var(--serif);font-size:1.25rem;margin-top:2px}
+.ret-bloco{font-size:.78rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 4px;display:flex;gap:8px}
+.ret-item{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:var(--raio);border:1px solid transparent}
+.ret-item .nm{flex:1;line-height:1.35}
+.ret-item .nm small{display:block;color:var(--muted);font-size:.85rem}
+.ret-item.feito .nm{color:var(--muted)}
+.ret-item.agora{background:var(--surface);border:2px solid var(--retiro)}
+.ret-item .marca{width:26px;text-align:center;color:var(--retiro);font-weight:700}
 .leitura-txt{font-family:var(--serif);font-size:1.12rem;line-height:1.65;white-space:pre-wrap;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:16px;margin:10px 0;width:100%}
 .reg{background:var(--surface);border:1px solid var(--line);border-radius:var(--raio);padding:14px 16px}
 .reg .cab{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--muted)}
@@ -698,6 +709,12 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-03-retiros", titulo:"Retiros: o Dia de recolhimento", itens:[
+    "Nova seção Retiros, no Caminho e no botão Retiros do Hoje: para quando sobra tempo, como férias, um feriado ou uma tarde inteira.",
+    "O primeiro é o Dia de recolhimento: uma manhã, uma tarde ou um dia inteiro organizado em horas, como os pitagóricos faziam, da caminhada da manhã à leitura da noite.",
+    "Durante o retiro, o Hoje mostra o plano do dia. O que passar sem ser feito, simplesmente passou. Dá para interromper a qualquer momento.",
+    "Práticas novas: Relembrar o ontem, Antever o dia, Caminhada longa, Leitura inteira, Ler em voz alta, Cópia longa, Caderno de retiro, Trabalho com as mãos, Silêncio do meio-dia e A volta.",
+    "A Três luzes ganhou uma pergunta para cada hora: de onde vem a luz? Onde está a sua sombra? O que este dia iluminou?"]},
   {id:"2026-12-03-sons", titulo:"Um som para abrir", itens:[
     "Agora o Mirante tem som próprio ao abrir: um sopro e uma taça de vidro que soa e some devagar. Ao trocar de aba, um sopro de ar.",
     "Cada app da família tem a sua nota, e todas formam um mesmo acorde. No Largo, elas tocam juntas.",
@@ -1267,6 +1284,265 @@ const TRILHAS={
 };
 function trilhaAtiva(){ const t=progresso.trilha; if(!t||!TRILHAS[t.id]) return null; const d=diasEntre(t.inicio,hoje()); const T=TRILHAS[t.id]; if(d>=T.dias.length) return null; return {...t,T,dia:d}; }
 
+/* ---------- Retiros (dossiê v4 · fichas-retiros · desenho-retiros) ---------- */
+const PERG_LUZ={alvorada:"De onde vem a luz?","meio-dia":"Onde está a sua sombra?",poente:"O que este dia iluminou?"};
+const R_=(o)=>({lugar:"Retiros", mom:[], retiro:true, ...o});
+Object.assign(PRATICAS,{
+  "retiro-relembrar-ontem": R_({nome:"Relembrar o ontem", movimento:"retornar", momento:"ao acordar, ainda deitado", minutos:5, duracoes:[5,10], mecanica:"cronometro", escuro:true,
+    frase:"Antes de levantar, lembrar o dia de ontem na ordem em que aconteceu.",
+    origem:"Um costume atribuído aos pitagóricos, contado por Jâmblico por volta do ano 300.",
+    fonte:[["atestado","Jâmblico, Vida pitagórica 165"]],
+    trecho:["Não se levantava da cama antes de relembrar o que acontecera ontem. Tentava retomar no pensamento o que disse primeiro, o que ouviu, o que mandou fazer em casa ao se levantar; e depois, o segundo, e o terceiro. E se tinha mais tempo ao acordar, fazia o mesmo com o anteontem.","Jâmblico, Vida pitagórica 165"],
+    passos:["Ainda deitado, volte ao começo de ontem: qual foi a primeira coisa que você disse? E ouviu?","Siga em ordem: quem você encontrou primeiro, depois quem, o que se falou.","Quando a ordem se perder, não force. Volte ao último ponto claro e siga dali.","Se tiver mais tempo, faça o mesmo com anteontem."],
+    nota:"É um exercício de memória, não de julgamento. O julgamento fica para o Exame da noite.",
+    instr:"Volte ao começo de ontem. O que você disse primeiro? O que ouviu? Quem encontrou? Siga em ordem. Perdeu o fio, volte ao último ponto claro.",
+    semAto:true, fim:"Pronto. Agora levante."}),
+  "retiro-antever-dia": R_({nome:"Antever o dia", movimento:"sair", momento:"manhã, logo depois de levantar", minutos:3, mecanica:"caderno",
+    frase:"De manhã, ter claro o que se vai fazer; à noite, fazer as contas.",
+    origem:"A mesma regra pitagórica, na forma de um par: manhã e noite.",
+    fonte:[["atestado","Jâmblico, Vida pitagórica 256"]],
+    trecho:["Não fazer nada sem antes ter pensado, nem nada de que não se possa prestar contas: de manhã, ter à mão o que se deve fazer; à noite, contar o que se fez.","Jâmblico, Vida pitagórica 256"],
+    passos:["Olhe o plano do dia.","Escolha uma coisa que você quer fazer com cuidado especial hoje.","Escolha uma pessoa a quem você vai dar atenção hoje (pode ser alguém distante: uma carta, uma ligação)."],
+    instr:"De manhã, ter à mão o que se deve fazer.",
+    campos:[["cuidado","Uma coisa que vou fazer com cuidado hoje","input"],["pessoa","Uma pessoa a quem vou dar atenção hoje","input"]],
+    semAto:true, fim:"À noite, o Exame pergunta como foi."}),
+  "retiro-caminhada-longa": R_({nome:"Caminhada longa", movimento:"sair", momento:"manhã, sozinho; fim de tarde, com alguém", minutos:45, duracoes:[30,45,60,90], mecanica:"cronometro",
+    frase:"De manhã, caminhar sozinho antes de falar com alguém; no fim da tarde, caminhar com alguém.",
+    origem:"Os pitagóricos faziam duas caminhadas por dia, contadas por Jâmblico. Plínio, de férias na Toscana, caminhava várias vezes por dia.",
+    fonte:[["atestado","Jâmblico, Vida pitagórica 96–97"],["atestado","Plínio, Cartas IX, 36"]],
+    trecho:["Faziam as caminhadas da manhã sozinhos, em lugares de calma, pois achavam que não se devia encontrar ninguém antes de pôr em ordem a própria alma. Ser empurrado para a multidão logo ao levantar é tumulto.","Jâmblico, Vida pitagórica 96"],
+    trecho2:["No fim da tarde, caminhavam de novo, não sozinhos como de manhã, mas de dois em dois ou de três em três, relembrando o que tinham aprendido.","Jâmblico, Vida pitagórica 97"],
+    passos:["De manhã, saia sem fone e sem combinar nada com ninguém.","Nos primeiros dez minutos, só ande e olhe.","Depois, se quiser, leve uma pergunta: a linha da leitura do dia, ou a intenção do retiro.","No fim da tarde, convide alguém. Cada um conta uma coisa do dia que valeu a pena. Se a conversa morrer, caminhem calados."],
+    instr:"Caminhe. Nos primeiros dez minutos, só ande e olhe. Celular no bolso: um sino marca o fim.",
+    campoFinal:["vi","Uma coisa que você viu"],
+    cuidado:"Em lugar desconhecido, avise alguém por onde vai. Leve água.", semAto:true, fim:"Ser empurrado para a multidão logo ao levantar é tumulto."}),
+  "retiro-leitura-inteira": R_({nome:"Leitura inteira", movimento:"retornar", momento:"manhã ou tarde", minutos:30, mecanica:"leitura",
+    frase:"Ler um texto inteiro, devagar, durante o retiro.",
+    origem:"A Leitura lenta, esticada no tempo. Os pitagóricos liam juntos todas as noites, e Plínio fazia ler um livro durante o jantar.",
+    fonte:[["atestado","Jâmblico, Vida pitagórica 99; Plínio, Cartas IX, 36"],["adaptação","o texto escolhido para o retiro, lido em quatro tempos"]],
+    passos:["Leia o texto do retiro duas vezes: a primeira para entender, a segunda devagar.","Volte à frase que prendeu você.","Responda: o que o texto pede de você hoje?","Fique um pouco em silêncio."],
+    fim:"A leitura fica na casca; a meditação, no miolo."}),
+  "retiro-voz-alta": R_({nome:"Ler em voz alta", movimento:"sair", momento:"depois da última refeição", minutos:15, mecanica:"vozalta",
+    frase:"Ler um texto em voz alta, sozinho ou para alguém, devagar e com atenção.",
+    origem:"A leitura em voz alta era o modo normal de ler na Antiguidade. Os pitagóricos liam juntos depois do jantar; Plínio lia em voz alta “não tanto pela voz quanto pela digestão”.",
+    fonte:[["atestado","Jâmblico, Vida pitagórica 99; Plínio, Cartas IX, 36"]],
+    trecho:["Depois do jantar havia leitura. Era costume que o mais novo lesse e o mais velho decidisse o que ler e como.","Jâmblico, Vida pitagórica 99"],
+    passos:["Leia em voz alta, mais devagar do que pareceria natural.","Pare nas vírgulas. Respire nos pontos.","Se houver alguém: quem lê é o mais novo; quem escolhe o trecho é o mais velho. Depois, cada um diz uma frase que ficou."],
+    instr:"Leia em voz alta, mais devagar do que pareceria natural. Pare nas vírgulas; respire nos pontos. Se houver alguém, lê o mais novo.",
+    semAto:true, fim:"Era costume que o mais novo lesse e o mais velho escolhesse o que ler."}),
+  "retiro-copia-longa": R_({nome:"Cópia longa", movimento:"permanecer", momento:"manhã ou tarde", minutos:40, mecanica:"copiar",
+    frase:"Copiar à mão, devagar, um texto inteiro ou uma parte longa.",
+    origem:"A prática Copiar à mão, esticada. Copiar era um dos trabalhos centrais dos mosteiros e das escolas antigas. Marino conta que Proclo escrevia cerca de setecentas linhas por dia: uma curiosidade, não uma meta.",
+    fonte:[["adaptação","Copiar à mão (Leitura), com mais tempo"]],
+    passos:["Caderno de papel e uma caneta de que você goste.","Copie o texto do retiro, sem pressa. Se errar, risque e siga.","A cada parágrafo, pare e releia o que copiou.","No fim, uma frase sua."],
+    nota:"Não é caligrafia. É uma forma de ler com a mão.", fim:"Não é caligrafia: é ler com a mão."}),
+  "retiro-caderno": R_({nome:"Caderno de retiro", movimento:"retornar", momento:"tarde", minutos:20, mecanica:"caderno", checaSou:true, papel:true,
+    frase:"Uma página sobre o que o dia de retiro está mostrando.",
+    origem:"Os antigos andavam com tabuinhas para anotar. Plínio as levava até à caça.",
+    fonte:[["atestado","Plínio, Cartas IX, 36"],["adaptação","a página diária"]],
+    trecho:["Às vezes caço, mas não sem as tabuinhas: assim, mesmo sem pegar nada, trago alguma coisa.","Plínio, Cartas IX, 36"],
+    passos:["Escreva por 20 minutos sem parar, sem reler, sem corrigir.","Se não souber por onde começar, use a pergunta sorteada (ou troque).","Termine com um ato para amanhã."],
+    nota:"O caderno não é diário de si, é diário do que aconteceu: atos, coisas vistas, pessoas.",
+    instr:"Escreva sobre atos, coisas vistas e pessoas, não sobre “como eu sou”.",
+    sorteio:["pergunta",["O que eu vi hoje que normalmente não veria?","Do que eu senti falta? Do que não senti?","O que a leitura de hoje disse sobre a minha vida?","Quem esteve na minha cabeça hoje? Por quê?","O que eu quero levar destes dias de volta?"]],
+    campos:[["pergunta","Para começar","input"],["pagina","A página","textarea"]],
+    fim:"Mesmo sem pegar nada, trago alguma coisa."}),
+  "retiro-maos": R_({nome:"Trabalho com as mãos", movimento:"sair", momento:"fim da manhã", minutos:45, mecanica:"caderno",
+    frase:"Uma tarefa manual feita devagar e por inteiro.",
+    origem:"A regra dos mosteiros alternava trabalho com as mãos e leitura, em horas certas; os pitagóricos cuidavam do corpo depois da manhã de estudo.",
+    fonte:[["atestado","Regra de Bento, cap. 48; Jâmblico, Vida pitagórica 97"]],
+    trecho:["O ócio vazio é inimigo da alma. Por isso, em horas certas, trabalho com as mãos; em outras horas certas, leitura.","Regra de Bento, 48"],
+    passos:["Escolha uma tarefa com começo e fim: uma gaveta, um pão, um canteiro, um botão, uma janela.","Faça só ela, sem fone e sem pressa.","Repare no material: o peso, a textura, o cheiro.","Termine. Guarde as ferramentas. Olhe o que foi feito."],
+    nota:"De preferência, algo que sirva a outra pessoa da casa.",
+    instr:"Escreva a tarefa, faça-a por inteiro, e volte para dizer o que ficou feito.",
+    campos:[["tarefa","A tarefa (com começo e fim)","input"],["feito","O que ficou feito","textarea"]],
+    semAto:true, fim:"O ócio vazio é inimigo da alma."}),
+  "retiro-silencio-meio-dia": R_({nome:"Silêncio do meio-dia", movimento:"permanecer", momento:"depois da refeição do meio-dia", minutos:30, duracoes:[30,45,60], mecanica:"cronometro", escuro:true,
+    frase:"Depois do almoço, repouso e silêncio: deitar, cochilar ou ler para si.",
+    origem:"A sesta silenciosa dos mosteiros. Plínio também dormia mais um pouco no meio do dia.",
+    fonte:[["atestado","Regra de Bento, cap. 48; Plínio, Cartas IX, 36"]],
+    trecho:["Depois da refeição, repousem em seus leitos em completo silêncio; e quem quiser ler, leia para si, sem incomodar o outro.","Regra de Bento, 48"],
+    passos:["Sem conversa, sem tela.","Deite, cochile, ou leia.","Um sino toca quando acabar."],
+    instr:"Sem conversa, sem tela. Deite, cochile ou leia para si.", semAto:true, fim:"Leia para si, sem incomodar o outro."}),
+  "retiro-a-volta": R_({nome:"A volta", movimento:"retornar", momento:"fim do retiro", minutos:10, mecanica:"caderno",
+    frase:"Fechar o retiro escolhendo o que se leva de volta e um ato pelos outros.",
+    origem:"Marco Aurélio, imperador, escrevia para si mesmo que o retiro serve para voltar melhor; e Platão manda quem saiu da caverna descer de novo.",
+    fonte:[["atestado","Marco Aurélio, Meditações IV, 3"],["atestado","Platão, República VII, 519d–520c"]],
+    trecho:["Procuram retiros no campo, na praia, nas montanhas; e tu também costumas desejar muito essas coisas. Mas isso é bem de gente comum, quando se pode, na hora que se quiser, retirar-se em si mesmo. Dá-te sempre esse retiro, e renova-te. E que isso baste para te mandar de volta sem irritação com as coisas a que voltas.","Marco Aurélio, Meditações IV, 3"],
+    passos:["Releia a intenção que você escreveu no começo.","Escreva uma frase que você leva deste retiro.","Escolha um ato por alguém para a volta. Comece por quem cobriu a sua ausência."],
+    instr:"Releia a sua intenção. O que você leva de volta?",
+    campos:[["leva","Uma frase que você leva deste retiro","textarea"]],
+    rotuloAto:"Um ato por alguém, na volta", fim:"Que isso baste para te mandar de volta sem irritação com as coisas a que voltas."})
+});
+const AVISO_RETIRO="Silêncio e solidão por muitas horas às vezes trazem à tona coisas pesadas: lembranças, tristeza, angústia. Isso não quer dizer que você está fazendo errado. Se ficar pesado demais, pare: fale com alguém, saia, faça outra coisa. Um retiro interrompido não é um retiro perdido. Se precisar conversar agora, o CVV atende pelo 188, a qualquer hora, de graça.";
+/* blocos do dia, ancorados em acordar e poente; o meio-dia é fixo (decidido) */
+const BLOCOS=[
+  ["acordar","Ao acordar",()=>minutos(prefs.acordar)],
+  ["manha","Manhã",()=>minutos(prefs.acordar)+30],
+  ["fimManha","Fim da manhã",()=>Math.max(630,Math.round((minutos(prefs.acordar)+30+720)/2))],
+  ["meioDia","Meio-dia",()=>720],
+  ["tarde","Tarde",()=>840],
+  ["poente","Poente",()=>minutos(prefs.poente)-45],
+  ["noite","Noite",()=>minutos(prefs.poente)+60]
+];
+const hhmm=m=>String(Math.floor(m/60)%24).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+/* em: em quais tamanhos o item aparece (m = manhã, t = tarde, i = dia inteiro) */
+const RETIROS={
+  dia:{nome:"Dia de recolhimento", dias:1, abre:"sempre",
+    desc:"Um dia organizado em horas, como os antigos faziam, da caminhada da manhã à leitura da noite.",
+    epigrafe:["Reserva alguns dias em que te retires dos teus afazeres.","Sêneca, Cartas 18, 12"],
+    abertura:"Jâmblico conta como os pitagóricos passavam o dia: uma caminhada sozinho de manhã, antes de falar com alguém; depois os encontros, o corpo, os afazeres; à tarde, outra caminhada, agora com os amigos; uma refeição simples antes de o sol se pôr; e, à noite, alguém lia em voz alta. Este dia segue esse desenho. Nenhuma parte é prova de resistência: o que passar sem ser feito, simplesmente passou.",
+    fonte:"Jâmblico, Vida pitagórica 96–100, 165 e 256; Plínio, Cartas IX, 36; Regra de Bento, 48; Marino, Proclo 22; Marco Aurélio, Meditações IV, 3.",
+    tamanhos:[["m","Manhã","do acordar ao meio-dia"],["t","Tarde","do meio-dia à noite"],["i","Dia inteiro","do acordar ao Exame"]],
+    plano:[
+      {b:"acordar", id:"retiro-relembrar-ontem", em:"mi"},
+      {b:"acordar", luz:"alvorada", em:"mi"},
+      {b:"acordar", id:"retiro-antever-dia", em:"mi"},
+      {b:"manha", id:"retiro-caminhada-longa", min:45, nota:"sozinho, antes de falar com alguém", fora:"mais longa, por um caminho que você não conhece", em:"mi"},
+      {b:"manha", alt:["retiro-leitura-inteira","retiro-copia-longa"], nota:"o texto do retiro: ler ou copiar", em:"mi"},
+      {b:"fimManha", id:"retiro-maos", fora:"recolher lixo de uma trilha, ajudar quem hospeda você, cozinhar para o grupo", em:"mi"},
+      {b:"meioDia", tarefa:"Refeição simples", em:"mti"},
+      {b:"meioDia", luz:"meio-dia", em:"mti"},
+      {b:"meioDia", id:"retiro-silencio-meio-dia", em:"mti"},
+      {b:"meioDia", id:"retiro-a-volta", nota:"versão curta: uma frase e um ato", em:"m"},
+      {b:"tarde", id:"retiro-caderno", em:"ti"},
+      {b:"tarde", id:"retiro-caminhada-longa", min:30, nota:"com alguém, se possível", em:"ti"},
+      {b:"tarde", alt:["retiro-leitura-inteira","retiro-copia-longa"], nota:"o texto do retiro, se não leu de manhã", em:"t"},
+      {b:"poente", tarefa:"Refeição antes de escurecer", em:"ti"},
+      {b:"poente", luz:"poente", em:"ti"},
+      {b:"noite", id:"retiro-voz-alta", em:"ti"},
+      {b:"noite", id:"retiro-a-volta", nota:"versão curta: uma frase e um ato", em:"ti"},
+      {b:"noite", id:"porta-exame-noite", nota:"retoma o Antever do dia", em:"ti"}
+    ]}
+};
+function retiroEstado(){
+  const r=progresso.retiro; if(!r) return null;
+  const R=RETIROS[r.id]; if(!R){ progresso.retiro=null; salvar(); return null; }
+  const d=diasEntre(r.inicio,hoje());
+  if(d>=R.dias){ concluirRetiro(false,""); return null; }
+  return {...r,R,dia:d,futuro:d<0};
+}
+function retiroHoje(){ const e=retiroEstado(); return e&&!e.futuro?e:null; }
+function concluirRetiro(interrompido,linha){
+  const r=progresso.retiro; if(!r) return;
+  const R=RETIROS[r.id];
+  progresso.retirosFeitos=[...(progresso.retirosFeitos||[]),{id:r.id,inicio:r.inicio,fim:interrompido?hoje():somarDias(r.inicio,R.dias-1),tamanho:r.tamanho,interrompido:!!interrompido,linha:linha||""}];
+  progresso.retiro=null;
+  const tp=progresso.trilhaPausada; if(tp){ progresso.trilha={id:tp.id,inicio:somarDias(hoje(),-tp.dia)}; progresso.trilhaPausada=null; }
+  salvar();
+}
+function itensRetiro(e){ return e.R.plano.filter(x=>x.em.includes(e.tamanho)); }
+function blocoIdx(k){ return BLOCOS.findIndex(b=>b[0]===k); }
+function blocoAgora(){ const n=new Date(), m=n.getHours()*60+n.getMinutes(); let i=0; BLOCOS.forEach((b,j)=>{ if(m>=b[2]()) i=j; }); return i; }
+function itemFeito(e,lista,i){
+  const x=lista[i];
+  if(x.tarefa) return ((e.feitos||{})[hoje()]||[]).includes(x.b+":"+i);
+  if(x.luz) return registrosDe("beleza-tres-luzes",hoje()).some(r=>r.campos.luz===x.luz);
+  if(x.alt){ const occ=lista.slice(0,i).filter(y=>y.alt).length; return registros.filter(r=>r.data===hoje()&&x.alt.includes(r.pratica)).length>occ; }
+  const occ=lista.slice(0,i).filter(y=>y.id===x.id).length;
+  return registrosDe(x.id,hoje()).length>occ;
+}
+function nomeItem(x){ return x.tarefa||(x.luz?"Três luzes · "+x.luz:x.alt?x.alt.map(a=>PRATICAS[a].nome).join(" ou "):PRATICAS[x.id].nome); }
+function renderHojeRetiro(e){
+  const lista=itensRetiro(e), ba=blocoAgora();
+  const feitos=lista.map((x,i)=>itemFeito(e,lista,i));
+  let agora=lista.findIndex((x,i)=>!feitos[i]&&blocoIdx(x.b)<=ba); if(agora<0) agora=feitos.indexOf(false);
+  const tam=e.R.tamanhos.find(t=>t[0]===e.tamanho);
+  let html="", ultimo=null;
+  lista.forEach((x,i)=>{
+    if(x.b!==ultimo){ ultimo=x.b; const B=BLOCOS[blocoIdx(x.b)]; html+=`<div class="ret-bloco"><span>${B[1]}</span><span>${hhmm(B[2]())}</span></div>`; }
+    const nota=(e.onde==="fora"&&x.fora)?x.fora:x.nota;
+    const cls="ret-item"+(feitos[i]?" feito":"")+(i===agora?" agora":"");
+    let acao="";
+    if(x.tarefa) acao=`<button class="btn discreto peq" data-ret-tarefa="${x.b}:${i}" aria-pressed="${feitos[i]}">${feitos[i]?"desmarcar":"feito"}</button>`;
+    else if(x.luz) acao=`<button class="btn ${i===agora?"primario":"discreto"} peq" data-luz="${x.luz}">${feitos[i]?"de novo":"▶"}</button>`;
+    else if(x.alt) acao=x.alt.map(a=>`<button class="btn ${i===agora&&a===x.alt[0]?"primario":"discreto"} peq" data-abrir="${a}" data-texto="${esc(e.texto||"")}">${a==="retiro-copia-longa"?"copiar":"ler"}</button>`).join("");
+    else acao=`<button class="btn ${i===agora?"primario":"discreto"} peq" data-abrir="${x.id}" ${x.min?`data-min="${x.min}"`:""} ${PRATICAS[x.id].mecanica==="vozalta"?`data-texto="${esc(e.texto||"")}"`:""}>${feitos[i]?"de novo":"▶"}</button>`;
+    html+=`<div class="${cls}"><span class="marca">${feitos[i]?"✓":(i===agora?"●":"·")}</span><div class="nm">${esc(nomeItem(x))}${i===agora?` <small style="display:inline;color:var(--retiro)">· agora</small>`:""}${nota?`<small>${esc(nota)}</small>`:""}</div>${acao}</div>`;
+  });
+  const av=registrosDe("retiro-antever-dia",hoje())[0];
+  const ul=registrosDe("porta-uma-linha",hoje())[0];
+  const t=porId[e.texto];
+  $("#aba-hoje").innerHTML=`
+    <div class="saudacao"><h1>${SAUDACAO[momento()]}</h1><span class="data">${esc(new Date().toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"}))}</span></div>
+    <div class="ret-cab"><div class="k">Retiro · ${esc(e.R.nome)}${e.R.dias>1?` · dia ${e.dia+1} de ${e.R.dias}`:""}</div><div class="t">${esc(tam?tam[1]:"")}${e.onde==="fora"?" · fora de casa":" · em casa"}</div></div>
+    <blockquote class="frase">“${esc(e.R.epigrafe[0])}”<cite>— ${esc(e.R.epigrafe[1].split(",")[0])}</cite></blockquote>
+    ${e.intencao?`<p style="margin:0 0 6px;color:var(--muted)">Sua intenção: <span style="color:var(--ink);font-family:var(--serif)">${esc(e.intencao)}</span></p>`:""}
+    ${t?`<p style="margin:0;color:var(--muted);font-size:.92rem">Texto do retiro: ${esc(t.titulo)} — ${esc(t.autor)}</p>`:""}
+    <div class="secao">O dia</div>
+    <div>${html}</div>
+    ${av?`<div class="secao">Com você hoje</div><div class="comvoce">${av.campos.cuidado?`<p>${esc(av.campos.cuidado)}</p><span class="rot">com cuidado, hoje</span>`:""}${av.campos.pessoa?`<p>${esc(av.campos.pessoa)}</p><span class="rot">atenção a esta pessoa, hoje</span>`:""}</div>`:""}
+    <div class="secao">Pequenos gestos</div>
+    <div class="gesto"><span class="check ${ul?"feito":""}" aria-hidden="true">${ul?"✓":""}</span>
+      <div class="txt">${ul?`Uma linha <small>${esc(ul.campos.linha)}</small>`:`<label for="linha">Uma linha <small>sobre o seu dia, à noite</small></label><input id="linha" class="linha-input" maxlength="200" placeholder="Escreva e toque Enter" enterkeyhint="done">`}</div></div>
+    <p class="cuidado" style="margin-top:22px">${esc(AVISO_RETIRO)}</p>
+    <div class="acoes" style="margin:14px 0 0"><button class="btn" id="ret-ficha">Sobre este retiro</button><button class="btn" id="ret-parar">Interromper o retiro</button></div>`;
+  const li=$("#linha"); if(li) li.addEventListener("keydown",ev=>{ if(ev.key==="Enter"&&li.value.trim()){ registrar("porta-uma-linha",{linha:li.value.trim()},0,""); toast("Linha guardada no seu fio."); renderHoje(); } });
+  $("#aba-hoje").querySelectorAll("[data-luz]").forEach(b=>b.onclick=()=>iniciarSessao("beleza-tres-luzes",{luz:b.dataset.luz}));
+  $("#aba-hoje").querySelectorAll("[data-ret-tarefa]").forEach(b=>b.onclick=()=>{ const r=progresso.retiro, k=b.dataset.retTarefa; r.feitos=r.feitos||{}; const l=r.feitos[hoje()]||[]; r.feitos[hoje()]=l.includes(k)?l.filter(z=>z!==k):[...l,k]; salvar(); renderHoje(); });
+  $("#ret-parar").onclick=abrirInterromper;
+  $("#ret-ficha").onclick=()=>abrirRetiro(e.id);
+}
+function abrirInterromper(){
+  $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div><div class="wrap ficha">
+    <h2>Interromper o retiro</h2><p class="umafrase">Tudo bem. Um retiro interrompido não é um retiro perdido.</p>
+    <div class="campo"><label for="int-linha">Quer guardar uma linha sobre o que fez até aqui?</label><textarea id="int-linha" rows="3"></textarea></div>
+    <div class="acoes"><button class="btn primario" id="int-ok">Encerrar</button></div></div>`;
+  abrirTela("#ficha");
+  $("#int-ok").onclick=()=>{ concluirRetiro(true,($("#int-linha").value||"").trim()); fecharTela("#ficha"); irPara("hoje"); toast("Retiro encerrado."); };
+}
+function abrirRetiro(k){
+  const R=RETIROS[k], e=retiroEstado();
+  const porBloco=BLOCOS.map(B=>{ const it=R.plano.filter(x=>x.b===B[0]&&x.em.includes("i")); return it.length?`<li style="margin-bottom:6px"><strong>${B[1]}</strong> · <span style="color:var(--muted)">${hhmm(B[2]())}</span><br>${it.map(x=>esc(nomeItem(x))).join(" · ")}</li>`:""; }).join("");
+  const feitos=(progresso.retirosFeitos||[]).filter(f=>f.id===k);
+  $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" data-fechar>← Voltar</button></div><div class="wrap ficha">
+    <div class="meta">Retiro · ${R.dias===1?"um dia, uma manhã ou uma tarde":R.dias+" dias"} · ${R.abre==="sempre"?"sempre aberto":"abre depois da Porta"}</div>
+    <h2 style="color:var(--retiro)">${esc(R.nome)}</h2><p class="umafrase">${esc(R.desc)}</p>
+    <blockquote>${esc(R.epigrafe[0])}<cite>— ${esc(R.epigrafe[1])}</cite></blockquote>
+    <p>${esc(R.abertura)}</p>
+    <h3>O dia inteiro</h3><ol style="list-style:none;padding-left:0">${porBloco}</ol>
+    <p class="meta">As horas seguem o seu horário de acordar e de poente (⚙). A manhã vai do acordar ao meio-dia; a tarde, do meio-dia à noite.</p>
+    <h3>Fonte</h3><p>${esc(R.fonte)}</p>
+    <h3>Cuidado</h3><p class="cuidado">${esc(AVISO_RETIRO)}</p>
+    ${feitos.length?`<h3>Seus retiros</h3><p>${feitos.map(f=>dataCurta(f.inicio)).join(" · ")}</p>`:""}
+    <div class="acoes">${e&&e.id===k?`<button class="btn" id="rt-parar">Interromper o retiro</button>`:e?`<p class="cuidado">Já há um retiro marcado: ${esc(e.R.nome)}. Um por vez.</p>`:`<button class="btn primario" id="rt-prep">Preparar</button>`}</div></div>`;
+  abrirTela("#ficha");
+  const p=$("#rt-prep"); if(p) p.onclick=()=>abrirPreparar(k);
+  const pa=$("#rt-parar"); if(pa) pa.onclick=abrirInterromper;
+}
+function abrirPreparar(k){
+  const R=RETIROS[k];
+  const prep={tamanho:"i", onde:"casa", quando:"hoje", texto:textoDoDia().id};
+  const guardar=()=>{ const i=$("#pr-int"), c=$("#pr-comb"), t=$("#pr-txt"); if(i) prep.intencao=i.value; if(c) prep.combinados=c.value; if(t) prep.texto=t.value; };
+  const desenhar=()=>{
+    const alt=(nome,lista)=>`<div class="alternar" role="group" aria-label="${nome}">${lista.map(([v,l])=>`<button data-p="${nome}" data-v="${v}" aria-pressed="${prep[nome]===v}">${l}</button>`).join("")}</div>`;
+    $("#ficha").innerHTML=`<div class="barra"><button class="btn discreto" id="pr-voltar">← Voltar</button></div><div class="wrap ficha">
+      <div class="meta">Preparar · ${esc(R.nome)}</div><h2>Antes de começar</h2>
+      <h3>1. Tamanho</h3>${alt("tamanho",R.tamanhos.map(t=>[t[0],t[1]]))}<p class="meta">${esc((R.tamanhos.find(t=>t[0]===prep.tamanho)||[])[2]||"")}</p>
+      <h3>2. Onde</h3>${alt("onde",[["casa","Em casa"],["fora","Fora: viagem, sítio, praia"]])}
+      <h3>3. Quando</h3>${alt("quando",[["hoje","Hoje"],["amanha","Amanhã"]])}
+      <p class="meta">Acordar às ${esc(prefs.acordar)} · poente às ${esc(prefs.poente)} · meio-dia às 12:00. Para mudar, ⚙.</p>
+      <h3>4. Intenção</h3>
+      <div class="campo"><label for="pr-int">Por que este dia? Uma linha.</label><input id="pr-int" maxlength="160" value="${esc(prep.intencao||"")}"></div>
+      <div class="campo"><label for="pr-comb">Combinados com quem fica (opcional)</label><textarea id="pr-comb" rows="2" placeholder="Se mora com alguém, avise o que vai fazer e quando.">${esc(prep.combinados||"")}</textarea></div>
+      <p class="meta">O seu retiro custa tempo a alguém (Plínio, Cartas IX, 36).</p>
+      <h3>5. O texto do retiro</h3>
+      <div class="campo"><label for="pr-txt">Para ler ou copiar ao longo do dia</label><select id="pr-txt">${TEXTOS.map(t=>`<option value="${t.id}" ${t.id===prep.texto?"selected":""}>${esc(t.titulo)} — ${esc(t.autor)}</option>`).join("")}</select></div>
+      <h3>Cuidado</h3><p class="cuidado">${esc(AVISO_RETIRO)}</p>
+      <div class="acoes"><button class="btn primario" id="pr-ir">Começar</button></div></div>`;
+    $("#ficha").querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ guardar(); prep[b.dataset.p]=b.dataset.v; const y=$("#ficha").scrollTop; desenhar(); $("#ficha").scrollTop=y; });
+    $("#pr-voltar").onclick=()=>abrirRetiro(k);
+    $("#pr-ir").onclick=()=>{ guardar();
+      const inicio=prep.quando==="amanha"?somarDias(hoje(),1):hoje();
+      const ta=trilhaAtiva(); if(ta){ progresso.trilhaPausada={id:ta.id,dia:ta.dia}; progresso.trilha=null; }
+      progresso.retiro={id:k,tamanho:prep.tamanho,onde:prep.onde,inicio,intencao:(prep.intencao||"").trim(),combinados:(prep.combinados||"").trim(),texto:prep.texto,feitos:{}};
+      salvar(); fecharTela("#ficha"); irPara("hoje");
+      toast(prep.quando==="amanha"?`Retiro marcado para amanhã, às ${prefs.acordar}.`:"Retiro começado. O dia está no Hoje.");
+    };
+  };
+  desenhar(); $("#ficha").scrollTop=0;
+}
+
 /* ---------- A subida ---------- */
 const SUBIDA=[
   ["Virtudes naturais e éticas","os hábitos de base: a Porta",()=>ORDEM_PORTA],
@@ -1336,6 +1612,7 @@ function algumaSimp(){ return ORDEM_RAMOS.some(simpAberta) }
 function pactoAtivo(id){ const p=(progresso.pactos||{})[id]; return p&&diasEntre(p.inicio,hoje())<p.dias ? p : null }
 function aberta(id){
   const P=PRATICAS[id];
+  if(id==="beleza-tres-luzes"&&retiroHoje()) return true;
   if(!P.ramo) return true;
   if(!portaConcluida()) return false;
   if(P.degrau===3){ if(id==="coracao-descer-de-novo") return algumaSimp(); return simpAberta(P.ramo); }
@@ -1433,6 +1710,8 @@ document.addEventListener("click",e=>{
   const tv=e.target.closest("[data-trilha-ver]"); if(tv){ abrirTrilha(tv.dataset.trilhaVer); return; }
   if(e.target.closest("[data-trilhas]")){ irPara("caminho"); setTimeout(()=>{ const s=[...document.querySelectorAll(".secao")].find(x=>x.textContent.includes("Trilhas")); if(s) s.scrollIntoView(); },50); return; }
   if(e.target.closest("[data-juntos]")){ abrirJuntos(); return; }
+  const rv=e.target.closest("[data-retiro-ver]"); if(rv){ abrirRetiro(rv.dataset.retiroVer); return; }
+  if(e.target.closest("[data-retiros]")){ irPara("caminho"); setTimeout(()=>{ const s=[...document.querySelectorAll(".secao")].find(x=>x.textContent.trim()==="Retiros"); if(s) s.scrollIntoView(); },50); return; }
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"){ const t=[...document.querySelectorAll(".tela.aberta")].pop(); if(t&&t.id!=="sessao"&&t.id!=="boasvindas"){ fecharTela("#"+t.id); render(); } }
@@ -1467,6 +1746,7 @@ function esculpirAtivo(){ const e=progresso.esculpir; return e&&diasEntre(e.inic
 function terAMaoAtiva(){ const e=progresso.teramao; return e&&diasEntre(e.inicio,hoje())<7 ? e : null }
 function manhaDe(id){ const r=registrosDe(id,hoje()).find(x=>x.campos._fase==="manha"); return r?r.campos:null }
 function renderHoje(){
+  const er=retiroEstado(); if(er&&!er.futuro){ renderHojeRetiro(er); return; }
   const m=momento(), agora=new Date();
   const dataTxt=agora.toLocaleDateString("pt-BR",{weekday:"short",day:"numeric",month:"short"});
   const f=FRASES[hash(hoje())%FRASES.length];
@@ -1518,6 +1798,7 @@ function renderHoje(){
     <blockquote class="frase">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>
     ${(()=>{ const ta=trilhaAtiva(); if(!ta) return ""; const [pid,nota,tx]=ta.T.dias[ta.dia]; const P=PRATICAS[pid]; const feito=registros.some(r=>r.data===hoje()&&r.pratica===pid);
       return `<div class="secao">Trilha · ${esc(ta.T.nome)}</div><button class="card" data-abrir="${pid}" data-trilha="1" ${tx?`data-texto="${tx}"`:""}><div><div class="tit">${esc(P.nome)}</div><div class="sub">Dia ${ta.dia+1} de ${ta.T.dias.length} · ${esc(nota)}${feito?" · feita hoje":""}</div></div><span class="play" aria-hidden="true">▶</span></button>`; })()}
+    ${er&&er.futuro?`<div class="ret-cab"><div class="k">Retiro marcado</div><div class="t">${esc(er.R.nome)} · ${er.dia===-1?"amanhã":dataCurta(er.inicio)}</div></div><p style="margin:0;color:var(--muted)">Começa às ${esc(prefs.acordar)}. Durma cedo. <button class="btn discreto peq" data-retiro-ver="${er.id}" style="padding:0">ver</button></p>`:""}
     <div class="secao">Agora</div>${agoraHTML}
     <div class="secao">Pequenos gestos</div>
     <div class="gesto"><button class="check ${tr?"feito":""}" data-gesto="resp" aria-label="Marcar três respirações">${tr?"✓":""}</button>
@@ -1529,7 +1810,7 @@ function renderHoje(){
       <div class="txt">${ul?`Uma linha <small>${esc(ul.campos.linha)}</small>`:`<label for="linha">Uma linha <small>sobre o seu dia, à noite</small></label><input id="linha" class="linha-input" maxlength="200" placeholder="Escreva e toque Enter" enterkeyhint="done">`}</div></div>
     ${comVoce.length?`<div class="secao">Com você hoje</div><div class="comvoce">${comVoce.join("")}</div>`:""}
     <div class="secao">Esta semana</div><div class="semana">${sem}</div>${gentil}
-    <div class="acoes" style="margin:22px 0 0"><button class="btn" id="abrir-tiragem">Tirar uma carta</button><button class="btn" data-trilhas="1">Trilhas</button><button class="btn" data-juntos="1">Juntos</button></div>
+    <div class="acoes" style="margin:22px 0 0"><button class="btn" id="abrir-tiragem">Tirar uma carta</button><button class="btn" data-retiros="1">Retiros</button><button class="btn" data-trilhas="1">Trilhas</button><button class="btn" data-juntos="1">Juntos</button></div>
     ${portaInfo}${lista}
   `;
   const li=$("#linha"); if(li) li.addEventListener("keydown",e=>{ if(e.key==="Enter"&&li.value.trim()){ registrar("porta-uma-linha",{linha:li.value.trim()},0,""); toast("Linha guardada no seu fio."); renderHoje(); } });
@@ -1645,7 +1926,9 @@ function iniciarSessao(id,op){
   if(P.campoInicial){ S.campos[P.campoInicial[0]]=prefs["ultima-"+id]||""; }
   if(P.mecanica==="repeticao"){ S.ciclo=prefs.cicloRep||33; S.campos.frase=prefs.fraseRep||""; }
   if(P.mecanica==="manhanoite"){ const hj=registrosDe(id,hoje()); const m=hj.find(r=>r.campos._fase==="manha"), n=hj.find(r=>r.campos._fase==="noite"); if(m&&!n){ S.noite=true; S.ref=m.campos; } }
-  if(P.mecanica==="copiar"){ const t=porId[op.texto]||textoDoDia(); S.texto=t.id; }
+  if(P.mecanica==="copiar"||P.mecanica==="vozalta"){ const t=porId[op.texto]||textoDoDia(); S.texto=t.id; }
+  if(P.retiro&&P.mecanica==="leitura") S.textoEscolhido=true;
+  if(id==="retiro-a-volta"){ const er=retiroHoje(); if(er&&er.intencao) S.cabecalho=[er.intencao,"a sua intenção"]; }
   if(P.mecanica==="teramao"){ const tm=terAMaoAtiva(); S.tmFim = tm && diasEntre(tm.inicio,hoje())>=6; }
   if(P.mecanica==="turnos"){ S.pessoas=4; if(P.perguntas) S.pergunta=sortearPergunta(P); if(P.texto) S.texto=textoDoDia().id; }
   if(P.degrau===3&&!pactoAtivo(id)) S.fase="pacto";
@@ -1721,6 +2004,7 @@ function desenharSessao(){
   } else if(mec==="contar"||mec==="cronometro"||(mec==="luzes"&&S.campos.luz)){
     corpo=`<div class="palco">
       ${S.instrDin?`<p class="instr pequena">${esc(S.instrDin.split(" · ")[0])} de ${P.degraus.length}</p><p class="instr">${esc(S.instrDin.split(" · ")[1]||"")}</p>`:`<p class="instr">${esc(P.instr)}</p>`}
+      ${mec==="luzes"&&PERG_LUZ[S.campos.luz]?`<p class="fim-frase" style="margin:4px 0 0">${esc(PERG_LUZ[S.campos.luz])}</p>`:""}
       ${P.duracoes&&S.fase==="inicio"?`<div class="alternar" role="group" aria-label="Duração">${P.duracoes.map(m=>`<button data-dur="${m}" aria-pressed="${S.alvo===m*60}">${m>=60?(m/60)+(m>60?" horas":" hora"):m+" min"}</button>`).join("")}</div>`:""}
       ${P.campoInicial&&S.fase==="inicio"?`<div class="form">${camposHTML([[P.campoInicial[0],P.campoInicial[1],"input"]])}</div>`:""}
       ${P.campoInicial&&S.fase!=="inicio"&&S.campos[P.campoInicial[0]]?`<p class="fim-frase" id="ancora" style="transition:opacity 2s">${esc(S.campos[P.campoInicial[0]])}</p>`:""}
@@ -1809,6 +2093,11 @@ function desenharSessao(){
       corpo=`<div class="palco"><div class="form centro"><p class="instr pequena">Dia ${diasEntre(tm.inicio,hoje())+1} de 7 · lembrada ${n} de 3 vezes hoje</p><p class="fim-frase">${esc(tm.frase)}</p>
         <div class="rodape-sessao"><button class="btn primario" id="tm-lembrei">Lembrei agora</button><button class="btn discreto" id="tm-trocar">Trocar a frase</button></div></div></div>`;
     }
+  } else if(mec==="vozalta"){
+    const t=porId[S.texto];
+    corpo=`<div class="palco topo"><div class="form"><p class="instr centro" style="margin:0 auto 10px">${esc(P.instr)}</p>
+      <div class="leitura-txt" style="font-size:1.3rem;line-height:1.8"><strong style="font-weight:500">${esc(t.titulo)}</strong> <span style="color:var(--muted);font-size:.9rem;font-family:var(--sans)">— ${esc(t.autor)}</span>\n\n${esc(t.texto)}</div>
+      <div class="rodape-sessao"><button class="btn primario" id="vz-ok">Concluir</button></div></div></div>`;
   } else if(mec==="copiar"){
     const t=porId[S.texto];
     corpo=`<div class="palco topo"><div class="form"><p class="instr centro" style="margin:0 auto 10px">Copie à mão, em papel, devagar. Depois, como as abelhas, uma frase sua.</p>
@@ -1821,13 +2110,14 @@ function desenharSessao(){
       ${S.cabecalho?`<blockquote class="frase centro" style="margin:8px 0 18px">“${esc(S.cabecalho[0])}”<cite style="text-align:center">— ${esc(S.cabecalho[1])}</cite></blockquote>`:""}
       ${P.instr?`<p class="instr" style="margin:0 auto 6px;text-align:center">${esc(P.instr)}</p>`:""}${ideias}
       ${camposHTML(P.campos)}
-      <div class="rodape-sessao"><button class="btn primario" id="cad-ok">Concluir</button></div>
+      <div class="rodape-sessao"><button class="btn primario" id="cad-ok">Concluir</button>${P.papel?`<button class="btn discreto" id="cad-papel">Escrevi no papel</button>`:""}</div>
       <p class="instr pequena centro" style="margin:16px auto 0">sem pressa · cerca de ${P.minutos} ${P.minutos>1?"minutos":"minuto"}</p>
     </div></div>`;
   } else if(mec==="exame"){
     const qs=P.variantes[S.variante];
     corpo=`<div class="palco topo"><div class="form">
       <p class="instr centro" style="margin:0 auto 8px">${S.final?"Repasse as duas semanas da Porta, do primeiro dia até hoje.":"Repasse o dia do começo ao fim, como um filme rápido."}</p>
+      ${(()=>{ const av=registrosDe("retiro-antever-dia",hoje())[0]; return av?`<p class="instr pequena centro">Hoje de manhã: com cuidado — ${esc(av.campos.cuidado||"…")}; atenção a — ${esc(av.campos.pessoa||"…")}. Como foi?</p>`:""; })()}
       <div class="alternar" role="group" aria-label="Versão do exame">
         <button data-var="porta" aria-pressed="${S.variante==="porta"}">Três perguntas</button>
         <button data-var="relacoes" aria-pressed="${S.variante==="relacoes"}">Das relações (Epicteto)</button>
@@ -1909,6 +2199,7 @@ function desenharSessao(){
   if(mec==="caderno"){
     if(S.fase==="inicio"){ S.fase="rodando"; play(); }
     el.querySelectorAll("[data-ideia]").forEach(b=>b.onclick=()=>{ const i=$("#f-justo"); if(i){ i.value=(i.value?i.value+"; ":"")+b.dataset.ideia; i.dispatchEvent(new Event("input")); i.focus(); } });
+    const cpp=$("#cad-papel"); if(cpp) cpp.onclick=()=>{ pausar(); S.campos._papel=1; S.fase="fim"; desenharSessao(); };
     $("#cad-ok").onclick=()=>{ const temAlgo=P.campos.some(([k])=>!(P.sorteio&&k===P.sorteio[0])&&String(S.campos[k]||"").trim()); if(!temAlgo){ const p=el.querySelector("[data-k]:not(#f-objeto)")||el.querySelector("[data-k]"); p.focus(); toast("Escreva ao menos uma linha."); return; } pausar(); S.fase="fim"; desenharSessao(); };
   }
   if(mec==="exame"){
@@ -1981,6 +2272,10 @@ function desenharSessao(){
     const tr=$("#tm-trocar"); if(tr) tr.onclick=()=>{ if(confirm("Trocar a frase desta semana?")){ progresso.teramao=null; salvar(); S.campos={}; desenharSessao(); } };
     const fi=$("#tm-fim"); if(fi) fi.onclick=()=>{ const tm=terAMaoAtiva(); S.campos.frase=tm.frase; progresso.teramao=null; salvar(); S.fase="fim"; desenharSessao(); };
   }
+  if(mec==="vozalta"){
+    if(S.fase==="inicio"){ S.fase="rodando"; play(); }
+    $("#vz-ok").onclick=()=>{ pausar(); S.fase="fim"; desenharSessao(); };
+  }
   if(mec==="copiar"){
     if(S.fase==="inicio"){ S.fase="rodando"; play(); }
     $("#cp-ok").onclick=()=>{ if(!(S.campos.frase||"").trim()){ $("#f-frase").focus(); return; } pausar(); S.fase="fim"; desenharSessao(); };
@@ -2025,7 +2320,7 @@ function desenharFim(){
   $("#sessao").innerHTML=`<div class="barra"><span></span><span style="color:var(--muted);font-size:.9rem">${esc(P.nome)}</span><span></span></div>
   <div class="palco"><div class="form centro">
     <p class="fim-frase">${esc(P.fim||"")}</p>
-    ${semAto?"":`<div class="campo"><label for="f-amanha">Amanhã, vou…</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>`}
+    ${semAto?"":`<div class="campo"><label for="f-amanha">${esc(P.rotuloAto||"Amanhã, vou…")}</label><input id="f-amanha" maxlength="160" placeholder="${pedeAto?"um ato concreto":"opcional"}" value="${esc(S.amanha||"")}"></div>`}
     <div class="rodape-sessao"><button class="btn primario" id="fim-ok">Registrar</button><button class="btn discreto" id="fim-nao">Não registrar</button></div>
   </div></div>`;
   const fa=$("#f-amanha"); if(fa) fa.oninput=e=>{S.amanha=e.target.value;guardarSessao()};
@@ -2034,7 +2329,7 @@ function desenharFim(){
     if(S.id==="porta-exame-noite"){ campos._variante=S.variante; if(S.soPensar) campos._soPensar=true; if(S.final) campos._final=true; }
     if(P.mecanica==="contar"&&S.contagem) campos._toques=S.contagem;
     if(P.mecanica==="leitura"){ campos.texto=S.texto; if(S.espelho) campos._espelho=true; }
-    if(P.mecanica==="copiar") campos.texto=S.texto;
+    if(P.mecanica==="copiar"||P.mecanica==="vozalta") campos.texto=S.texto;
     if(P.juntos){ if(S.pergunta) campos._pergunta=S.pergunta; if(S.texto) campos.texto=S.texto; if(P.rodada) campos._pessoas=S.pessoas; }
     if(P.degrau===3&&pactoAtivo(S.id)) campos._pacto=pactoAtivo(S.id).inicio;
     if(P.mecanica==="repeticao"){ campos._ciclo=S.ciclo; campos._repeticoes=S.contagem; }
@@ -2049,7 +2344,9 @@ function registrar(pratica,campos,segundos,amanha){
   const antes=estadoIlum(), antesS=ORDEM_RAMOS.filter(simpAberta), agora=new Date();
   setTimeout(()=>{ const n=ORDEM_RAMOS.filter(r=>simpAberta(r)&&!antesS.includes(r)); if(n.length) toast(`A Simplificação de ${n.map(r=>RAMOS[r].nome).join(" e ")} se abriu.`+(!antesS.length?" E, no Coração, Descer de novo: subir, para voltar.":"")); },5200);
   setTimeout(()=>{ const novos=ORDEM_RAMOS.filter(r=>ilumAberta(r)&&!antes.split("|")[0].split(",").includes(r)); if(novos.length) toast(`A Iluminação de ${novos.map(r=>RAMOS[r].nome).join(" e ")} se abriu.`+(antes.endsWith("false")&&aberta("coracao-desejos-de-bem")?" E, no Coração, Desejos de bem: nenhuma subida sem descida.":"")); },2600);
-  registros.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:hoje(), hora:agora.toTimeString().slice(0,5), pratica, segundos, campos, amanha});
+  const reg={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), data:hoje(), hora:agora.toTimeString().slice(0,5), pratica, segundos, campos, amanha};
+  const er=retiroHoje(); if(er) reg.retiro=er.id;
+  registros.push(reg);
   if(!progresso.portaInicio) progresso.portaInicio=hoje();
   salvar(); pedirPersistencia();
 }
@@ -2100,12 +2397,13 @@ function abrirTiragem(){
 let filtroCad="tudo";
 const ROTULOS={renuncia:"Renúncia",fiz:"O que fiz",papel:"Papel",quem:"Para quem",serviu:"Uma vez em que serviu",gesto:"Um gesto que toca alguém longe",desviei:"Em que me desviei",bom:"O que fiz de bom",deixei:"O que deixei de fazer",inamistoso:"O que fiz de inamistoso",devia:"O que devia ter feito por alguém",resposta:"O que o texto pede de mim",quer:"O que a história quer dizer",porque:"Por que eu acho isso",palavra:"Palavra",fez:"O que ela fez",frase:"Esta semana, tiro",marca:"Hoje",linha:"Linha",luz:"Luz",texto:"Texto"};
 function rotulo(P,k){ const c=[...(P.campos||[]),...((P.manha||{}).campos||[]),...((P.noite||{}).campos||[])].find(x=>x[0]===k); if(P.campoInicial&&P.campoInicial[0]===k) return P.campoInicial[1]; if(c) return c[1]; if(P.campoFinal&&P.campoFinal[0]===k) return P.campoFinal[1]; return ROTULOS[k]||k; }
-const FILTROS=[["tudo","Tudo"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["coracao-gratidao","Meu Livro I"],["coracao-tres-perguntas","Três perguntas"],["coracao-justica","Justiça"],["liberdade-depende-de-mim","Depende de mim"],["liberdade-sem-sou","Sem “sou”"],["liberdade-esculpir","Esculpir"],["leitura","Leituras"],["leitura-uma-palavra","Palavras"],["porta-descricao-fisica","Descrições"],["finitude","Finitude"],["iluminacao","Iluminação"],["simplificacao","Simplificação"],["juntos","Juntos"],["amanha","Atos de amanhã"]];
+const FILTROS=[["tudo","Tudo"],["retiros","Retiros"],["porta-uma-linha","Fio"],["porta-exame-noite","Exames"],["coracao-gratidao","Meu Livro I"],["coracao-tres-perguntas","Três perguntas"],["coracao-justica","Justiça"],["liberdade-depende-de-mim","Depende de mim"],["liberdade-sem-sou","Sem “sou”"],["liberdade-esculpir","Esculpir"],["leitura","Leituras"],["leitura-uma-palavra","Palavras"],["porta-descricao-fisica","Descrições"],["finitude","Finitude"],["iluminacao","Iluminação"],["simplificacao","Simplificação"],["juntos","Juntos"],["amanha","Atos de amanhã"]];
 function renderCaderno(){
   let lista=[...registros].reverse();
   if(filtroCad==="amanha") lista=lista.filter(r=>r.amanha);
   else if(filtroCad==="leitura") lista=lista.filter(r=>r.pratica==="leitura-lenta");
   else if(filtroCad==="simplificacao") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].degrau===3);
+  else if(filtroCad==="retiros") lista=lista.filter(r=>r.retiro);
   else if(filtroCad==="juntos") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].juntos);
   else if(filtroCad==="iluminacao") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].degrau===2);
   else if(filtroCad==="finitude") lista=lista.filter(r=>PRATICAS[r.pratica]&&PRATICAS[r.pratica].ramo==="finitude");
@@ -2165,6 +2463,11 @@ function renderCaminho(){
     <div class="secao">A subida</div>
     <p style="color:var(--muted);line-height:1.5;margin:0 0 10px">A escada-mestra das virtudes (Porfírio, Sentenças 32; Marino). Ela não tem práticas próprias: lê o caminho que você já fez.</p>
     <div class="lista">${SUBIDA.slice().reverse().map(([n,d,f],ri)=>{const ids=f();const k=registros.filter(x=>ids.includes(x.pratica)).length;const i=SUBIDA.length-1-ri;return `<div class="card" style="cursor:default;opacity:${ids.length?(k?1:.6):.45}"><div><div class="tit" style="font-size:1.05rem">${i+1}. ${esc(n)}</div><div class="sub">${esc(d)}${ids.length?` · ${k} sessão(ões)`:""}</div></div></div>`}).join("")}</div>
+    <div class="secao">Retiros</div>
+    <p style="color:var(--muted);line-height:1.5;margin:0 0 10px">Para quando sobra tempo: férias, um feriado, uma tarde inteira. Um dia organizado em horas, que termina voltando.</p>
+    ${(()=>{ const er=retiroEstado(); return er?`<p class="cuidado">${er.futuro?"Marcado":"Em curso"}: ${esc(er.R.nome)}${er.futuro?", "+dataCurta(er.inicio):""}.</p>`:""; })()}
+    <div class="lista">${Object.entries(RETIROS).map(([k,R])=>`<button class="card ramo" style="--c:var(--retiro)" data-retiro-ver="${k}"><div><div class="tit" style="font-size:1.05rem">${esc(R.nome)}</div><div class="sub">${esc(R.desc)}</div></div></button>`).join("")}</div>
+    ${(progresso.retirosFeitos||[]).length?`<p class="meta" style="margin-top:8px">Seus retiros: ${(progresso.retirosFeitos||[]).map(f=>esc(RETIROS[f.id]?RETIROS[f.id].nome:f.id)+" · "+dataCurta(f.inicio)).join(" · ")}</p>`:""}
     <div class="secao">Trilhas temáticas</div>
     ${trilhaAtiva()?`<p class="cuidado">Em curso: ${esc(trilhaAtiva().T.nome)}, dia ${trilhaAtiva().dia+1} de ${trilhaAtiva().T.dias.length}.</p>`:""}
     <div class="lista">${Object.entries(TRILHAS).map(([k,T])=>`<button class="card" data-trilha-ver="${k}"><div><div class="tit" style="font-size:1.05rem">${esc(T.nome)}</div><div class="sub">${T.dias.length} dias · ${esc(T.desc)}</div></div></button>`).join("")}</div>
