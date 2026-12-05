@@ -714,6 +714,9 @@ function fNoticias(){
 /* NOTÍCIAS deste app: a mais recente primeiro. A cada atualização, acrescente uma no topo
    (id = data AAAA-MM-DD; -b, -c... se houver mais de uma no mesmo dia). */
 const NOTICIAS = [
+  {id:"2026-12-05-largo", titulo:"Direto pelo Largo", itens:[
+    "Os caminhos do “Como está hoje?”, no Largo, agora abrem este app direto na prática certa, sem precisar procurar."
+  ]},
   {id:"2026-12-03-retiros-2", titulo:"Retiros: Fim de semana e Semana de férias", itens:[
     "Dois retiros novos, que abrem depois da Porta: o Fim de semana (de sexta à noite a domingo, ou só sábado e domingo) e a Semana de férias, com um ramo por dia e o sétimo para descansar.",
     "Cada dia tem uma prática principal do tema: entre as que você já tem abertas, a que menos fez. Dá para trocar. O retiro não abre práticas antes da hora.",
@@ -2901,8 +2904,19 @@ salvar();
 aplicarTema();
 render();
 oferecerRetomar();
+/* ?abrir= (vindo do Largo): pratica (a do dia), atencao, respiracoes, noite, ou o id de uma prática.
+   Abre a ficha, com o botão Começar. Id desconhecido: abre normalmente. */
+function pedidoAbrir(){ try{ const u=new URL(location.href), a=u.searchParams.get("abrir"); if(!a) return null; u.searchParams.delete("abrir"); history.replaceState(history.state,"",u.pathname+u.search+u.hash); return a; }catch(e){ return null; } }
+function abrirPedido(a){
+  const ALIAS={pratica:()=>praticaDoDia().id, atencao:()=>aberta("atencao-contar")?"atencao-contar":"porta-contar",
+    respiracoes:()=>"porta-tres-respiracoes", noite:()=>"porta-uma-linha"};
+  const id=Object.hasOwn(ALIAS,a)?ALIAS[a]():(Object.hasOwn(PRATICAS,a)?a:null);
+  if(id) abrirFicha(id);
+}
+const ABRIR_PEDIDO=pedidoAbrir();
 if(!prefs.bemvindo) boasVindas(1);
 else if(!prefs.guiaVisto) abrirGuia();
+else if(ABRIR_PEDIDO) abrirPedido(ABRIR_PEDIDO);
 setInterval(()=>{ if(!S) aplicarTema(); },60000);
 </script>
 </body>
