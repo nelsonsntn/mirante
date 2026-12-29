@@ -11,7 +11,7 @@ Depois da primeira abertura, o aplicativo funciona sem internet.
 
 ## Testar no computador
 
-Na pasta do projeto: `python3 -m http.server 8765 --directory app-exercicios-espirituais/app` e abra http://localhost:8765.
+Na pasta do projeto: `python3 -m http.server 8765 --directory clarejo-exercicios-espirituais/app` e abra http://localhost:8765.
 
 ## Atualizar depois de mudar o app
 
