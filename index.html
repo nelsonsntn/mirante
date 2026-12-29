@@ -243,6 +243,7 @@ nav.abas svg{width:22px;height:22px}
 .f-mao.mini .fc-passo{display:none}
 .f-carta.feita{filter:saturate(.4)}
 .f-carta.feita>*{opacity:.75}
+.f-carta.feita,.f-mao.mini .f-carta.feita{padding-bottom:24px}
 .f-carta.feita::after{content:"✓";position:absolute;right:10px;bottom:4px;font-size:20px;color:var(--c);font-weight:700}
 .f-carta.fechada{cursor:default;box-shadow:none;background:transparent;border-style:dashed}
 .f-carta.fechada>*{opacity:.5}
@@ -2071,7 +2072,7 @@ function renderHoje(){
   $("#aba-hoje").innerHTML=`
     <div class="saudacao"><h1>${SAUDACAO[m]}</h1><span class="data">${esc(dataTxt)}</span></div>
     ${(()=>{ const v=perguntaDaVolta(); if(!v) return ""; const R=RETIROS[v.retiro];
-      return `<div class="ret-cab"><div class="k">Uma semana depois</div><div class="t">Há uma semana você voltou${R?" do "+esc(R.nome):""}. O que ficou?</div></div>
+      return `<div class="ret-cab"><div class="k">Uma semana depois</div><div class="t">Há uma semana você voltou${R?(R===RETIROS.semana?" da ":" do ")+esc(R.nome):""}. O que ficou?</div></div>
       <div class="campo"><label for="volta-resp" class="meta">${v.frase?`Você levou: “${esc(v.frase)}”`:"Uma linha, se quiser."}</label><textarea id="volta-resp" rows="2"></textarea></div>
       <div class="acoes" style="margin:0 0 6px"><button class="btn primario peq" id="volta-guardar">Guardar</button><button class="btn discreto peq" id="volta-nada">Nada, e tudo bem</button></div>`; })()}
     <blockquote class="frase">“${esc(f[0])}”<cite>— ${esc(f[1])}</cite></blockquote>
